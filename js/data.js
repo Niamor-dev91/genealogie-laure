@@ -43,9 +43,10 @@ const DATA = {
     },
     'florence': {
       prenom: 'Florence', nom: 'LAURE', sexe: 'F',
-      naissance: null, deces: null,
+      naissance: 1965, deces: null,
+      dateNaissance: '10/07/1965',
       parents: null,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026 : « Florence Laure », mère de Romain. Date de naissance à confirmer (l'utilisateur a dit « 10/07/1665 », probablement une coquille — en attente de confirmation). L'image Ressource/Gebea.png indique « Boutroux » — à vérifier."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026 : « Florence Laure », mère de Romain, née le 10/07/1965. L'image Ressource/Gebea.png indique « Boutroux » — à vérifier."
     }
   }
 };
