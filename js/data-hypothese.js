@@ -61,24 +61,24 @@ const DATA = {
     // ===== Grands-parents (Gebea.png + genae2.pdf ; vivants = généalogie seule) =====
     'bernard': {
       prenom: 'Bernard', nom: 'LAURE', sexe: 'M',
-      naissance: null, deces: null, enVie: true,
+      naissance: 1944, deces: null, enVie: true,
       parents: ['louis-mph', 'odette'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Né en 1944 (confirmation de Romain, 13/12/2026). Validé par Romain (utilisateur), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
-      naissance: null, deces: null, enVie: true,
+      naissance: 1942, deces: null, enVie: true, possiblement: true,
       parents: ['andre', 'christiane'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Née en 1942 selon Romain — pas absolument sûr (à confirmer), 13/12/2026. Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
     },
     'pierre-boutroux': {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Année de naissance en cours de vérification par Romain (1932 sur la source image). Vivant : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Année 1932 confirmée par Romain (utilisateur), 13/12/2026. Validé par Romain, 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
     },
     'francoise': {
       prenom: 'Françoise', nom: 'ETCHEBERRY', sexe: 'F',
