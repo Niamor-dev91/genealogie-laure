@@ -173,11 +173,8 @@ const DATA = {
       prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
       naissance: 1906, deces: 1997,
       parents: null,
-      metier: 'Rugbyman — médaillé d’argent, JO de Paris 1924 (équipe de France)',
-      liens: [{ titre: 'Olympics.com — profil Jean Etcheberry', url: 'https://www.olympics.com/en/athletes/jean-etcheberry' }],
       confiance: 65,
-      possiblement: true,
-      note: "Source : Ressource/Gebea.png + genae2.pdf (1906-1997). Identification avec le rugbyman olympique d'après Olympics.com (13/12/2026) — homonymie possible, à confirmer."
+      note: "Source : Ressource/Gebea.png + genae2.pdf (1906-1997). Ce n'est PAS le rugbyman Jean Etcheberry (né 1901, médaillé d’argent aux JO 1924) — homonymie écartée par Romain, 13/12/2026."
     },
     'marie-aimee': {
       prenom: 'Marie-Aimée', nom: 'FAVRE', sexe: 'F',
