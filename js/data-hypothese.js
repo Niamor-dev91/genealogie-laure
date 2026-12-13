@@ -33,8 +33,12 @@ const DATA = {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
       naissance: 1992, deces: null, enVie: true, dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
+      liens: [
+        { titre: 'Thèse de médecine (2021, Montpellier) — « Hypnoanalgésie en chirurgie cervico-faciale : étude rétrospective de 80 cas » (DUMAS)', url: 'https://dumas.ccsd.cnrs.fr/dumas-03468445' },
+        { titre: 'PDF intégral de la thèse (DUMAS)', url: 'https://dumas.ccsd.cnrs.fr/dumas-03468445/document' }
+      ],
       confiance: 100,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain (mêmes parents). Lien thèse publié avec l'accord explicite de Romain, 14/12/2026. Personne vivante : pas d'autre donnée (RGPD).."
     },
     'cecilia': {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
