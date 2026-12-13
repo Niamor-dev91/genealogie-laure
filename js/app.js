@@ -126,12 +126,14 @@
     liens = [];
     const racine = DATA.racine;
     if (!racine || !get(racine)) return;
-    const occupe = new Map();      // "gen|y" -> true (évite la superposition de cartes)
+    const occupe = new Map();      // gen -> [y, ...] (évite la superposition de cartes)
     const developpes = new Set();
 
     function yLibre(gen, ySouhaite) {
+      const occ = occupe.get(gen) || [];
       let y = ySouhaite;
-      while (occupe.has(gen + '|' + y)) y += 1;
+      // une carte fait 1 unité de haut : deux cartes à moins de 1 unité se chevauchent visuellement
+      while (occ.some(oy => Math.abs(oy - y) < 1)) y += 1;
       return y;
     }
 
@@ -142,7 +144,8 @@
       } else {
         y = yLibre(gen, ySouhaite);
         positions.set(id, { gen, y });
-        occupe.set(gen + '|' + y, true);
+        if (!occupe.has(gen)) occupe.set(gen, []);
+        occupe.get(gen).push(y);
       }
       if (developpes.has(id)) return y;
       developpes.add(id);
