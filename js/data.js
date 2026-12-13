@@ -46,8 +46,7 @@ const DATA = {
         { titre: 'Inserm U1185 Paris-Saclay — année 2022-2023 (travail de Cécilia Laure, endocrinologie)', url: 'https://www.inserm.u1185.universite-paris-saclay.fr/annee-2022-2023/' },
         { titre: 'ScienceDirect — « Histone déméthylase KDM1A et régulation épigénétique des fonctions du pancréas endocrine chez le rat »', url: 'https://www.sciencedirect.com/science/article/abs/pii/S0003426623002639' }
       ],
-      possiblement: true,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents). Née le 23/06/1995. Médecin endocrinologue. Liens = publications trouvées en ligne (homonymie possible — à confirmer). Prénoms secondaires autrefois évoqués (Marie-Cécile / Catherine Françoise) : à confirmer."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents). Née le 23/06/1995. Médecin endocrinologue. Liens = ses publications (confirmés par Romain, 13/12/2026). Prénoms secondaires autrefois évoqués (Marie-Cécile / Catherine Françoise) : à confirmer."
     },
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
