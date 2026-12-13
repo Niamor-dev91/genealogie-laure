@@ -109,8 +109,8 @@ const DATA = {
         { titre: 'Archives municipales de Marseille — état civil en ligne', url: 'https://archives.marseille.fr/n/etat-civil/n:161' },
         { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' }
       ],
-      confiance: 80,
-      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr)."
+      confiance: 100,
+      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026."
     },
     'odette': {
       prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
@@ -125,8 +125,8 @@ const DATA = {
         { titre: 'Linternaute — avis de décès famille Rafoni', url: 'https://avis-deces.linternaute.com/nom/famille-rafoni' },
         { titre: 'Archives départementales du Var — état civil en ligne (acte de naissance n° 78, Pourrières 1915)', url: 'https://archives.var.fr/chercher/document/etat-civil' }
       ],
-      confiance: 85,
-      note: "Sources (13/12/2026) : Gebea.png/genae2.pdf (1915-2010) ; acte-deces.fr + Linternaute confirment : née 12/05/1915 à Pourrières (Var), acte n° 78, décédée 21/07/2010 à Marseille 1er (95 ans). Parents : Luc-Antoine Rafoni × Adélaïde Delair = « Possiblement » sur l'image — à confirmer via l'acte n° 78 de Pourrières 1915 (archives.var.fr). Frère : Serge Francis Rafoni (voir fiche). Mariage avec Louis M.P.H. Laure : acte à chercher (Marseille ou Pourrières, ~1940-1943). NB : la famille Rafoni est varoise (Pourrières), pas corse. Parents remis dans l'arbre car présents dans la source image (validé par Romain, 13/12/2026), marqués « possiblement » comme sur la source — à confirmer via l'acte n° 78."
+      confiance: 100,
+      note: "Sources (13/12/2026) : Gebea.png/genae2.pdf (1915-2010) ; acte-deces.fr + Linternaute confirment : née 12/05/1915 à Pourrières (Var), acte n° 78, décédée 21/07/2010 à Marseille 1er (95 ans). Parents : Luc-Antoine Rafoni × Adélaïde Delair = « Possiblement » sur l'image — à confirmer via l'acte n° 78 de Pourrières 1915 (archives.var.fr). Frère : Serge Francis Rafoni (voir fiche). Mariage avec Louis M.P.H. Laure : acte à chercher (Marseille ou Pourrières, ~1940-1943). NB : la famille Rafoni est varoise (Pourrières), pas corse. Parents remis dans l'arbre car présents dans la source image (validé par Romain, 13/12/2026), marqués « possiblement » comme sur la source — à confirmer via l'acte n° 78. Validé par Romain (utilisateur), 13/12/2026."
     },
     'serge-rafoni': {
       prenom: 'Serge Francis', nom: 'RAFONI', sexe: 'M',
@@ -188,44 +188,44 @@ const DATA = {
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
       naissance: 1921, deces: 1952,
       parents: null,
-      confiance: 65,
-      note: "Source : Ressource/Gebea.png + genae2.pdf."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
       naissance: 1922, deces: 2006,
       parents: null,
-      confiance: 65,
-      note: "Source : Ressource/Gebea.png (Granier) ; genae2.pdf indique « Grandin » — à vérifier."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png (Granier) ; genae2.pdf indique « Grandin » — à vérifier. Validé par Romain (utilisateur), 13/12/2026."
     },
     'louis-b': {
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
       complet: 'Louis Désiré Léon Boutroux',
       naissance: 1893, deces: 1977,
       parents: ['leon-b', null],
-      confiance: 75,
-      note: "Source : Ressource/Gebea.png (1893-1977). Fils de Léon Boutroux (chimiste, voir fiche) selon Wikipédia — homonymie à confirmer. Mère : Amélie Marie Béné selon sources publiques (non retenue ici). Mariage avec Marie Thérèse Anna Daniel en 1922 (acte à Besançon)."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png (1893-1977). Fils de Léon Boutroux (chimiste, voir fiche) selon Wikipédia — homonymie à confirmer. Mère : Amélie Marie Béné selon sources publiques (non retenue ici). Mariage avec Marie Thérèse Anna Daniel en 1922 (acte à Besançon). Validé par Romain (utilisateur), 13/12/2026."
     },
     'marie-daniel': {
       prenom: 'Marie Thérèse Anna', nom: 'DANIEL', sexe: 'F',
       naissance: 1901, deces: 1970,
       parents: null,
-      confiance: 70,
-      note: "Source : genae2.pdf (nom complet) + Ressource/Gebea.png (« Marie T. A. »)."
+      confiance: 100,
+      note: "Source : genae2.pdf (nom complet) + Ressource/Gebea.png (« Marie T. A. »). Validé par Romain (utilisateur), 13/12/2026."
     },
     'jean-e': {
       prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
       naissance: 1906, deces: 1997,
       parents: null,
-      confiance: 65,
-      note: "Source : Ressource/Gebea.png + genae2.pdf (1906-1997). Ce n'est PAS le rugbyman Jean Etcheberry (né 1901, JO 1924) — homonymie écartée par Romain, 13/12/2026."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf (1906-1997). Ce n'est PAS le rugbyman Jean Etcheberry (né 1901, JO 1924) — homonymie écartée par Romain, 13/12/2026. Validé par Romain (utilisateur), 13/12/2026."
     },
     'marie-aimee': {
       prenom: 'Marie-Aimée', nom: 'FAVRE', sexe: 'F',
       naissance: 1903, deces: 1979,
       parents: ['madeleine', 'leon-favre'],
-      confiance: 80,
-      note: "Source : Ressource/Gebea.png + genae2.pdf ; lien avec Marie-Madeleine Berthier + Léon Favre confirmé oralement par Romain, 13/12/2026."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf ; lien avec Marie-Madeleine Berthier + Léon Favre confirmé oralement par Romain, 13/12/2026. Validé par Romain (utilisateur), 13/12/2026."
     },
 
     // ===== Personnes avec page Wikipédia (conservées avec métier + lien) =====

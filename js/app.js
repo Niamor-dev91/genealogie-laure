@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  const ESP_X = 260;         // écart horizontal entre générations
-  const ESP_Y = 120;         // écart vertical entre fiches d'une même génération
+  const ESP_X = 290;         // écart horizontal entre générations
+  const ESP_Y = 135;         // écart vertical entre fiches d'une même génération
   const CARTE_W = 196;
   const CARTE_H = 86;
   const MARGE = 50;
@@ -92,55 +92,56 @@
     return chemin; // [racine, ..., id]
   }
 
-  // ---------- Layout horizontal ascendant ----------
+  // ---------- Layout horizontal ascendant « tidy » (sans chevauchement) ----------
+  // Chaque nœud réserve un bloc vertical proportionnel à la taille de son
+  // sous-arbre déplié : les branches disjointes ne peuvent plus se croiser.
   function calculerLayout() {
     positions = new Map();
     liens = [];
     const racine = DATA.racine;
     if (!racine || !get(racine)) return;
-    const occupe = new Map();      // "gen|y" -> true
-    const developpes = new Set(); // nœuds dont on a déjà placé parents/fratrie
 
-    function yLibre(gen, ySouhaite) {
-      let y = ySouhaite;
-      while (occupe.has(gen + '|' + y)) y += 1;
-      return y;
+    function parentsDe(id) {
+      const p = get(id);
+      return p.parents ? p.parents.filter(Boolean) : [];
+    }
+    // nombre de « feuilles » du sous-arbre déplié de id
+    function hauteur(id, enCours) {
+      if (!deplies.has(id)) return 1;
+      const pars = parentsDe(id);
+      if (!pars.length) return 1;
+      enCours = enCours || new Set();
+      if (enCours.has(id)) return 1;
+      enCours.add(id);
+      let h = 0;
+      for (const pid of pars) h += hauteur(pid, enCours);
+      return Math.max(h, 1);
     }
 
-    function placer(id, gen, ySouhaite) {
-      let y;
-      if (positions.has(id)) {
-        y = positions.get(id).y;
-      } else {
-        y = yLibre(gen, ySouhaite);
-        positions.set(id, { gen, y });
-        occupe.set(gen + '|' + y, true);
-      }
-      if (developpes.has(id)) return y;
-      developpes.add(id);
-
-      const p = get(id);
+    let nextY = 0; // curseur global de réservation verticale
+    function placer(id, gen) {
+      if (positions.has(id)) return positions.get(id).y;
+      const h = hauteur(id);
+      const y = nextY + (h - 1) / 2;   // nœud centré dans son bloc réservé
+      positions.set(id, { gen, y });
+      nextY += h;                        // réserve le bloc entier
       if (!deplies.has(id)) return y;
 
-      // 1) Fratrie : affichée au même niveau (même génération)
-      fratrieDe(id).forEach((fid, i) => {
-        placer(fid, gen, y + (i + 1));
-        const fp = get(fid).parents || [];
-        fp.filter(Boolean).forEach(pid => liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain }));
-      });
-
-      // 2) Parents : au niveau suivant
-      if (p.parents) {
-        const pars = p.parents.filter(Boolean);
-        pars.forEach((pid, i) => {
-          const yCible = pars.length === 1 ? y : (i === 0 ? y - 0.5 : y + 0.5);
-          placer(pid, gen + 1, yCible);
-          liens.push({ de: id, vers: pid, incertain: !!p.lienIncertain });
-        });
+      // 1) Fratrie : même génération, blocs réservés à la suite
+      for (const fid of fratrieDe(id)) {
+        placer(fid, gen);
+        for (const pid of parentsDe(fid)) {
+          liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain });
+        }
+      }
+      // 2) Parents : génération suivante, dans le bloc réservé
+      for (const pid of parentsDe(id)) {
+        placer(pid, gen + 1);
+        liens.push({ de: id, vers: pid, incertain: !!get(id).lienIncertain });
       }
       return y;
     }
-    placer(racine, 0, 0);
+    placer(racine, 0);
   }
 
   function toPx(pos) {

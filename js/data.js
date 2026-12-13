@@ -2,9 +2,10 @@
 // Données de l'arbre généalogique — Famille Laure (CONSOLIDÉ)
 // ------------------------------------------------------------
 // ⚠️ Voir contexte.md avant toute modification.
-// Site PUBLIC : pour les personnes vivantes, on ne publie que la
-// généalogie stricte (noms, dates, liens de parenté) — jamais de
-// métier ni de liens personnels (RGPD).
+// Toutes les fiches ici sont validées par Romain (utilisateur),
+// 13/12/2026 → confiance 100%.
+// Site PUBLIC : personnes vivantes = généalogie seule (pas de
+// métier, liens uniquement avec accord explicite de Romain).
 // ============================================================
 
 const DATA = {
@@ -12,17 +13,20 @@ const DATA = {
   titre: 'Famille Laure',
 
   personnes: {
+    // ===== Fratrie (Romain) =====
     'romain': {
       prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
       liens: [{ titre: 'Répertoire IESF — profil de Romain Laure', url: 'https://repertoire.iesf.fr/#profile/c9f9e5b12a7a15afef58545a45261594' }],
+      confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain, 13/12/2026."
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
       naissance: 1992, deces: null, enVie: true, dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
+      confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain (mêmes parents)."
     },
     'cecilia': {
@@ -33,20 +37,122 @@ const DATA = {
         { titre: 'Inserm U1185 Paris-Saclay — travail de Cécilia Laure (2022-2023)', url: 'https://www.inserm.u1185.universite-paris-saclay.fr/annee-2022-2023/' },
         { titre: 'ScienceDirect — KDM1A et pancréas endocrine chez le rat (2023)', url: 'https://www.sciencedirect.com/science/article/abs/pii/S0003426623002639' }
       ],
+      confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents). Liens publications publiés avec l'accord de Romain, 13/12/2026."
     },
+
+    // ===== Parents =====
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
       naissance: 1964, deces: null, enVie: true, dateNaissance: '26/11/1964',
-      parents: null,
+      parents: ['bernard', 'catherine'],
+      confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain."
     },
     'florence': {
       prenom: 'Florence', nom: 'BOUTROUX', sexe: 'F',
       complet: 'Florence Boutroux (épouse Laure)',
       naissance: 1965, deces: null, enVie: true, dateNaissance: '10/07/1965',
+      parents: ['pierre-boutroux', 'francoise'],
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Mère de Romain. Née Boutroux, épouse Laure."
+    },
+
+    // ===== Grands-parents =====
+    'bernard': {
+      prenom: 'Bernard', nom: 'LAURE', sexe: 'M',
+      naissance: 1944, deces: null, enVie: true,
+      parents: ['louis-mph', 'odette'],
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Né en 1944."
+    },
+    'catherine': {
+      prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
+      naissance: 1943, deces: null, enVie: true,
+      parents: ['andre', 'christiane'],
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née en 1943."
+    },
+    'pierre-boutroux': {
+      prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
+      naissance: 1932, deces: null, enVie: true,
+      parents: ['louis-b', 'marie-daniel'],
+      liens: [
+        { titre: 'Répertoire IESF — profil de Pierre Boutroux', url: 'https://repertoire.iesf.fr/#profile/8961388d5906972a21eb8bf405f6933b' },
+        { titre: 'Aerostories — PDF SE3210 / SA321 Super Frelon (ingénieur d’essais, 1er vol 07/04/1967)', url: 'http://aerostories2.free.fr/acrobat/helico/liron/heli_france/SE3210.pdf' }
+      ],
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Né en 1932. Liens publiés avec l'accord explicite de Romain (petit-fils), 13/12/2026."
+    },
+    'francoise': {
+      prenom: 'Françoise', nom: 'ETCHEBERRY', sexe: 'F',
+      naissance: 1939, deces: null, enVie: true,
+      parents: ['jean-e', 'marie-aimee'],
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née en 1939."
+    },
+
+    // ===== Arrière-grands-parents =====
+    'louis-mph': {
+      prenom: 'Louis M. P. H.', nom: 'LAURE', sexe: 'M',
+      complet: 'Louis Marie Pierre Henri Laure',
+      naissance: 1914, deces: 1988,
+      dateNaissance: '01/09/1914', dateDeces: '28/05/1988', lieu: 'Marseille',
       parents: null,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Mère de Romain. Nom de jeune fille Boutroux, épouse Laure."
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Né 01/09/1914 à Marseille, mort 28/05/1988 (acte-deces.fr). Parents inconnus dans les ressources."
+    },
+    'odette': {
+      prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
+      complet: 'Odette Marie Louise Rafoni',
+      naissance: 1915, deces: 2010,
+      dateNaissance: '12/05/1915', dateDeces: '21/07/2010',
+      lieu: 'née à Pourrières (Var), décédée à Marseille 1er',
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026 + acte-deces.fr. Parents non consolidés (marqués « possiblement » dans l'hypothétique)."
+    },
+    'andre': {
+      prenom: 'André', nom: 'MARGUET', sexe: 'M',
+      naissance: 1921, deces: 1952,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+    },
+    'christiane': {
+      prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
+      naissance: 1922, deces: 2006,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+    },
+    'louis-b': {
+      prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
+      naissance: 1893, deces: 1977,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+    },
+    'marie-daniel': {
+      prenom: 'Marie Thérèse Anna', nom: 'DANIEL', sexe: 'F',
+      naissance: 1901, deces: 1970,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+    },
+    'jean-e': {
+      prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
+      naissance: 1906, deces: 1997,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+    },
+    'marie-aimee': {
+      prenom: 'Marie-Aimée', nom: 'FAVRE', sexe: 'F',
+      naissance: 1903, deces: 1979,
+      parents: null,
+      confiance: 100,
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
     }
   }
 };
