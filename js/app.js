@@ -217,7 +217,10 @@
     html += '<button class="btn-info" title="Fiche détaillée">i</button>';
     el.innerHTML = html;
 
-    el.addEventListener('click', () => toggleParents(id));
+    el.addEventListener('click', () => {
+      if (aDesParents(id)) toggleParents(id); else rendre();
+      selectionner(id);
+    });
     el.querySelector('.btn-info').addEventListener('click', (ev) => {
       ev.stopPropagation();
       selectionner(id);
