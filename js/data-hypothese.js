@@ -107,14 +107,14 @@ const DATA = {
       complet: 'Louis Marie Pierre Henri Laure',
       naissance: 1914, deces: 1988,
       dateNaissance: '01/09/1914', dateDeces: '28/05/1988', lieu: 'Marseille',
-      parents: ['laure-lml', null], possiblement: true, lienIncertain: true,
+      parents: ['laure-lml', 'villaret-juliette'], possiblement: true, lienIncertain: true,
       liens: [
         { titre: 'Archives municipales de Marseille — acte de naissance n° 13055, 1914 (image ARK)', url: 'https://archives.marseille.fr/ark:/82766/506167.3382305/img:AC13055_4E217_088_C' },
         { titre: 'Archives municipales de Marseille — état civil en ligne', url: 'https://archives.marseille.fr/n/etat-civil/n:161' },
         { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' }
       ],
       confiance: 100,
-      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » confirmé comme très probable = Louis Marie Leonce LAURE (voir fiche laure-lml) — lien marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus, site protégé anti-robot)."
+      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » = Louis Marie Léonce LAURE (12/12/1882-22/01/1940, acte de décès lu 14/12/2026), mère pressentie = Juliette Louise VILLARET (née 01/08/1884 à Nîmes, acte de mariage 05/02/1914) — lien père/mère marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus)."
     },
     'laure-lml': {
       prenom: 'Louis Marie Léonce (Léonce-Louis-Marie)', nom: 'LAURE', sexe: 'M',
