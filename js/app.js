@@ -391,6 +391,63 @@
     drag = null;
     viewport.classList.remove('dragging');
   });
+
+  // ---------- Tactile : pan à 1 doigt, pinch-zoom à 2 doigts ----------
+  let touchState = null; // {mode:'pan'|'pinch', ...}
+  let touchMoved = false;
+  function touchDist(t) {
+    const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  viewport.addEventListener('touchstart', (ev) => {
+    touchMoved = false;
+    if (ev.touches.length === 1) {
+      touchState = { mode: 'pan', x: ev.touches[0].clientX, y: ev.touches[0].clientY, panX, panY };
+    } else if (ev.touches.length === 2) {
+      const r = viewport.getBoundingClientRect();
+      touchState = {
+        mode: 'pinch', d0: touchDist(ev.touches), zoom0: zoom,
+        cx: (ev.touches[0].clientX + ev.touches[1].clientX) / 2 - r.left,
+        cy: (ev.touches[0].clientY + ev.touches[1].clientY) / 2 - r.top
+      };
+    }
+  }, { passive: true });
+  viewport.addEventListener('touchmove', (ev) => {
+    if (!touchState) return;
+    ev.preventDefault();
+    if (touchState.mode === 'pan' && ev.touches.length === 1) {
+      const dx = ev.touches[0].clientX - touchState.x, dy = ev.touches[0].clientY - touchState.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) touchMoved = true;
+      panX = touchState.panX + dx;
+      panY = touchState.panY + dy;
+      appliquerTransform();
+    } else if (touchState.mode === 'pinch' && ev.touches.length === 2) {
+      touchMoved = true;
+      const d = touchDist(ev.touches);
+      zoomer(touchState.zoom0 * (d / touchState.d0) / zoom, touchState.cx, touchState.cy);
+    }
+  }, { passive: false });
+  viewport.addEventListener('touchend', () => {
+    // si on a déplacé, on avale le clic suivant (pour ne pas déplier une carte par mégarde)
+    if (touchMoved) {
+      const avale = (ev) => { ev.stopPropagation(); ev.preventDefault(); viewport.removeEventListener('click', avale, true); };
+      viewport.addEventListener('click', avale, true);
+      setTimeout(() => viewport.removeEventListener('click', avale, true), 400);
+    }
+    touchState = null;
+  });
+
+  // ---------- Tout déplier / tout replier ----------
+  const btnExpand = document.getElementById('expand-all');
+  if (btnExpand) {
+    btnExpand.addEventListener('click', () => {
+      const idsAvecParents = Object.keys(DATA.personnes).filter(id => aDesParents(id));
+      const toutOuvert = idsAvecParents.every(id => deplies.has(id));
+      deplies = toutOuvert ? new Set() : new Set(idsAvecParents);
+      btnExpand.textContent = toutOuvert ? '⤢' : '⤡';
+      rendre();
+    });
+  }
   viewport.addEventListener('click', (ev) => {
     if (ev.target === viewport || ev.target === canvas || ev.target === svg || ev.target === nodesEl) {
       selection = null;
