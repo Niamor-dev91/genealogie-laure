@@ -9,7 +9,8 @@
 2. **En cas de doute, poser la question à l'utilisateur avant d'écrire.** Ne pas deviner, ne pas "remplir les trous" par inférence (dates approximatives, liens "probables", noms complétés). Si une information manque ou semble contradictoire, on demande à l'utilisateur et on attend sa réponse.
 3. **Toute donnée ajoutée doit avoir sa source notée** dans le champ `note` de `js/data.js` : `Ressource/Gebea.png`, `Ressource/genae2.pdf`, ou confirmation explicite de l'utilisateur (noter laquelle).
 4. Les fiches marquées « Possiblement » sur la source gardent `possiblement: true` tant que l'utilisateur ne confirme pas.
-5. **Recherches Internet : rester strictement dans la légalité.** Pas de bases de données piratées ou scrapées illégalement, pas de contournement de paywalls, pas de données personnelles de personnes vivantes publiées sans consentement (RGPD), pas de contenus protégés réutilisés sans autorisation. Toujours citer la source utilisée.
+5. **Recherches Internet : rester strictement dans la légalité.** Pas de bases de données piratées ou scrapées illégalement, pas de contournement de paywalls, pas de contenus protégés réutilisés sans autorisation. Toujours citer la source utilisée.
+6. **Site public = minimisation des données (RGPD).** Pour les personnes **vivantes**, on ne publie que la généalogie stricte (noms, prénoms, dates, liens de parenté fournis par l'utilisateur) : **jamais de métier, ni de lien personnel** (répertoire IESF, LinkedIn, publications, profils…). Les métiers et liens ne concernent que les personnes **décédées ayant une page publique** (Wikipédia, BnF…). Ne jamais faire de recherche web sur une personne vivante pour enrichir sa fiche.
 
 ## Organisation du projet
 
