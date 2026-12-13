@@ -31,6 +31,7 @@
   // (on exclut celles qui ont au moins un parent dans l'arbre : elles sont
   //  affichées via la fratrie dans le panneau de détail)
   function calculerARaccorder() {
+    if (!racineCourante || !get(racineCourante)) return [];
     const atteints = new Set();
     (function parcourir(id) {
       if (!id || !get(id) || atteints.has(id)) return;
@@ -117,9 +118,19 @@
 
   // ---------- Rendu ----------
   function rendre() {
-    calculerLayout(racineCourante);
     nodesEl.innerHTML = '';
     svg.innerHTML = '';
+    if (!racineCourante || !get(racineCourante)) {
+      // Arbre vide : aucune donnée validée pour l'instant
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      const vide = document.createElement('div');
+      vide.className = 'arbre-vide';
+      vide.textContent = "Aucune donnée pour l'instant — l'arbre se remplira à partir de js/data.js (voir contexte.md : toute donnée doit avoir une source citée).";
+      nodesEl.appendChild(vide);
+      return;
+    }
+    calculerLayout(racineCourante);
 
     let maxX = 0, minY = 0;
     for (const [id, pos] of positions) {
