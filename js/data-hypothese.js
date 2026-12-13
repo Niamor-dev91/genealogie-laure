@@ -269,7 +269,10 @@ const DATA = {
       naissance: 1922, deces: 2006, dateNaissance: '25/06/1922', dateDeces: '16/11/2006',
       lieu: 'née à Alger, mariée le 05/11/1942 à Alger (A. F. A. Marguet), remariée le 23/02/1963 (A. E. Dufaud), décédée à Marseille 5e',
       parents: ['granier-louis-ja', 'sciaccaluga-andrea'],
-      liens: [{ titre: 'Geneanet — fiche GRANIER Christiane (arbres dsammut, nicoleb658, pierrebenoliel)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=GRANIER&prenom=Christiane&place__0__=Alger&size=50' }],
+      liens: [
+        { titre: 'Geneanet — fiche GRANIER Christiane (arbres dsammut, nicoleb658, pierrebenoliel)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=GRANIER&prenom=Christiane&place__0__=Alger&size=50' },
+        { titre: 'Arbre dsammut — fiche Christiane Granier (ascendance jusqu’aux grands-parents)', url: 'https://gw.geneanet.org/dsammut?lang=fr&n=granier&p=christiane' }
+      ],
       confiance: 95,
       note: "Parents trouvés le 14/12/2026 : Geneanet (3 arbres concordants : dsammut, nicoleb658, pierrebenoliel) + fichier décès INSEE (deces.matchid.io : née 25/06/1922 Alger, décédée 16/11/2006 Marseille 5e, acte n°1204). Père : Louis Justin Alexis Granier ; mère : Andréa Assomption Sciaccaluga. Source image : Ressource/Gebea.png (Granier) ; genae2.pdf indique « Grandin »."
     },
@@ -294,34 +297,34 @@ const DATA = {
     'granier-henri-louis': {
       prenom: 'Henri Louis', nom: 'GRANIER', sexe: 'M',
       naissance: 1858, deces: 1913,
-      lieu: 'Algérie',
+      lieu: 'Algérie, marié en 1889',
       parents: null,
-      confiance: 70,
-      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche GRANIER) : Henri Louis Granier 1858-1913, marié en 1889 à Catherine Hélène Lescornel 1867-1960 ; père de Louis Justin Alexis (1897). Grands-parents non trouvés."
+      confiance: 80,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, fiche Christiane Granier, grands-parents paternels : Henri Louis Granier 1858-1913 (m. 1889) × Catherine Hélène Lescornel 1867-1960 ; père de Louis Justin Alexis 1897). Grands-parents non trouvés. Oncles/tantes : Fernand Auguste Granier 1890-1941, Adèle Mathilde Paule Granier 1892-1974, Henri Louis Emile Granier 1894-."
     },
     'lescornel-catherine-helene': {
       prenom: 'Catherine Hélène', nom: 'LESCORNEL', sexe: 'F',
       naissance: 1867, deces: 1960,
-      lieu: 'Algérie',
+      lieu: 'Algérie, mariée en 1889',
       parents: null,
-      confiance: 70,
-      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche GRANIER) : mariée en 1889 à Henri Louis Granier (1858-1913)."
+      confiance: 80,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, fiche Christiane Granier : Catherine Hélène Lescornel 1867-1960, mariée 1889 à Henri Louis Granier 1858-1913)."
     },
     'sciaccaluga-jean-louis': {
       prenom: 'Jean-Louis', nom: 'SCIACCALUGA', sexe: 'M',
       naissance: 1855, deces: null,
-      lieu: 'Algérie',
+      lieu: 'Algérie, marié en 1887',
       parents: null,
-      confiance: 70,
-      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche SCIACCALUGA) : Jean-Louis Sciaccaluga 1855-, marié en 1887 à Angèle Marie Marquet 1860- ; père d'Andréa Assomption (1896)."
+      confiance: 80,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, fiche Christiane Granier, grands-parents maternels : Jean-Louis Sciaccaluga 1855- (m. 1887) × Angèle Marie Marquet 1860- ; père d'Andréa Assomption (1896)."
     },
     'marquet-angele-marie': {
       prenom: 'Angèle Marie', nom: 'MARQUET', sexe: 'F',
       naissance: 1860, deces: null,
-      lieu: 'Algérie',
+      lieu: 'Algérie, mariée en 1887',
       parents: null,
-      confiance: 70,
-      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche SCIACCALUGA) : mariée en 1887 à Jean-Louis Sciaccaluga (1855-)."
+      confiance: 80,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, fiche Christiane Granier : Angèle Marie Marquet 1860-, mariée 1887 à Jean-Louis Sciaccaluga 1855-)."
     },
     'louis-b': {
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
