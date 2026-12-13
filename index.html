@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbre généalogique — Famille Laure</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-icon">🌳</span>
+      <div>
+        <h1>Arbre généalogique</h1>
+        <p class="subtitle">Famille Laure</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Rechercher une personne…" autocomplete="off">
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="controls">
+      <button id="zoom-out" title="Dézoomer">−</button>
+      <span id="zoom-level">100%</span>
+      <button id="zoom-in" title="Zoomer">+</button>
+      <button id="zoom-reset" title="Réinitialiser la vue">⟲</button>
+      <button id="recenter" title="Revenir à la racine">⌂</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="tree-wrap">
+      <div id="tree-viewport">
+        <div id="tree-canvas">
+          <svg id="tree-links"></svg>
+          <div id="tree-nodes"></div>
+        </div>
+      </div>
+      <p id="tree-hint">Glissez pour déplacer l'arbre · molette pour zoomer · cliquez sur une fiche pour voir le détail</p>
+    </section>
+
+    <aside id="panel" class="hidden">
+      <button id="panel-close" title="Fermer">✕</button>
+      <div id="panel-content"></div>
+    </aside>
+  </main>
+
+  <section id="branches">
+    <h2>Branches à raccorder</h2>
+    <p class="branches-intro">
+      Personnes présentes sur l'arbre source (<code>Ressource/Gebea.png</code>) dont la branche
+      n'est pas encore reliée à l'arbre principal (recherches à venir).
+    </p>
+    <div id="branches-list" class="cards"></div>
+  </section>
+
+  <footer>
+    <p>Site statique hébergé sur GitHub Pages ·
+      <a href="https://github.com/Niamor-dev91/genealogie-laure" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+    </p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
