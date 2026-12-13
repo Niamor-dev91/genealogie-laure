@@ -118,14 +118,15 @@ const DATA = {
       naissance: 1915, deces: 2010,
       dateNaissance: '12/05/1915', dateDeces: '21/07/2010',
       lieu: 'née à Pourrières (Var), décédée à Marseille 1er',
-      parents: null,
+      parents: ['luc-antoine', 'adelaide'],
+      possiblement: true,
       liens: [
         { titre: 'acte-deces.fr — famille Rafoni (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-rafoni' },
         { titre: 'Linternaute — avis de décès famille Rafoni', url: 'https://avis-deces.linternaute.com/nom/famille-rafoni' },
         { titre: 'Archives départementales du Var — état civil en ligne (acte de naissance n° 78, Pourrières 1915)', url: 'https://archives.var.fr/chercher/document/etat-civil' }
       ],
       confiance: 85,
-      note: "Sources (13/12/2026) : Gebea.png/genae2.pdf (1915-2010) ; acte-deces.fr + Linternaute confirment : née 12/05/1915 à Pourrières (Var), acte n° 78, décédée 21/07/2010 à Marseille 1er (95 ans). Parents : Luc-Antoine Rafoni × Adélaïde Delair = « Possiblement » sur l'image — à confirmer via l'acte n° 78 de Pourrières 1915 (archives.var.fr). Frère : Serge Francis Rafoni (voir fiche). Mariage avec Louis M.P.H. Laure : acte à chercher (Marseille ou Pourrières, ~1940-1943). NB : la famille Rafoni est varoise (Pourrières), pas corse."
+      note: "Sources (13/12/2026) : Gebea.png/genae2.pdf (1915-2010) ; acte-deces.fr + Linternaute confirment : née 12/05/1915 à Pourrières (Var), acte n° 78, décédée 21/07/2010 à Marseille 1er (95 ans). Parents : Luc-Antoine Rafoni × Adélaïde Delair = « Possiblement » sur l'image — à confirmer via l'acte n° 78 de Pourrières 1915 (archives.var.fr). Frère : Serge Francis Rafoni (voir fiche). Mariage avec Louis M.P.H. Laure : acte à chercher (Marseille ou Pourrières, ~1940-1943). NB : la famille Rafoni est varoise (Pourrières), pas corse. Parents remis dans l'arbre car présents dans la source image (validé par Romain, 13/12/2026), marqués « possiblement » comme sur la source — à confirmer via l'acte n° 78."
     },
     'serge-rafoni': {
       prenom: 'Serge Francis', nom: 'RAFONI', sexe: 'M',
@@ -136,6 +137,53 @@ const DATA = {
       confiance: 70,
       note: "Source : acte-deces.fr (13/12/2026), acte n° 7/R1. Frère d'Odette Rafoni (même lieu de naissance, Pourrières) — lien de fratrie à confirmer par les actes. Non rattaché à l'arbre (parents inconnus)."
     },
+    // ===== Parents d'Odette Rafoni et leurs parents (présents dans Ressource/Gebea.png, marqués « Possiblement ») =====
+    'luc-antoine': {
+      prenom: 'Luc-Antoine', nom: 'RAFONI', sexe: 'M',
+      naissance: 1878, deces: 1931,
+      parents: ['ange-pierre', 'marie-graziani'],
+      possiblement: true,
+      confiance: 50,
+      note: "Source : Ressource/Gebea.png (« Possiblement »). Père d'Odette Rafoni — remis dans l'arbre car présent dans la source image (validé par Romain, 13/12/2026)."
+    },
+    'adelaide': {
+      prenom: 'Adélaïde M.', nom: 'DELAIR', sexe: 'F',
+      complet: 'Adélaïde Marguerite Delair',
+      naissance: 1882, deces: 1955,
+      parents: ['viliat', 'jeannette'],
+      possiblement: true,
+      confiance: 50,
+      note: "Source : Ressource/Gebea.png (« Possiblement »). Mère d'Odette Rafoni — idem."
+    },
+    'ange-pierre': {
+      prenom: 'Ange Pierre', nom: 'RAFONI', sexe: 'M',
+      naissance: 1854, deces: 1922,
+      parents: null, possiblement: true,
+      confiance: 45,
+      note: "Source : Ressource/Gebea.png (« Possiblement »)."
+    },
+    'marie-graziani': {
+      prenom: 'Marie J. A.', nom: 'GRAZIANI', sexe: 'F',
+      naissance: 1856, deces: 1883,
+      parents: null, possiblement: true,
+      confiance: 45,
+      note: "Source : Ressource/Gebea.png (« Possiblement »)."
+    },
+    'viliat': {
+      prenom: 'Viliat', nom: 'DELAIR', sexe: 'M',
+      naissance: 1852, deces: 1901,
+      parents: null, possiblement: true,
+      confiance: 45,
+      note: "Source : Ressource/Gebea.png (« Possiblement »)."
+    },
+    'jeannette': {
+      prenom: 'Jeannette M.', nom: 'IBERTO', sexe: 'F',
+      naissance: null, deces: 1889,
+      parents: null, possiblement: true,
+      confiance: 45,
+      note: "Source : Ressource/Gebea.png (« Possiblement »)."
+    },
+
     'andre': {
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
       naissance: 1921, deces: 1952,
