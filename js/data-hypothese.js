@@ -55,16 +55,23 @@ const DATA = {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
       naissance: 1964, deces: null, enVie: true, dateNaissance: '26/11/1964',
       parents: ['bernard', 'catherine'],
+      liens: [
+        { titre: 'PubMed — Milazzo S, Turut P, Malthieu D, Laure JC. « Congenital pit of the optic disk in indocyanine green », J Fr Ophtalmol 1997 (PMID 9238474)', url: 'https://pubmed.ncbi.nlm.nih.gov/9238474/' },
+        { titre: 'theses.fr — recherche « Laure Jean-Christophe » (aucune thèse retrouvée à ce nom ; thèse d’Amiens probablement uniquement dans le SUDOC)', url: 'https://theses.fr/?q=%22Laure%20Jean-Christophe%22' }
+      ],
       confiance: 100,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Parents d'après Ressource/Gebea.png + genae2.pdf."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Parents d'après Ressource/Gebea.png + genae2.pdf. Ophtalmologue. Thèse de médecine soutenue à Amiens (selon Romain, 14/12/2026) : NON retrouvée sur theses.fr (aucune personne/thèse « Jean-Christophe Laure » à Amiens en médecine) — piste SUDOC : thèse « Décollements de l’épithélium pigmentaire et angiographie au vert d’indocyanine » (Amiens, service Milazzo, ~1997, à confirmer). Publication retrouvée : J Fr Ophtalmol 1997 avec Milazzo S et al. (PMID 9238474). Liens ajoutés avec le consentement explicite de Romain (14/12/2026)."
     },
     'florence': {
       prenom: 'Florence', nom: 'BOUTROUX', sexe: 'F',
       complet: 'Florence Boutroux (épouse Laure)',
       naissance: 1965, deces: null, enVie: true, dateNaissance: '10/07/1965',
       parents: ['pierre-boutroux', 'francoise'],
+      liens: [
+        { titre: 'theses.fr — thèse 1993AIX20063 : « Suivi des nodules froids thyroïdiens non opérés sur 107 cas » (Aix-Marseille 2, 1993, dir. Marc Heim)', url: 'https://theses.fr/1993AIX20063' }
+      ],
       confiance: 100,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née Boutroux (Gebea.png/genae2.pdf), épouse Laure. Mère de Romain."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née Boutroux (Gebea.png/genae2.pdf), épouse Laure. Mère de Romain. Thèse de médecine soutenue en 1993 à la faculté de médecine de Marseille (Aix-Marseille 2), dir. Marc Heim, sur les nodules thyroïdiens — retrouvée sur theses.fr (1993AIX20063, auteure « BOUTROUX LAURE Florence »), 14/12/2026. Médecin généraliste (Aix-en-Provence). Lien thèse ajouté avec le consentement explicite de Romain (14/12/2026)."
     },
 
     // ===== Grands-parents (Gebea.png + genae2.pdf ; vivants = généalogie seule) =====
