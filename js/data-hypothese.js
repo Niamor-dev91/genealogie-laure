@@ -117,16 +117,40 @@ const DATA = {
       note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » confirmé comme très probable = Louis Marie Leonce LAURE (voir fiche laure-lml) — lien marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus, site protégé anti-robot)."
     },
     'laure-lml': {
-      prenom: 'Louis Marie Leonce (Léonce-Louis-Marie)', nom: 'LAURE', sexe: 'M',
-      naissance: null, deces: null,
-      lieu: 'Marseille — confiseur pâtissier, conseiller municipal de Marseille (info Romain 14/12/2026) ; vu dans le registre des naissances de Marseille lettres L-O (Geneanet registres 2211458 p.14)',
+      prenom: 'Louis Marie Léonce (Léonce-Louis-Marie)', nom: 'LAURE', sexe: 'M',
+      naissance: 1882, deces: 1940, dateNaissance: '12/12/1882', dateDeces: '22/01/1940',
+      lieu: 'né à Marseille, confiseur, 150 rue Lebon ; marié le 05/02/1914 à Marseille à Juliette Louise Villaret (née 01/08/1884 à Nîmes) ; décédé le 22/01/1940 à 150 rue Lebon (Marseille)',
       parents: ['laure-plf', 'barbaroux-berthe'],
       liens: [
         { titre: 'Geneanet registres — Marseille naissances L-O, page 14 (Léonce Laure repéré par Romain)', url: 'https://www.geneanet.org/registres/view/2211458/14?individu_filter=60914278' },
         { titre: 'Geneanet — LAURE Léonce-Louis-Marie, Journal officiel 1900-1950 (Marseille)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=LAURE&prenom=L%C3%A9once-Louis-Marie&size=20' }
       ],
-      confiance: 70,
-      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier : Louis Marie Leonce Laure, confiseur pâtissier, fils de Pierre Louis Frederic Laure × Berthe Leonie Barbaroux ; fonds Geneanet : Presse JO 1900-1950 Marseille + Répertoire des formalités hypothécaires n° 104 Marseille + registre naissances Marseille 2211458 p.14 vu par Romain). Conseiller municipal de Marseille (info orale Romain, 14/12/2026). Père pressenti de Louis M. P. H. Laure (1914-1988) selon Jean-Christophe Laure (info orale de Romain, 14/12/2026) — à confirmer par l'acte de naissance n° 13055."
+      confiance: 100,
+      note: "Acte de décès (Marseille 1940, image lue par Romain 14/12/2026) : né 12/12/1882 à Marseille, confiseur, fils de Pierre Louis Frédéric Laure × Berthe Léonie Barbaroux, époux de Juliette Louise Villaret, décédé 22/01/1940 à 24h, 150 rue Lebon. Acte de mariage (Marseille 05/02/1914, acte n° 323, image lue par Romain) : épouse Juliette Louise Villaret, née 01/08/1884 à Nîmes (30), fille de Clément Léonce Villaret et Louise Eugénie Paul (rentiers) ; le père y est déclaré « confiseur, conseiller municipal ». Corroboré par Geneanet (arbre laurentgrangier ; JO 1900-1950 ; hypothèques n°104 ; registre 2211458 p.14). Père pressenti de Louis M. P. H. Laure (1914-1988) : mariage 02/1914, naissance de Louis 09/1914."
+    },
+    'villaret-juliette': {
+      prenom: 'Juliette Louise', nom: 'VILLARET', sexe: 'F',
+      naissance: 1884, deces: null, dateNaissance: '01/08/1884',
+      lieu: 'née à Nîmes (30), rentière ; mariée le 05/02/1914 à Marseille à Louis Marie Léonce Laure',
+      parents: ['villaret-clement', 'paul-louise-eugenie'],
+      confiance: 95,
+      note: "Source : acte de mariage de Louis Marie Léonce Laure (Marseille 05/02/1914, acte n° 323, image lue par Romain 14/12/2026) + acte de décès de l’époux (Marseille 1940)."
+    },
+    'villaret-clement': {
+      prenom: 'Clément Léonce', nom: 'VILLARET', sexe: 'M',
+      naissance: null, deces: null,
+      lieu: 'Nîmes (30), rentier',
+      parents: null,
+      confiance: 90,
+      note: "Source : acte de mariage (Marseille 05/02/1914, image lue par Romain 14/12/2026) : Clément Léonce Villaret, rentier, père de Juliette Louise (1884-)."
+    },
+    'paul-louise-eugenie': {
+      prenom: 'Louise Eugénie', nom: 'PAUL', sexe: 'F',
+      naissance: null, deces: null,
+      lieu: 'Nîmes (30), rentière',
+      parents: null,
+      confiance: 90,
+      note: "Source : acte de mariage (Marseille 05/02/1914, image lue par Romain 14/12/2026) : Louise Eugénie Paul, rentière, mère de Juliette Louise (1884-)."
     },
     'laure-plf': {
       prenom: 'Pierre Louis Frederic', nom: 'LAURE', sexe: 'M',
