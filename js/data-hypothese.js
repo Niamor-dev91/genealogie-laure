@@ -261,11 +261,29 @@ const DATA = {
       note: "Source : Ressource/Gebea.png (1893-1977). Fils de Léon Boutroux (chimiste, voir fiche) selon Wikipédia — homonymie à confirmer. Mère : Amélie Marie Béné selon sources publiques (non retenue ici). Mariage avec Marie Thérèse Anna Daniel en 1922 (acte à Besançon). Validé par Romain (utilisateur), 13/12/2026."
     },
     'marie-daniel': {
-      prenom: 'Marie Thérèse Anna', nom: 'DANIEL', sexe: 'F',
-      naissance: 1901, deces: 1970,
+      prenom: 'Marie Thérèse Anna', nom: 'DANIEL du MORTIER', sexe: 'F',
+      naissance: 1901, deces: 1970, dateNaissance: '29/10/1901', dateDeces: '06/07/1970',
+      lieu: 'née à Nantes (44), mariée le 17/04/1922 à Louis Boutroux, décédée à Cordemais (44), demeurant à Préfailles',
+      parents: ['daniel-amable', 'halot-marie-emma'],
+      liens: [{ titre: 'Geneanet — fiche DANIEL du MORTIER Marie Thérèse Anna (arbres luciel02, pascalino11, vesseron, richbam1)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=DANIEL+du+MORTIER&prenom=Marie+Th%C3%A9r%C3%A8se+Anna&size=50' }],
+      confiance: 95,
+      note: "Identité validée par Romain (utilisateur), 13/12/2026 (genae2.pdf « Marie Thérèse Anna Daniel » + Gebea.png « Marie T. A. »). Recherche 14/12/2026 (Geneanet, 5 arbres concordants) : née 29/10/1901 à Nantes, mariée 17/04/1922 à Louis Boutroux, décédée 06/07/1970 à Cordemais (44). Cause du décès non publique (acte de décès réservé à la famille en France)."
+    },
+    'daniel-amable': {
+      prenom: 'Amable Marie Charles', nom: 'DANIEL du MORTIER', sexe: 'M',
+      naissance: 1873, deces: null,
+      lieu: 'Cordemais (44) — date exacte inconnue (ca 1873)',
       parents: null,
-      confiance: 100,
-      note: "Source : genae2.pdf (nom complet) + Ressource/Gebea.png (« Marie T. A. »). Validé par Romain (utilisateur), 13/12/2026."
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre luciel02, branche DANIEL du MORTIER) : Amable Marie Charles Daniel du Mortier ca 1873-, marié à Marie Emma Halot ca 1876-, père de Marie Thérèse Anna (1901-1970). Ses propres parents non trouvés."
+    },
+    'halot-marie-emma': {
+      prenom: 'Marie Emma', nom: 'HALOT', sexe: 'F',
+      naissance: 1876, deces: null,
+      lieu: 'ca 1876 — lieu et date exacts inconnus',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre luciel02, branche HALOT) : Marie Emma Halot ca 1876-, mariée à Amable Marie Charles Daniel du Mortier ca 1873-, mère de Marie Thérèse Anna (1901-1970)."
     },
     'jean-e': {
       prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',

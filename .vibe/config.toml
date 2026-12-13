@@ -1,0 +1,5 @@
+[tools.bash]
+allowlist_extra = ["cd", "cd *", "cat *", "grep *", "rg *", "sed -n *", "ls *", "ll *", "head *", "tail *", "wc *", "file *", "node --check *", "node .tmp/*", "python3 .tmp/*", "sleep *", "curl *", "git status", "git log *", "git diff *", "git show *", "git add *", "git commit *"]
+
+[tools.git_bash]
+allowlist_extra = ["cd", "cd *", "cat *", "grep *", "rg *", "sed -n *", "ls *", "ll *", "head *", "tail *", "wc *", "file *", "node --check *", "node .tmp/*", "python3 .tmp/*", "sleep *", "curl *", "git status", "git log *", "git diff *", "git show *", "git add *", "git commit *"]
