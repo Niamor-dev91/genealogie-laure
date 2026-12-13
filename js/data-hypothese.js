@@ -259,10 +259,15 @@ const DATA = {
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
       complet: 'André François Auguste Marguet',
       naissance: 1921, deces: 1952, dateNaissance: '29/08/1921',
-      lieu: 'né à Marseille, marié le 05/11/1942 à Alger à Christiane Granier',
+      lieu: 'né le 29/08/1921 à Marseille (13), marié le 05/11/1942 à Alger à Christiane Granier, décédé en 1952 (lieu exact inconnu, probablement Algérie — absent du fichier INSEE des décès France)',
       parents: null,
+      liens: [
+        { titre: 'Geneanet — acte de naissance, Naissances lettres L-O 1913-1922, Marseille (registre 2211458, 29/08/1921)', url: 'https://www.geneanet.org/registres/view/2211458' },
+        { titre: 'Geneanet — arbre dsammut (Christiane Granier × André F. A. Marguet, 1942)', url: 'https://gw.geneanet.org/dsammut?lang=fr&n=granier&p=christiane' },
+        { titre: 'Geneanet — arbre pierrebenoliel (André F. A. Marguet)', url: 'https://gw.geneanet.org/pierrebenoliel?lang=fr&n=marguet&p=andre+francois+auguste' }
+      ],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 (Geneanet, arbres dsammut/pierrebenoliel + archives Naissances Marseille lettres L-O 1913-1922) : né 29/08/1921 à Marseille, marié 05/11/1942 à Alger. Parents non trouvés en ligne (acte de naissance Marseille sur Geneanet Premium)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier. Romain précise (14/12/2026) que sa famille était originaire du CENTRE de la France avant Alger, et non de Marseille. Parents non trouvés en ligne : l’acte de naissance de Marseille (registre 2211458) les mentionnerait, à lire directement dans le navigateur. Décès 1952 non retrouvé dans le fichier INSEE (décès France) : probablement survenu en Algérie."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
