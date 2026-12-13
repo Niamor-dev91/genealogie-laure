@@ -137,14 +137,14 @@ const DATA = {
       parents: ['louis-a', 'suzanne-h-blanchard']
     },
     'madeleine': {
-      prenom: 'Madeleine A.', nom: 'BERTHIER', sexe: 'F',
+      prenom: 'Marie-Madeleine A.', nom: 'BERTHIER', sexe: 'F',
       naissance: 1876, deces: 1918,
-      parents: [null, 'marie-barras']
+      parents: null
     },
     'leon-favre': {
       prenom: 'Léon', nom: 'FAVRE', sexe: 'M',
       naissance: 1874, deces: 1941,
-      parents: null
+      parents: [null, 'marie-barras']
     },
 
     // ----- Génération 5 : 3 fois arrière-grands-parents -----
@@ -191,7 +191,7 @@ const DATA = {
     'marie-barras': {
       prenom: 'Marie', nom: 'BARRAS', sexe: 'F',
       naissance: 1844, deces: 1896,
-      parents: null
+      parents: [null, 'louise']
     },
 
     // ----- Génération 6 : 4 fois arrière-grands-parents -----
@@ -224,13 +224,20 @@ const DATA = {
     'emmanuel': {
       prenom: 'Emmanuel M.', nom: 'LEBRUMENT', sexe: 'M',
       naissance: 1771, deces: 1847,
-      parents: ['pierre-f-duchesne', 'rose-e-perier'],
+      parents: null,
       possiblement: true
     },
     'adelaide-duchesne': {
       prenom: 'Adélaïde H.', nom: 'DUCHESNE', sexe: 'F',
       naissance: 1779, deces: 1824,
-      parents: null
+      parents: ['pierre-f-duchesne', 'rose-e-perier']
+    },
+    'philippine': {
+      prenom: 'Sainte Philippine', nom: 'DUCHESNE', sexe: 'F',
+      naissance: null, deces: null,
+      parents: ['pierre-f-duchesne', 'rose-e-perier'],
+      possiblement: true,
+      note: 'Sœur d\'Adélaïde H. Duchesne — probablement Sainte Philippine Duchesne (1769-1852), à vérifier'
     },
 
     // ----- Génération 7 : 5 fois arrière-grands-parents (haut de la source) -----

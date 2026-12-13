@@ -28,6 +28,8 @@
     return (p.prenom + ' ' + (p.nom || '')).trim();
   }
   // Personnes non atteintes en partant de la racine = branches à raccorder
+  // (on exclut celles qui ont au moins un parent dans l'arbre : elles sont
+  //  affichées via la fratrie dans le panneau de détail)
   function calculerARaccorder() {
     const atteints = new Set();
     (function parcourir(id) {
@@ -36,7 +38,24 @@
       const p = get(id);
       if (p.parents) p.parents.forEach(parcourir);
     })(racineCourante);
-    return Object.keys(DATA.personnes).filter(id => !atteints.has(id));
+    return Object.keys(DATA.personnes).filter(id => {
+      if (atteints.has(id)) return false;
+      const p = get(id);
+      const aUnParentDansLArbre = (p.parents || []).some(pid => pid && atteints.has(pid));
+      return !aUnParentDansLArbre;
+    });
+  }
+
+  function fratrieDe(id) {
+    const p = get(id);
+    if (!p.parents) return [];
+    const parentIds = p.parents.filter(Boolean);
+    if (parentIds.length === 0) return [];
+    return Object.keys(DATA.personnes).filter(pid => {
+      if (pid === id) return false;
+      const q = get(pid);
+      return q.parents && q.parents.filter(Boolean).some(x => parentIds.includes(x));
+    });
   }
   function datesTexte(p) {
     const n = p.naissance != null ? p.naissance : '?';
@@ -197,6 +216,10 @@
 
       '<h3>Enfants</h3><ul>' +
       (enfantsDe(id).map(pid => lignePersonne(pid, true)).join('') || '<li>Non renseignés</li>') +
+      '</ul>' +
+
+      '<h3>Fratrie</h3><ul>' +
+      (fratrieDe(id).map(pid => lignePersonne(pid, true)).join('') || '<li>Non renseignée</li>') +
       '</ul>' +
 
       '<button class="btn-racine" id="btn-voir-ascendance">Voir l\'ascendance de ' + p.prenom + '</button>';
