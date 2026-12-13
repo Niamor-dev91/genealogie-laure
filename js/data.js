@@ -4,6 +4,11 @@
 // RÈGLE (voir contexte.md) : toute fiche doit citer sa source
 // dans `note`. En cas de doute → poser la question à
 // l'utilisateur avant d'écrire. Mieux vaut "Inconnu" qu'un lien faux.
+// ------------------------------------------------------------
+// Champs d'une fiche :
+//   metier        : métier / profession (optionnel, affiché sur la fiche)
+//   liens         : [{titre, url}] — ex. page Wikipédia, publications
+//   dateNaissance : date complète JJ/MM/AAAA si connue (optionnel)
 // ============================================================
 
 const DATA = {

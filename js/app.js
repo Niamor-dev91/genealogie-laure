@@ -91,8 +91,8 @@
     liens = [];
     const racine = DATA.racine;
     if (!racine || !get(racine)) return;
-    const occupe = new Map(); // "gen|y" -> true
-    const traites = new Set();
+    const occupe = new Map();      // "gen|y" -> true
+    const developpes = new Set(); // nœuds dont on a déjà placé parents/fratrie
 
     function yLibre(gen, ySouhaite) {
       let y = ySouhaite;
@@ -101,8 +101,6 @@
     }
 
     function placer(id, gen, ySouhaite) {
-      if (traites.has(id)) return positions.get(id).y;
-      traites.add(id);
       let y;
       if (positions.has(id)) {
         y = positions.get(id).y;
@@ -111,8 +109,21 @@
         positions.set(id, { gen, y });
         occupe.set(gen + '|' + y, true);
       }
+      if (developpes.has(id)) return y;
+      developpes.add(id);
+
       const p = get(id);
-      if (deplies.has(id) && p.parents) {
+      if (!deplies.has(id)) return y;
+
+      // 1) Fratrie : affichée au même niveau (même génération)
+      fratrieDe(id).forEach((fid, i) => {
+        placer(fid, gen, y + (i + 1));
+        const fp = get(fid).parents || [];
+        fp.filter(Boolean).forEach(pid => liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain }));
+      });
+
+      // 2) Parents : au niveau suivant
+      if (p.parents) {
         const pars = p.parents.filter(Boolean);
         pars.forEach((pid, i) => {
           const yCible = pars.length === 1 ? y : (i === 0 ? y - 0.5 : y + 0.5);
@@ -196,11 +207,12 @@
       '<div class="p-nom">' + (p.nom || '—') + '</div>' +
       '<div class="p-prenom">' + p.prenom + '</div>' +
       '<div class="p-dates">' + datesTexte(p) + '</div>' +
+      (p.metier ? '<div class="p-metier">' + p.metier + '</div>' : '') +
       (p.possiblement ? '<span class="badge-inc">possiblement</span>' : '');
 
     if (aDesParents(id)) {
       const ouvert = deplies.has(id);
-      html += '<button class="btn-toggle" title="' + (ouvert ? 'Replier les parents' : 'Voir les parents') + '">' + (ouvert ? '−' : '+') + '</button>';
+      html += '<button class="btn-toggle" title="' + (ouvert ? 'Replier (parents et fratrie)' : 'Déplier (parents et fratrie)') + '">' + (ouvert ? '−' : '+') + '</button>';
     }
     html += '<button class="btn-info" title="Fiche détaillée">i</button>';
     el.innerHTML = html;
@@ -272,6 +284,13 @@
       '<h3>Fratrie</h3><ul>' +
       (fratrieDe(id).map(lignePersonne).join('') || '<li>Non renseignée</li>') +
       '</ul>' +
+
+      (p.metier ? '<h3>Métier</h3><p class="metier">' + p.metier + '</p>' : '') +
+
+      (p.liens && p.liens.length
+        ? '<h3>Liens</h3><ul class="liens">' + p.liens.map(l =>
+            '<li><a href="' + l.url + '" target="_blank" rel="noopener noreferrer">' + l.titre + ' ↗</a></li>').join('') + '</ul>'
+        : '') +
 
       (p.note ? '<p class="note">' + p.note + '</p>' : '') +
 
