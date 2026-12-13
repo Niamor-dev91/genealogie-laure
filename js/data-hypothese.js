@@ -69,7 +69,7 @@ const DATA = {
       naissance: 1944, deces: null, enVie: true,
       parents: ['louis-mph', 'odette'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Né en 1944 (confirmation de Romain, 13/12/2026). Validé par Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain (petit-fils), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Né en 1944 (confirmation de Romain, 13/12/2026). Validé par Romain (utilisateur), 13/12/2026. Liens publiés avec l'accord explicite de Romain (petit-fils), 13/12/2026. Le PDF Aerostories mentionne Pierre Boutroux comme ingénieur d'essais au 1er vol du SA 321 F 01 le 07/04/1967 (vérifié dans le texte du PDF, 13/12/2026). Vivant : pas de recherche en ligne (RGPD)."
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
@@ -82,7 +82,10 @@ const DATA = {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
-      liens: [{ titre: 'Répertoire IESF — profil de Pierre Boutroux', url: 'https://repertoire.iesf.fr/#profile/8961388d5906972a21eb8bf405f6933b' }],
+      liens: [
+        { titre: 'Répertoire IESF — profil de Pierre Boutroux', url: 'https://repertoire.iesf.fr/#profile/8961388d5906972a21eb8bf405f6933b' },
+        { titre: 'Aerostories — PDF SE3210 / SA321 Super Frelon (Pierre Boutroux, ingénieur d’essais, 1er vol 07/04/1967)', url: 'http://aerostories2.free.fr/acrobat/helico/liron/heli_france/SE3210.pdf' }
+      ],
       confiance: 100,
       note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Année 1932 confirmée par Romain (utilisateur), 13/12/2026. Ne pas confondre avec Pierre Léon Boutroux (1880-1922), mathématicien, fils d'Émile Boutroux (voir fiche pierre-boutroux-math). Vivant : pas de recherche en ligne (RGPD)."
     },
