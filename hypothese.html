@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbre hypothétique — Famille Laure</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="topbar">
+    <div class="brand">
+      <h1>Arbre généalogique</h1>
+      <span class="subtitle">Famille Laure</span>
+    </div>
+
+    <nav class="tabs">
+      <a href="index.html" class="tab">✓ Consolidé</a>
+      <a href="hypothese.html" class="tab active">🧪 Hypothétique</a>
+    </nav>
+
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Rechercher une personne…" autocomplete="off">
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="controls">
+      <button id="zoom-out" title="Dézoomer">−</button>
+      <span id="zoom-level">100%</span>
+      <button id="zoom-in" title="Zoomer">+</button>
+      <button id="zoom-reset" title="Réinitialiser la vue">⟲</button>
+      <button id="recenter" title="Revenir à la racine">⌂</button>
+    </div>
+  </header>
+
+  <div class="bandeau-hypothese">
+    🧪 <strong>Arbre hypothétique</strong> — construit à partir de <code>Ressource/Gebea.png</code>, <code>Ressource/genae2.pdf</code>
+    et de recherches Internet publiques (sources citées dans chaque fiche). Les liens marqués <em>« possiblement »</em> sont à vérifier.
+    La version validée avec Romain est dans l'onglet <a href="index.html">✓ Consolidé</a>.
+  </div>
+
+  <main id="main">
+    <section id="tree-wrap">
+      <div id="tree-viewport">
+        <div id="tree-canvas">
+          <svg id="tree-links"></svg>
+          <div id="tree-nodes"></div>
+        </div>
+      </div>
+      <p id="tree-hint">Cliquez sur une fiche : la fiche détaillée s'ouvre à droite et l'arbre se déplie / replie · glisser pour déplacer · molette pour zoomer</p>
+    </section>
+
+    <aside id="panel" class="hidden">
+      <button id="panel-close" title="Fermer">✕</button>
+      <div id="panel-content"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Site statique hébergé sur GitHub Pages ·
+      <a href="https://github.com/Niamor-dev91/genealogie-laure" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+      · <a href="contexte.md" target="_blank" rel="noopener">Règles de saisie (contexte.md)</a>
+    </p>
+  </footer>
+
+  <script src="js/data-hypothese.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
