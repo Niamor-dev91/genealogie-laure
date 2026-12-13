@@ -78,7 +78,7 @@ const DATA = {
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Année 1932 confirmée par Romain (utilisateur), 13/12/2026. Validé par Romain, 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Année 1932 confirmée par Romain (utilisateur), 13/12/2026. Ne pas confondre avec Pierre Léon Boutroux (1880-1922), mathématicien, fils d'Émile Boutroux (voir fiche pierre-boutroux-math). Vivant : pas de recherche en ligne (RGPD)."
     },
     'francoise': {
       prenom: 'Françoise', nom: 'ETCHEBERRY', sexe: 'F',
@@ -174,7 +174,7 @@ const DATA = {
       metier: 'Philosophe, membre de l’Académie française (1912), professeur à la Sorbonne',
       liens: [{ titre: 'Wikipédia — Émile Boutroux', url: 'https://fr.wikipedia.org/wiki/%C3%89mile_Boutroux' }],
       confiance: 95,
-      note: "Source : Wikipédia (13/12/2026). Frère de Léon Boutroux (chimiste) — mêmes parents (Louis Adrien Boutroux × Suzanne Hortense Blanchard). Épouse Aline Poincaré (09/10/1878)."
+      note: "Source : Wikipédia (13/12/2026). Frère de Léon Boutroux (chimiste) — mêmes parents (Louis Adrien Boutroux × Suzanne Hortense Blanchard). Épouse Aline Poincaré (09/10/1878, voir fiche) ; fils Pierre Léon Boutroux (1880-1922, mathématicien, voir fiche pierre-boutroux-math) et Louise Boutroux (épouse Pierre Villey)."
     },
     'pierre-f-duchesne': {
       prenom: 'Pierre-François', nom: 'DUCHESNE', sexe: 'M',
@@ -220,6 +220,65 @@ const DATA = {
       liens: [{ titre: 'Wikipédia — Jacques II Perier', url: 'https://fr.wikipedia.org/wiki/Jacques_II_Perier' }],
       confiance: 90,
       note: "Source : Wikipédia + Geneanet publics (13/12/2026). Père de Rose-Euphrasine Périer. Famille Périer (banquiers/industriels du Dauphiné)."
+    },
+
+    // ===== Famille Poincaré (alliée par Aline Poincaré, épouse d'Émile Boutroux) =====
+    'pierre-boutroux-math': {
+      prenom: 'Pierre Léon', nom: 'BOUTROUX', sexe: 'M',
+      naissance: 1880, deces: 1922,
+      dateNaissance: '06/12/1880', dateDeces: '1922 (25/06 ou 15/08 selon sources)',
+      lieu: 'né à Paris 5e',
+      parents: ['emile-boutroux', 'aline-poincare'],
+      metier: 'Mathématicien, historien des sciences, professeur à la Sorbonne et au Collège de France',
+      liens: [{ titre: 'Wikipédia — Pierre Boutroux (mathématicien)', url: 'https://fr.wikipedia.org/wiki/Pierre_Boutroux' }],
+      confiance: 95,
+      note: "Source : Wikipédia (13/12/2026). Fils d'Émile Boutroux × Aline Poincaré (sœur d'Henri Poincaré). Neveu de Léon Boutroux (chimiste). Ne pas confondre avec le grand-père Pierre Boutroux (1932)."
+    },
+    'aline-poincare': {
+      prenom: 'Aline', nom: 'POINCARÉ', sexe: 'F',
+      naissance: 1856, deces: 1919,
+      parents: ['leon-poincare', 'eugenie-launois'],
+      liens: [{ titre: 'Wikipédia — Famille Poincaré', url: 'https://fr.wikipedia.org/wiki/Famille_Poincar%C3%A9' }],
+      confiance: 95,
+      note: "Source : Wikipédia (13/12/2026). Sœur d'Henri Poincaré. Épouse d'Émile Boutroux le 09/10/1878 à Nancy."
+    },
+    'henri-poincare': {
+      prenom: 'Henri', nom: 'POINCARÉ', sexe: 'M',
+      naissance: 1854, deces: 1912,
+      dateNaissance: '29/04/1854', dateDeces: '17/07/1912',
+      lieu: 'né à Nancy, mort à Paris',
+      parents: ['leon-poincare', 'eugenie-launois'],
+      metier: 'Mathématicien (géométrie, topologie, mécanique céleste, physique mathématique)',
+      liens: [{ titre: 'Wikipédia — Henri Poincaré', url: 'https://fr.wikipedia.org/wiki/Henri_Poincar%C3%A9' }],
+      confiance: 100,
+      note: "Source : Wikipédia (13/12/2026). Frère d'Aline Poincaré (épouse d'Émile Boutroux) — donc oncle par alliance de la famille Boutroux. Cousin germain de Raymond Poincaré."
+    },
+    'leon-poincare': {
+      prenom: 'Émile Léon', nom: 'POINCARÉ', sexe: 'M',
+      naissance: 1828, deces: 1892,
+      dateNaissance: '16/08/1828', dateDeces: '15/09/1892',
+      lieu: 'Nancy',
+      parents: null,
+      metier: 'Médecin, professeur d’anatomie, doyen de la faculté de médecine de Nancy',
+      liens: [{ titre: 'Wikipédia — Léon Poincaré', url: 'https://fr.wikipedia.org/wiki/L%C3%A9on_Poincar%C3%A9' }],
+      confiance: 100,
+      note: "Source : Wikipédia (13/12/2026). Père d'Henri et d'Aline Poincaré. Frère d'Antoni Poincaré (père de Raymond Poincaré). Ne pas confondre avec Léon Boutroux (chimiste)."
+    },
+    'eugenie-launois': {
+      prenom: 'Marie Pierrette Eugénie', nom: 'LAUNOIS', sexe: 'F',
+      naissance: 1830, deces: 1897,
+      parents: null,
+      confiance: 95,
+      note: "Source : Wikipédia (Famille Poincaré, 13/12/2026). Mère d'Henri et d'Aline Poincaré."
+    },
+    'raymond-poincare': {
+      prenom: 'Raymond', nom: 'POINCARÉ', sexe: 'M',
+      naissance: 1860, deces: 1934,
+      parents: null,
+      metier: 'Avocat, homme d’État, président de la République française (1913-1920)',
+      liens: [{ titre: 'Wikipédia — Raymond Poincaré', url: 'https://fr.wikipedia.org/wiki/Raymond_Poincar%C3%A9' }],
+      confiance: 95, possiblement: true,
+      note: "Source : Wikipédia (13/12/2026). Fils d'Antoni Poincaré (frère de Léon Poincaré) : cousin germain d'Henri Poincaré — lien de cousinage (pas d'ascendance directe avec les Laure)."
     },
 
     // ===== Ponts ancestraux (relient les pages Wikipédia à l'arbre ; généalogie seule) =====
