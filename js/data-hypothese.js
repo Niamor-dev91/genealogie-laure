@@ -260,14 +260,33 @@ const DATA = {
       complet: 'André François Auguste Marguet',
       naissance: 1921, deces: 1952, dateNaissance: '29/08/1921',
       lieu: 'né le 29/08/1921 à Marseille (13), marié le 05/11/1942 à Alger à Christiane Granier, décédé en 1952 (lieu exact inconnu, probablement Algérie — absent du fichier INSEE des décès France)',
-      parents: null,
+      parents: ['melard-emile'], possiblement: true, lienIncertain: true,
       liens: [
-        { titre: 'Geneanet — acte de naissance, Naissances lettres L-O 1913-1922, Marseille (registre 2211458, 29/08/1921)', url: 'https://www.geneanet.org/registres/view/2211458' },
+        { titre: 'Geneanet registres — Marseille naissances L-O 1913-1922, p. 206 : acte de naissance MARGUET André François Auguste, 29/08/1921 (lu par Romain)', url: 'https://www.geneanet.org/registres/view/2211458/206?individu_filter=60925565' },
         { titre: 'Geneanet — arbre dsammut (Christiane Granier × André F. A. Marguet, 1942)', url: 'https://gw.geneanet.org/dsammut?lang=fr&n=granier&p=christiane' },
         { titre: 'Geneanet — arbre pierrebenoliel (André F. A. Marguet)', url: 'https://gw.geneanet.org/pierrebenoliel?lang=fr&n=marguet&p=andre+francois+auguste' }
       ],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier. Romain précise (14/12/2026) que sa famille était originaire du CENTRE de la France avant Alger, et non de Marseille. Parents non trouvés en ligne : l’acte de naissance de Marseille (registre 2211458) les mentionnerait, à lire directement dans le navigateur. Décès 1952 non retrouvé dans le fichier INSEE (décès France) : probablement survenu en Algérie."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier. ACTE DE NAISSANCE lu par Romain (14/12/2026, registre 2211458 p. 206) : « Marguet André François Auguste, fils de Émile Mélard, né le 29-8-1921 » — la mère (nom de famille MARGUET) n’apparaît pas sur la ligne visible, à confirmer. Romain précise (14/12/2026) que la famille était originaire du CENTRE de la France avant Alger, et non de Marseille (cohérent avec le nom MÉLARD, porté en Allier / Haute-Loire / Puy-de-Dôme). Décès 1952 non retrouvé dans le fichier INSEE (décès France) : probablement survenu en Algérie. Sœur : Yvonne Nathalie Lucienne Marguet (née 15/01/1921, décédée 04/11/1921 — même page du registre)."
+    },
+    'melard-emile': {
+      prenom: 'Émile', nom: 'MÉLARD', sexe: 'M',
+      naissance: null, deces: null,
+      lieu: 'origine probablement le CENTRE de la France (Allier / Haute-Loire / Puy-de-Dôme = zone du nom Mélard), puis Marseille, puis Alger',
+      parents: null, possiblement: true,
+      confiance: 40,
+      note: "Père d’André François Auguste Marguet (29/08/1921, Marseille) selon l’acte de naissance (registre 2211458 p. 206, lu par Romain 14/12/2026) : « fils de Émile Mélard ». Époque supposée : né vers 1885-1900 (à confirmer). Aucun acte Mélard trouvé en ligne à Marseille/Alger/Algérie (Geneanet fonds, 14/12/2026). Mère d’André non identifiée (la ligne de l’acte ne la nomme pas — à confirmer, peut-être un « et de … » illisible). Recherches à poursuivre : acte de mariage d’Émile Mélard avec une MARGUET (~1910-1920, centre de la France), acte de naissance d’Émile Mélard dans l’Allier/la Haute-Loire/le Puy-de-Dôme."
+    },
+    'yvonne-marguet': {
+      prenom: 'Yvonne Nathalie Lucienne', nom: 'MARGUET', sexe: 'F',
+      naissance: 1921, deces: 1921, dateNaissance: '15/01/1921', dateDeces: '04/11/1921',
+      lieu: 'née à Marseille, décédée à Marseille à 9 mois (lecture partielle de l’acte)',
+      parents: ['melard-emile'], possiblement: true, lienIncertain: true,
+      liens: [
+        { titre: 'Geneanet registres — Marseille naissances L-O 1913-1922, p. 206 (MARGUET Yvonne Nathalie Lucienne, 15/01/1921)', url: 'https://www.geneanet.org/registres/view/2211458/206' }
+      ],
+      confiance: 60,
+      note: "Sœur d’André François Auguste Marguet. Registre 2211458 p. 206 (lu par Romain 14/12/2026) : « MARGUET Yvonne Nathalie Lucienne », née le 15/01/1921 à Marseille, « décédée le 4 nov [1921] » (lecture partielle). Transcription Geneanet (tables décennales 1913-1922, p. 206) confirme le nom complet et la naissance du 15/01/1921 à Marseille."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
