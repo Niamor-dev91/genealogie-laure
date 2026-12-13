@@ -16,7 +16,8 @@ const DATA = {
       prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+      liens: [{ titre: 'Répertoire IESF — profil de Romain Laure', url: 'https://repertoire.iesf.fr/#profile/c9f9e5b12a7a15afef58545a45261594' }],
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain, 13/12/2026."
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
@@ -28,7 +29,11 @@ const DATA = {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
       naissance: 1995, deces: null, enVie: true, dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents)."
+      liens: [
+        { titre: 'Inserm U1185 Paris-Saclay — travail de Cécilia Laure (2022-2023)', url: 'https://www.inserm.u1185.universite-paris-saclay.fr/annee-2022-2023/' },
+        { titre: 'ScienceDirect — KDM1A et pancréas endocrine chez le rat (2023)', url: 'https://www.sciencedirect.com/science/article/abs/pii/S0003426623002639' }
+      ],
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents). Liens publications publiés avec l'accord de Romain, 13/12/2026."
     },
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',

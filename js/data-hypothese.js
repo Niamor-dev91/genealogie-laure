@@ -25,8 +25,9 @@ const DATA = {
       prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
+      liens: [{ titre: 'Répertoire IESF — profil de Romain Laure', url: 'https://repertoire.iesf.fr/#profile/c9f9e5b12a7a15afef58545a45261594' }],
       confiance: 100,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain, 13/12/2026."
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
@@ -39,8 +40,12 @@ const DATA = {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
       naissance: 1995, deces: null, enVie: true, dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
+      liens: [
+        { titre: 'Inserm U1185 Paris-Saclay — travail de Cécilia Laure (2022-2023)', url: 'https://www.inserm.u1185.universite-paris-saclay.fr/annee-2022-2023/' },
+        { titre: 'ScienceDirect — KDM1A et pancréas endocrine chez le rat (2023)', url: 'https://www.sciencedirect.com/science/article/abs/pii/S0003426623002639' }
+      ],
       confiance: 100,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain. Liens publications publiés avec l'accord de Romain, 13/12/2026."
     },
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
@@ -64,7 +69,7 @@ const DATA = {
       naissance: 1944, deces: null, enVie: true,
       parents: ['louis-mph', 'odette'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Né en 1944 (confirmation de Romain, 13/12/2026). Validé par Romain (utilisateur), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Né en 1944 (confirmation de Romain, 13/12/2026). Validé par Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain (petit-fils), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
@@ -77,6 +82,7 @@ const DATA = {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
+      liens: [{ titre: 'Répertoire IESF — profil de Pierre Boutroux', url: 'https://repertoire.iesf.fr/#profile/8961388d5906972a21eb8bf405f6933b' }],
       confiance: 100,
       note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Année 1932 confirmée par Romain (utilisateur), 13/12/2026. Ne pas confondre avec Pierre Léon Boutroux (1880-1922), mathématicien, fils d'Émile Boutroux (voir fiche pierre-boutroux-math). Vivant : pas de recherche en ligne (RGPD)."
     },
