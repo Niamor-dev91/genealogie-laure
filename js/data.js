@@ -12,11 +12,12 @@ const DATA = {
 
   personnes: {
     'romain': {
-      prenom: 'Romain', nom: 'LAURE', sexe: 'M',
+      prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       complet: 'Romain Bernard Pierre Louis Christophe Laure',
-      naissance: null, deces: null, enVie: true,
+      naissance: 1991, deces: null, enVie: true,
+      dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Prénoms complets à confirmer."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née le 10/07/1991. Prénoms complets à confirmer."
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
@@ -28,22 +29,23 @@ const DATA = {
     },
     'cecilia': {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
-      naissance: null, deces: null,
+      naissance: 1995, deces: null,
+      dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
-      possiblement: true,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain. Prénoms possibles : Marie-Cécile / Catherine Françoise — à confirmer. Nom de famille Laure — à confirmer."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain (mêmes parents). Née le 23/06/1995. Prénoms secondaires autrefois évoqués (Marie-Cécile / Catherine Françoise) : à confirmer."
     },
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
-      naissance: null, deces: null,
+      naissance: 1964, deces: null,
+      dateNaissance: '26/11/1964',
       parents: null,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Né le 26/11/1964."
     },
     'florence': {
       prenom: 'Florence', nom: 'LAURE', sexe: 'F',
       naissance: null, deces: null,
       parents: null,
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026 : « Florence Laure ». La mère de Romain. (L'image Ressource/Gebea.png indique « Boutroux » — à vérifier.)"
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026 : « Florence Laure », mère de Romain. Date de naissance à confirmer (l'utilisateur a dit « 10/07/1665 », probablement une coquille — en attente de confirmation). L'image Ressource/Gebea.png indique « Boutroux » — à vérifier."
     }
   }
 };
