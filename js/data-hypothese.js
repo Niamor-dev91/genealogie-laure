@@ -63,29 +63,29 @@ const DATA = {
       prenom: 'Bernard', nom: 'LAURE', sexe: 'M',
       naissance: null, deces: null, enVie: true,
       parents: ['louis-mph', 'odette'],
-      confiance: 70,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Vivant : pas de recherche en ligne (RGPD)."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Vivant : pas de recherche en ligne (RGPD)."
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
       naissance: null, deces: null, enVie: true,
       parents: ['andre', 'christiane'],
-      confiance: 70,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Vivante : pas de recherche en ligne (RGPD)."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
     },
     'pierre-boutroux': {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
-      confiance: 70,
-      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Vivant : pas de recherche en ligne (RGPD)."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png (1932, en vie) + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Année de naissance en cours de vérification par Romain (1932 sur la source image). Vivant : pas de recherche en ligne (RGPD)."
     },
     'francoise': {
       prenom: 'Françoise', nom: 'ETCHEBERRY', sexe: 'F',
       naissance: 1939, deces: null, enVie: true,
       parents: ['jean-e', 'marie-aimee'],
-      confiance: 70,
-      note: "Source : Ressource/Gebea.png + genae2.pdf (1939, en vie). Vivante : pas de recherche en ligne (RGPD)."
+      confiance: 100,
+      note: "Source : Ressource/Gebea.png + genae2.pdf (1939, en vie). Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
     },
 
     // ===== Arrière-grands-parents (ponts de l'arbre, Gebea.png + genae2.pdf) =====
