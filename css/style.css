@@ -1,20 +1,21 @@
 /* ============================================================
    Arbre généalogique — Famille Laure
+   Design sobre & ergonomique : clic sur une fiche = déplier/
+   replier ses parents. Bouton ⓘ = fiche détaillée.
    ============================================================ */
 :root {
-  --bg: #f4f1ec;
-  --bg-panel: #ffffff;
-  --ink: #2b2b2b;
-  --ink-soft: #6b6b6b;
-  --line: #d8d2c8;
-  --accent: #7a5c3e;
-  --homme: #dce9f5;
-  --homme-bord: #7fa8cc;
-  --femme: #f7e3da;
-  --femme-bord: #d69a85;
-  --incertain: #e8a13a;
-  --selection: #7a5c3e;
-  --radius: 10px;
+  --bg: #f6f6f4;
+  --carte: #ffffff;
+  --ink: #26282b;
+  --ink-soft: #7a7d82;
+  --line: #e4e4e0;
+  --homme: #3f7fbf;
+  --femme: #c96a8e;
+  --accent: #26282b;
+  --incertain: #d98e2b;
+  --ombre: 0 2px 10px rgba(30, 30, 30, .08);
+  --ombre-forte: 0 6px 22px rgba(30, 30, 30, .16);
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +23,7 @@
 html, body {
   margin: 0;
   height: 100%;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--bg);
   color: var(--ink);
 }
@@ -31,138 +32,133 @@ html, body {
 #topbar {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 10px 20px;
-  background: var(--bg-panel);
+  gap: 20px;
+  padding: 10px 18px;
+  background: var(--carte);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 50;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-icon { font-size: 28px; }
-.brand h1 { font-size: 18px; margin: 0; }
-.brand .subtitle { margin: 0; font-size: 12px; color: var(--ink-soft); }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand h1 { font-size: 17px; margin: 0; font-weight: 650; }
+.brand .subtitle { font-size: 12px; color: var(--ink-soft); }
 
-.search-box { position: relative; flex: 1; max-width: 420px; }
+.search-box { position: relative; flex: 1; max-width: 380px; }
 #search {
   width: 100%;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 14px;
+  background: var(--bg);
   outline: none;
 }
-#search:focus { border-color: var(--accent); }
+#search:focus { border-color: var(--ink-soft); background: #fff; }
 .search-results {
   position: absolute;
-  top: 110%;
+  top: 115%;
   left: 0; right: 0;
-  background: var(--bg-panel);
+  background: var(--carte);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 6px 18px rgba(0,0,0,.12);
-  max-height: 300px;
+  box-shadow: var(--ombre-forte);
+  max-height: 280px;
   overflow: auto;
   z-index: 60;
 }
-.search-results .result {
-  padding: 8px 14px;
-  cursor: pointer;
-  font-size: 14px;
-}
-.search-results .result:hover { background: #f0ebe3; }
+.search-results .result { padding: 9px 14px; cursor: pointer; font-size: 14px; }
+.search-results .result:hover { background: var(--bg); }
 .search-results .result .dates { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
 
-.controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.controls { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .controls button {
-  width: 34px; height: 34px;
+  min-width: 32px; height: 32px;
   border: 1px solid var(--line);
-  background: var(--bg-panel);
+  background: var(--carte);
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
+  color: var(--ink);
 }
-.controls button:hover { background: #f0ebe3; }
-#zoom-level { font-size: 12px; color: var(--ink-soft); min-width: 42px; text-align: center; }
+.controls button:hover { background: var(--bg); }
+#zoom-level { font-size: 12px; color: var(--ink-soft); min-width: 44px; text-align: center; }
 
 /* ---------- Zone de l'arbre ---------- */
 #main { display: flex; align-items: stretch; }
 
-#tree-wrap {
-  position: relative;
-  flex: 1;
-  height: calc(100vh - 120px);
-  min-height: 480px;
-  overflow: hidden;
-}
-#tree-viewport {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  cursor: grab;
-}
+#tree-wrap { position: relative; flex: 1; height: calc(100vh - 110px); min-height: 460px; overflow: hidden; }
+#tree-viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; }
 #tree-viewport.dragging { cursor: grabbing; }
-#tree-canvas {
-  position: absolute;
-  top: 0; left: 0;
-  transform-origin: 0 0;
-}
+#tree-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 #tree-links { position: absolute; top: 0; left: 0; overflow: visible; }
-#tree-links path {
-  fill: none;
-  stroke: #b3a894;
-  stroke-width: 2;
-}
+#tree-links path { fill: none; stroke: #c8c8c4; stroke-width: 2; }
 #tree-links path.incertain { stroke: var(--incertain); stroke-dasharray: 6 4; }
 
 #tree-nodes { position: absolute; top: 0; left: 0; }
 .person {
   position: absolute;
-  width: 148px;
-  min-height: 74px;
-  background: var(--bg-panel);
-  border: 2px solid var(--line);
+  width: 196px;
+  background: var(--carte);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
   border-radius: var(--radius);
-  padding: 8px 10px;
+  box-shadow: var(--ombre);
+  padding: 10px 12px 12px;
   cursor: pointer;
   user-select: none;
   transition: box-shadow .15s, transform .15s;
 }
-.person:hover { box-shadow: 0 4px 14px rgba(0,0,0,.15); transform: translateY(-2px); }
-.person.selected {
-  border-color: var(--selection);
-  box-shadow: 0 0 0 3px rgba(122,92,62,.25), 0 6px 16px rgba(0,0,0,.18);
-}
-.person.homme { background: var(--homme); border-color: var(--homme-bord); }
-.person.femme { background: var(--femme); border-color: var(--femme-bord); }
-.person .p-nom {
-  font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: .3px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.person .p-prenom { font-size: 13px; margin-top: 1px; }
-.person .p-dates { font-size: 11px; color: var(--ink-soft); margin-top: 3px; }
+.person:hover { box-shadow: var(--ombre-forte); transform: translateY(-1px); }
+.person.homme { border-left-color: var(--homme); }
+.person.femme { border-left-color: var(--femme); }
+.person.selected { outline: 2px solid var(--ink); outline-offset: 2px; }
+.person .p-nom { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person .p-prenom { font-size: 13px; color: var(--ink); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person .p-dates { font-size: 11.5px; color: var(--ink-soft); margin-top: 3px; }
 .person .badge-inc {
-  position: absolute;
-  top: -9px; right: -9px;
+  display: inline-block;
   background: var(--incertain);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
-  border-radius: 10px;
-  padding: 2px 7px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-top: 5px;
 }
-.person.surlignee { outline: 3px solid #3a7bd5; outline-offset: 2px; }
+.person .btn-toggle {
+  position: absolute;
+  bottom: -11px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--carte);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+}
+.person .btn-toggle:hover { background: var(--ink); color: #fff; }
+.person .btn-info {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--carte);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-style: italic;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+.person .btn-info:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 .arbre-vide {
   position: absolute;
-  top: 35%;
-  left: 0;
+  top: 35%; left: 0;
   width: 100%;
   text-align: center;
   color: var(--ink-soft);
@@ -172,28 +168,29 @@ html, body {
 
 #tree-hint {
   position: absolute;
-  bottom: 10px; left: 50%;
+  bottom: 12px; left: 50%;
   transform: translateX(-50%);
-  background: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.9);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 4px 14px;
+  border-radius: 999px;
+  padding: 5px 16px;
   font-size: 12px;
   color: var(--ink-soft);
   pointer-events: none;
+  white-space: nowrap;
 }
 
 /* ---------- Panneau latéral ---------- */
 #panel {
-  width: 320px;
+  width: 330px;
   flex-shrink: 0;
-  background: var(--bg-panel);
+  background: var(--carte);
   border-left: 1px solid var(--line);
   padding: 20px;
   overflow-y: auto;
-  height: calc(100vh - 120px);
+  height: calc(100vh - 110px);
   position: sticky;
-  top: 61px;
+  top: 57px;
   z-index: 40;
 }
 #panel.hidden { display: none; }
@@ -201,72 +198,58 @@ html, body {
   float: right;
   border: none;
   background: none;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   color: var(--ink-soft);
 }
-#panel h2 { margin: 0 0 2px; font-size: 20px; }
-#panel .p-dates-big { color: var(--ink-soft); margin: 0 0 14px; font-size: 14px; }
+#panel h2 { margin: 0 0 2px; font-size: 19px; }
+#panel .p-complet { color: var(--ink-soft); font-size: 13px; margin: 0 0 2px; }
+#panel .p-dates-big { color: var(--ink-soft); margin: 0 0 12px; font-size: 14px; }
 #panel h3 {
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: .6px;
-  color: var(--accent);
+  letter-spacing: .7px;
+  color: var(--ink-soft);
   border-bottom: 1px solid var(--line);
   padding-bottom: 4px;
-  margin: 18px 0 8px;
+  margin: 18px 0 6px;
 }
 #panel ul { list-style: none; margin: 0; padding: 0; }
-#panel li {
-  padding: 6px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-}
-#panel li:hover { background: #f0ebe3; }
+#panel li { padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+#panel li:hover { background: var(--bg); }
 #panel li .dates { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
 #panel .badge-inc-inline {
   background: var(--incertain);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
-  border-radius: 10px;
-  padding: 1px 7px;
+  border-radius: 999px;
+  padding: 1px 8px;
   margin-left: 6px;
 }
-#panel .note { font-size: 12px; color: var(--ink-soft); font-style: italic; margin-top: 12px; }
-#panel .btn-racine {
-  margin-top: 16px;
+#panel .note { font-size: 12.5px; color: var(--ink-soft); font-style: italic; margin-top: 14px; line-height: 1.45; }
+#panel .btn-action {
+  margin-top: 10px;
   width: 100%;
   padding: 9px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
+  border: 1px solid var(--ink);
+  background: var(--ink);
   color: #fff;
-  border-radius: 8px;
+  border-radius: 9px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13.5px;
 }
-#panel .btn-racine:hover { opacity: .9; }
-
-/* ---------- Branches à raccorder ---------- */
-#branches {
-  padding: 24px 32px 40px;
-  border-top: 1px solid var(--line);
-  background: var(--bg-panel);
-}
-#branches h2 { margin: 0 0 6px; font-size: 18px; }
-.branches-intro { color: var(--ink-soft); font-size: 13px; margin: 0 0 16px; }
-.cards { display: flex; flex-wrap: wrap; gap: 12px; }
-.cards .person { position: static; }
+#panel .btn-action:hover { opacity: .85; }
+#panel .btn-action.secondaire { background: var(--carte); color: var(--ink); }
 
 /* ---------- Pied de page ---------- */
 footer {
-  padding: 14px 32px;
+  padding: 12px 20px;
   font-size: 12px;
   color: var(--ink-soft);
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--carte);
 }
-footer a { color: var(--accent); }
+footer a { color: var(--ink); }
 
 .hidden { display: none; }

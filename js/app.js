@@ -1,18 +1,21 @@
 /* ============================================================
-   Arbre généalogique — logique d'affichage
+   Arbre généalogique — affichage pliable/dépliable
+   - Racine à gauche, les parents se déploient vers la droite.
+   - Clic sur une fiche : déplier / replier ses parents.
+   - Bouton ⓘ : fiche détaillée (panneau latéral).
    ============================================================ */
 (function () {
   'use strict';
 
-  const ESP_X = 170;          // espacement horizontal entre deux fiches
-  const ESP_Y = 130;          // espacement vertical entre deux générations
-  const CARTE_W = 148;
-  const CARTE_H = 74;
-  const MARGE = 60;           // marge autour de l'arbre dans le canvas
+  const ESP_X = 260;         // écart horizontal entre générations
+  const ESP_Y = 120;         // écart vertical entre fiches d'une même génération
+  const CARTE_W = 196;
+  const CARTE_H = 86;
+  const MARGE = 50;
 
-  let racineCourante = DATA.racine;
-  let positions = new Map();  // id -> {x, y, gen}
-  let liens = [];             // {de, vers, incertain}
+  let deplies = new Set();  // ids dont les parents sont actuellement visibles
+  let positions = new Map(); // id -> {gen, y}
+  let liens = [];            // {de, vers, incertain}
   let selection = null;
   let zoom = 1, panX = 0, panY = 0;
 
@@ -24,40 +27,8 @@
   const panelContent = document.getElementById('panel-content');
 
   // ---------- Utilitaires ----------
-  function nomComplet(p) {
-    return (p.prenom + ' ' + (p.nom || '')).trim();
-  }
-  // Personnes non atteintes en partant de la racine = branches à raccorder
-  // (on exclut celles qui ont au moins un parent dans l'arbre : elles sont
-  //  affichées via la fratrie dans le panneau de détail)
-  function calculerARaccorder() {
-    if (!racineCourante || !get(racineCourante)) return [];
-    const atteints = new Set();
-    (function parcourir(id) {
-      if (!id || !get(id) || atteints.has(id)) return;
-      atteints.add(id);
-      const p = get(id);
-      if (p.parents) p.parents.forEach(parcourir);
-    })(racineCourante);
-    return Object.keys(DATA.personnes).filter(id => {
-      if (atteints.has(id)) return false;
-      const p = get(id);
-      const aUnParentDansLArbre = (p.parents || []).some(pid => pid && atteints.has(pid));
-      return !aUnParentDansLArbre;
-    });
-  }
-
-  function fratrieDe(id) {
-    const p = get(id);
-    if (!p.parents) return [];
-    const parentIds = p.parents.filter(Boolean);
-    if (parentIds.length === 0) return [];
-    return Object.keys(DATA.personnes).filter(pid => {
-      if (pid === id) return false;
-      const q = get(pid);
-      return q.parents && q.parents.filter(Boolean).some(x => parentIds.includes(x));
-    });
-  }
+  function get(id) { return DATA.personnes[id]; }
+  function nomComplet(p) { return (p.prenom + ' ' + (p.nom || '')).trim(); }
   function datesTexte(p) {
     const n = p.naissance != null ? p.naissance : '?';
     let d;
@@ -66,62 +37,101 @@
     else d = '?';
     return n + ' – ' + d;
   }
-  function get(id) { return DATA.personnes[id]; }
-
+  function aDesParents(id) {
+    const p = get(id);
+    return !!(p && p.parents && p.parents.some(Boolean));
+  }
   function enfantsDe(id) {
     return Object.keys(DATA.personnes).filter(pid => {
-      const p = DATA.personnes[pid];
+      const p = get(pid);
       return p.parents && p.parents.includes(id);
     });
   }
   function conjointsDe(id) {
     const res = new Set();
     for (const e of enfantsDe(id)) {
-      const p = get(e).parents;
-      if (p) for (const pid of p) if (pid && pid !== id) res.add(pid);
+      for (const pid of get(e).parents) if (pid && pid !== id) res.add(pid);
     }
     return [...res];
   }
+  function fratrieDe(id) {
+    const p = get(id);
+    if (!p.parents) return [];
+    const parentIds = p.parents.filter(Boolean);
+    if (!parentIds.length) return [];
+    return Object.keys(DATA.personnes).filter(pid => {
+      if (pid === id) return false;
+      const q = get(pid);
+      return q.parents && q.parents.filter(Boolean).some(x => parentIds.includes(x));
+    });
+  }
+  // Chemin d'ancêtres depuis la racine jusqu'à id (pour déplier automatiquement)
+  function cheminDepuisRacine(id) {
+    const chemin = [id];
+    let courant = id;
+    const vus = new Set([id]);
+    while (true) {
+      const p = get(courant);
+      if (!p || !p.parents) break;
+      const parent = p.parents.find(Boolean);
+      if (!parent || vus.has(parent)) break;
+      chemin.unshift(parent);
+      vus.add(parent);
+      courant = parent;
+    }
+    return chemin; // [racine, ..., id]
+  }
 
-  // ---------- Calcul du layout (parcours en profondeur depuis la racine) ----------
-  function calculerLayout(racine) {
+  // ---------- Layout horizontal ascendant ----------
+  function calculerLayout() {
     positions = new Map();
     liens = [];
-    let nextX = 0;
+    const racine = DATA.racine;
+    if (!racine || !get(racine)) return;
+    const occupe = new Map(); // "gen|y" -> true
+    const traites = new Set();
 
-    function placer(id, gen) {
-      if (!id || !get(id)) return null;
-      if (positions.has(id)) return positions.get(id).x;
-      const x = MARGE + nextX * ESP_X;
-      nextX++;
-      positions.set(id, { x, y: MARGE - gen * ESP_Y, gen });
-      const p = get(id);
-      if (p.parents) {
-        const xs = [];
-        for (const pid of p.parents) {
-          const xp = placer(pid, gen + 1);
-          if (xp != null) xs.push(xp);
-        }
-        if (xs.length > 0) {
-          liens.push({
-            de: id,
-            vers: p.parents.filter(Boolean),
-            incertain: !!p.lienIncertain
-          });
-        }
-      }
-      return x;
+    function yLibre(gen, ySouhaite) {
+      let y = ySouhaite;
+      while (occupe.has(gen + '|' + y)) y += 1;
+      return y;
     }
-    placer(racine, 0);
-    return positions;
+
+    function placer(id, gen, ySouhaite) {
+      if (traites.has(id)) return positions.get(id).y;
+      traites.add(id);
+      let y;
+      if (positions.has(id)) {
+        y = positions.get(id).y;
+      } else {
+        y = yLibre(gen, ySouhaite);
+        positions.set(id, { gen, y });
+        occupe.set(gen + '|' + y, true);
+      }
+      const p = get(id);
+      if (deplies.has(id) && p.parents) {
+        const pars = p.parents.filter(Boolean);
+        pars.forEach((pid, i) => {
+          const yCible = pars.length === 1 ? y : (i === 0 ? y - 0.5 : y + 0.5);
+          placer(pid, gen + 1, yCible);
+          liens.push({ de: id, vers: pid, incertain: !!p.lienIncertain });
+        });
+      }
+      return y;
+    }
+    placer(racine, 0, 0);
+  }
+
+  function toPx(pos) {
+    return { x: MARGE + pos.gen * ESP_X, y: MARGE + pos.y * ESP_Y };
   }
 
   // ---------- Rendu ----------
   function rendre() {
     nodesEl.innerHTML = '';
     svg.innerHTML = '';
-    if (!racineCourante || !get(racineCourante)) {
-      // Arbre vide : aucune donnée validée pour l'instant
+    const racine = DATA.racine;
+    if (!racine || !get(racine)) {
       canvas.style.width = '100%';
       canvas.style.height = '100%';
       const vide = document.createElement('div');
@@ -130,17 +140,16 @@
       nodesEl.appendChild(vide);
       return;
     }
-    calculerLayout(racineCourante);
+    calculerLayout();
 
-    let maxX = 0, minY = 0;
-    for (const [id, pos] of positions) {
-      maxX = Math.max(maxX, pos.x);
+    let maxGen = 0, maxY = 0, minY = 0;
+    for (const pos of positions.values()) {
+      maxGen = Math.max(maxGen, pos.gen);
+      maxY = Math.max(maxY, pos.y);
       minY = Math.min(minY, pos.y);
-      nodesEl.appendChild(creerCarte(id, pos));
     }
-
-    const largeur = maxX + CARTE_W + MARGE * 2;
-    const hauteur = MARGE * 2 + Math.max(...[...positions.values()].map(p => -p.y)) + CARTE_H + ESP_Y;
+    const largeur = MARGE * 2 + (maxGen + 1) * ESP_X;
+    const hauteur = MARGE * 2 + (maxY - minY + 1) * ESP_Y;
     canvas.style.width = largeur + 'px';
     canvas.style.height = hauteur + 'px';
     svg.setAttribute('width', largeur);
@@ -148,42 +157,69 @@
     svg.style.width = largeur + 'px';
     svg.style.height = hauteur + 'px';
 
+    // décalage pour que minY passe en positif
+    const dy = -minY * ESP_Y;
+
+    for (const [id, pos] of positions) {
+      const px = toPx(pos);
+      nodesEl.appendChild(creerCarte(id, px.x, px.y + dy));
+    }
+
     for (const l of liens) {
-      const enfant = positions.get(l.de);
-      if (!enfant) continue;
-      const xs = l.vers.map(id => positions.get(id)).filter(Boolean);
-      if (xs.length === 0) continue;
-      const xMilieu = xs.reduce((s, p) => s + p.x + CARTE_W / 2, 0) / xs.length;
-      const yHaut = xs[0].y;
-      const xBas = enfant.x + CARTE_W / 2;
-      const yBas = enfant.y + CARTE_H;
-      const yCoude = yBas + (yHaut - yBas) / 2;
+      const e = positions.get(l.de);
+      const pa = positions.get(l.vers);
+      if (!e || !pa) continue;
+      const ex = toPx(e), px = toPx(pa);
+      const x1 = ex.x + CARTE_W, y1 = ex.y + dy + CARTE_H / 2;
+      const x2 = px.x, y2 = px.y + dy + CARTE_H / 2;
+      const xMilieu = (x1 + x2) / 2;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d',
-        `M ${xBas} ${yBas} V ${yCoude} H ${xMilieu} V ${yHaut + CARTE_H / 2 - 8}`);
+      path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' H ' + xMilieu + ' V ' + y2 + ' H ' + x2);
       if (l.incertain) path.setAttribute('class', 'incertain');
       svg.appendChild(path);
     }
     appliquerTransform();
   }
 
-  function creerCarte(id, pos) {
+  function creerCarte(id, x, y) {
     const p = get(id);
     const el = document.createElement('div');
     el.className = 'person ' + (p.sexe === 'M' ? 'homme' : 'femme') + (id === selection ? ' selected' : '');
-    el.style.left = pos.x + 'px';
-    el.style.top = pos.y + 'px';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
     el.dataset.id = id;
-    el.innerHTML =
+
+    let html =
       '<div class="p-nom">' + (p.nom || '—') + '</div>' +
       '<div class="p-prenom">' + p.prenom + '</div>' +
       '<div class="p-dates">' + datesTexte(p) + '</div>' +
-      (p.possiblement ? '<span class="badge-inc" title="Possiblement">?</span>' : '');
-    el.addEventListener('click', (ev) => {
+      (p.possiblement ? '<span class="badge-inc">possiblement</span>' : '');
+
+    if (aDesParents(id)) {
+      const ouvert = deplies.has(id);
+      html += '<button class="btn-toggle" title="' + (ouvert ? 'Replier les parents' : 'Voir les parents') + '">' + (ouvert ? '−' : '+') + '</button>';
+    }
+    html += '<button class="btn-info" title="Fiche détaillée">i</button>';
+    el.innerHTML = html;
+
+    el.addEventListener('click', () => toggleParents(id));
+    el.querySelector('.btn-info').addEventListener('click', (ev) => {
       ev.stopPropagation();
       selectionner(id);
     });
+    el.querySelector('.btn-toggle') && el.querySelector('.btn-toggle').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      toggleParents(id);
+    });
     return el;
+  }
+
+  function toggleParents(id) {
+    if (!aDesParents(id)) { selectionner(id); return; }
+    if (deplies.has(id)) deplies.delete(id); else deplies.add(id);
+    rendre();
+    const pos = positions.get(id);
+    if (pos) centrerSur(id, true);
   }
 
   // ---------- Panneau de détail ----------
@@ -193,13 +229,15 @@
       el.classList.toggle('selected', el.dataset.id === id);
     });
     afficherPanneau(id);
+    const pos = positions.get(id);
+    if (pos) centrerSur(id, true);
   }
 
-  function lignePersonne(id, avecDates) {
+  function lignePersonne(id) {
     const p = get(id);
     if (!p) return '<li>Inconnu·e</li>';
     return '<li data-id="' + id + '">' + nomComplet(p) +
-      (avecDates ? '<span class="dates">' + datesTexte(p) + '</span>' : '') +
+      '<span class="dates">' + datesTexte(p) + '</span>' +
       (p.possiblement ? '<span class="badge-inc-inline">possiblement</span>' : '') +
       '</li>';
   }
@@ -208,42 +246,48 @@
     const p = get(id);
     if (!p) return;
     panel.classList.remove('hidden');
+    const ouvert = deplies.has(id);
     panelContent.innerHTML =
       '<h2>' + nomComplet(p) + '</h2>' +
-      (p.complet && p.complet !== nomComplet(p) ? '<p class="p-dates-big" style="margin-bottom:2px">' + p.complet + '</p>' : '') +
+      (p.complet && p.complet !== nomComplet(p) ? '<p class="p-complet">' + p.complet + '</p>' : '') +
       '<p class="p-dates-big">' + datesTexte(p) + (p.enVie ? ' · en vie' : '') + '</p>' +
       (p.possiblement ? '<p><span class="badge-inc-inline">possiblement</span></p>' : '') +
-      (p.note ? '<p class="note">' + p.note + '</p>' : '') +
 
       '<h3>Parents</h3><ul>' +
-      (p.parents
-        ? p.parents.map(pid => lignePersonne(pid, true)).join('')
-        : '<li>Non renseignés</li>') +
+      (p.parents ? p.parents.map(lignePersonne).join('') : '<li>Non renseignés</li>') +
       '</ul>' +
 
       '<h3>Conjoint·e(s)</h3><ul>' +
-      (conjointsDe(id).map(pid => lignePersonne(pid, true)).join('') || '<li>Non renseigné</li>') +
+      (conjointsDe(id).map(lignePersonne).join('') || '<li>Non renseigné</li>') +
       '</ul>' +
 
       '<h3>Enfants</h3><ul>' +
-      (enfantsDe(id).map(pid => lignePersonne(pid, true)).join('') || '<li>Non renseignés</li>') +
+      (enfantsDe(id).map(lignePersonne).join('') || '<li>Non renseignés</li>') +
       '</ul>' +
 
       '<h3>Fratrie</h3><ul>' +
-      (fratrieDe(id).map(pid => lignePersonne(pid, true)).join('') || '<li>Non renseignée</li>') +
+      (fratrieDe(id).map(lignePersonne).join('') || '<li>Non renseignée</li>') +
       '</ul>' +
 
-      '<button class="btn-racine" id="btn-voir-ascendance">Voir l\'ascendance de ' + p.prenom + '</button>';
+      (p.note ? '<p class="note">' + p.note + '</p>' : '') +
+
+      (aDesParents(id)
+        ? '<button class="btn-action" id="btn-toggle-parents">' + (ouvert ? 'Replier les parents' : 'Déplier les parents') + '</button>'
+        : '') +
+      '<button class="btn-action secondaire" id="btn-centrer">Centrer sur cette personne</button>';
 
     panelContent.querySelectorAll('li[data-id]').forEach(li => {
-      li.addEventListener('click', () => selectionner(li.dataset.id));
+      li.addEventListener('click', () => {
+        // déplier le chemin pour rendre la personne visible, puis la sélectionner
+        const cible = li.dataset.id;
+        cheminDepuisRacine(cible).forEach(pid => { if (pid !== cible) deplies.add(pid); });
+        rendre();
+        selectionner(cible);
+      });
     });
-    document.getElementById('btn-voir-ascendance').addEventListener('click', () => {
-      racineCourante = id;
-      rendre();
-      rendreBranches();
-      centrerSur(id);
-    });
+    const btnToggle = document.getElementById('btn-toggle-parents');
+    if (btnToggle) btnToggle.addEventListener('click', () => toggleParents(id));
+    document.getElementById('btn-centrer').addEventListener('click', () => centrerSur(id, true));
   }
 
   // ---------- Zoom / pan ----------
@@ -252,7 +296,7 @@
     document.getElementById('zoom-level').textContent = Math.round(zoom * 100) + '%';
   }
   function zoomer(facteur, cx, cy) {
-    const nouveau = Math.min(2.5, Math.max(0.3, zoom * facteur));
+    const nouveau = Math.min(2.5, Math.max(0.25, zoom * facteur));
     if (cx == null) {
       const r = viewport.getBoundingClientRect();
       cx = r.width / 2; cy = r.height / 2;
@@ -262,26 +306,32 @@
     zoom = nouveau;
     appliquerTransform();
   }
-  function centrerSur(id) {
+  function centrerSur(id, anime) {
     const pos = positions.get(id);
     if (!pos) return;
     const r = viewport.getBoundingClientRect();
-    panX = r.width / 2 - (pos.x + CARTE_W / 2) * zoom;
-    panY = r.height / 2 - (pos.y + CARTE_H / 2) * zoom;
+    const px = toPx(pos);
+    panX = r.width / 2 - (px.x + CARTE_W / 2) * zoom;
+    panY = r.height / 2 - (px.y + CARTE_H / 2) * zoom;
+    appliquerTransform();
+  }
+  function vueInitiale() {
+    zoom = 1;
+    const r = viewport.getBoundingClientRect();
+    panX = Math.max(20, r.width / 2 - (MARGE + CARTE_W / 2));
+    panY = Math.max(20, r.height / 2 - (MARGE + CARTE_H / 2));
     appliquerTransform();
   }
 
   document.getElementById('zoom-in').addEventListener('click', () => zoomer(1.25));
   document.getElementById('zoom-out').addEventListener('click', () => zoomer(0.8));
-  document.getElementById('zoom-reset').addEventListener('click', () => {
-    zoom = 1; panX = 40; panY = viewport.clientHeight - 160; appliquerTransform();
-  });
+  document.getElementById('zoom-reset').addEventListener('click', vueInitiale);
   document.getElementById('recenter').addEventListener('click', () => {
-    racineCourante = DATA.racine;
+    deplies = new Set();
+    selection = null;
+    panel.classList.add('hidden');
     rendre();
-    rendreBranches();
-    zoom = 1; panX = 40; panY = viewport.clientHeight - 160;
-    appliquerTransform();
+    vueInitiale();
   });
   viewport.addEventListener('wheel', (ev) => {
     ev.preventDefault();
@@ -304,10 +354,12 @@
     drag = null;
     viewport.classList.remove('dragging');
   });
-  viewport.addEventListener('click', () => {
-    selection = null;
-    document.querySelectorAll('.person').forEach(el => el.classList.remove('selected'));
-    panel.classList.add('hidden');
+  viewport.addEventListener('click', (ev) => {
+    if (ev.target === viewport || ev.target === canvas || ev.target === svg || ev.target === nodesEl) {
+      selection = null;
+      document.querySelectorAll('.person').forEach(el => el.classList.remove('selected'));
+      panel.classList.add('hidden');
+    }
   });
   document.getElementById('panel-close').addEventListener('click', () => {
     panel.classList.add('hidden');
@@ -323,7 +375,8 @@
     if (q.length < 2) { searchResults.classList.add('hidden'); return; }
     const trouves = Object.keys(DATA.personnes).filter(id => {
       const p = get(id);
-      return nomComplet(p).toLowerCase().includes(q) || (p.nom || '').toLowerCase().includes(q);
+      const hay = (nomComplet(p) + ' ' + (p.complet || '')).toLowerCase();
+      return hay.includes(q);
     });
     searchResults.innerHTML = trouves.length
       ? trouves.map(id => {
@@ -336,19 +389,12 @@
     searchResults.querySelectorAll('.result[data-id]').forEach(el => {
       el.addEventListener('click', () => {
         searchResults.classList.add('hidden');
-        const id = el.dataset.id;
-        if (positions.has(id)) {
-          selectionner(id);
-          centrerSur(id);
-        } else {
-          // Personne d'une branche à raccorder : on la cherche dans la liste du bas
-          const carte = document.querySelector('#branches-list .person[data-id="' + id + '"]');
-          if (carte) {
-            carte.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            carte.style.outline = '3px solid #3a7bd5';
-            setTimeout(() => carte.style.outline = '', 2000);
-          }
-        }
+        searchInput.value = '';
+        const cible = el.dataset.id;
+        // déplier tout le chemin racine -> cible pour la rendre visible
+        cheminDepuisRacine(cible).forEach(pid => { if (pid !== cible) deplies.add(pid); });
+        rendre();
+        selectionner(cible);
       });
     });
   });
@@ -356,29 +402,7 @@
     if (!ev.target.closest('.search-box')) searchResults.classList.add('hidden');
   });
 
-  // ---------- Branches à raccorder ----------
-  function rendreBranches() {
-    const aRaccorder = calculerARaccorder();
-    const section = document.getElementById('branches');
-    const liste = document.getElementById('branches-list');
-    if (aRaccorder.length === 0) { section.classList.add('hidden'); return; }
-    section.classList.remove('hidden');
-    liste.innerHTML = '';
-    for (const id of aRaccorder) {
-      const p = get(id);
-      if (!p) continue;
-      const carte = creerCarte(id, { x: 0, y: 0 });
-      carte.addEventListener('click', () => {
-        panel.classList.remove('hidden');
-        afficherPanneau(id);
-      });
-      liste.appendChild(carte);
-    }
-  }
-
   // ---------- Init ----------
   rendre();
-  rendreBranches();
-  zoom = 1; panX = 40; panY = viewport.clientHeight - 200;
-  appliquerTransform();
+  vueInitiale();
 })();
