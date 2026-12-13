@@ -116,9 +116,25 @@ const DATA = {
       prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
       complet: 'Odette Marie Louise Rafoni',
       naissance: 1915, deces: 2010,
+      dateNaissance: '12/05/1915', dateDeces: '21/07/2010',
+      lieu: 'née à Pourrières (Var), décédée à Marseille 1er',
+      parents: null,
+      liens: [
+        { titre: 'acte-deces.fr — famille Rafoni (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-rafoni' },
+        { titre: 'Linternaute — avis de décès famille Rafoni', url: 'https://avis-deces.linternaute.com/nom/famille-rafoni' },
+        { titre: 'Archives départementales du Var — état civil en ligne (acte de naissance n° 78, Pourrières 1915)', url: 'https://archives.var.fr/chercher/document/etat-civil' }
+      ],
+      confiance: 85,
+      note: "Sources (13/12/2026) : Gebea.png/genae2.pdf (1915-2010) ; acte-deces.fr + Linternaute confirment : née 12/05/1915 à Pourrières (Var), acte n° 78, décédée 21/07/2010 à Marseille 1er (95 ans). Parents : Luc-Antoine Rafoni × Adélaïde Delair = « Possiblement » sur l'image — à confirmer via l'acte n° 78 de Pourrières 1915 (archives.var.fr). Frère : Serge Francis Rafoni (voir fiche). Mariage avec Louis M.P.H. Laure : acte à chercher (Marseille ou Pourrières, ~1940-1943). NB : la famille Rafoni est varoise (Pourrières), pas corse."
+    },
+    'serge-rafoni': {
+      prenom: 'Serge Francis', nom: 'RAFONI', sexe: 'M',
+      naissance: 1916, deces: 1996,
+      dateNaissance: '11/07/1916', dateDeces: '06/01/1996',
+      lieu: 'né à Pourrières (Var), décédé à Marseille 2e',
       parents: null,
       confiance: 70,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Parents (Rafoni/Delair, branche corse) retirés de cette version — actes à chercher sur archives 2A/2B."
+      note: "Source : acte-deces.fr (13/12/2026), acte n° 7/R1. Frère d'Odette Rafoni (même lieu de naissance, Pourrières) — lien de fratrie à confirmer par les actes. Non rattaché à l'arbre (parents inconnus)."
     },
     'andre': {
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
