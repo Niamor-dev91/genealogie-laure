@@ -286,11 +286,57 @@ const DATA = {
       note: "Source : Geneanet 14/12/2026 (arbre luciel02, branche HALOT) : Marie Emma Halot ca 1876-, mariée à Amable Marie Charles Daniel du Mortier ca 1873-, mère de Marie Thérèse Anna (1901-1970)."
     },
     'jean-e': {
-      prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
-      naissance: 1906, deces: 1997,
+      prenom: 'Jean Eugène', nom: 'ETCHEBERRY', sexe: 'M',
+      naissance: 1906, deces: 1997, dateNaissance: '30/04/1906', dateDeces: '13/12/1997',
+      lieu: 'né à Pau (64), marié le 07/06/1932 à Salindres (30) à Marie-Aimée Favre, décédé à Aix-en-Provence (13), acte n° 01357',
+      parents: ['etcheberry-jacques', 'cabanne-marie'],
+      liens: [{ titre: 'Geneanet — fiche ETCHEBERRY Jean Eugène (arbres jean8404, str115)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=ETCHEBERRY&prenom=Jean+Eug%C3%A8ne&size=30' }],
+      confiance: 95,
+      note: "Identité validée par Romain (utilisateur), 13/12/2026 (Gebea.png + genae2.pdf, 1906-1997 ; ce n'est PAS le rugbyman né 1901). Recherche 14/12/2026 : INSEE/acte-deces.fr acte n° 01357 (né 30/04/1906 Pau, décédé 13/12/1997 Aix-en-Provence) + Geneanet arbres jean8404 et str115 concordants (mariage 07/06/1932 Salindres avec Marie-Aimée Joséphine Favre)."
+    },
+    'etcheberry-jacques': {
+      prenom: 'Jacques', nom: 'ETCHEBERRY', sexe: 'M',
+      naissance: 1865, deces: 1919,
+      lieu: 'marié en 1895 à Marie Cabanné',
+      parents: ['etcheberry-bernard', 'iribe-felicie'],
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbres jean8404 et str115, branche ETCHEBERRY) : Jacques Etcheberry 1865-1919, marié 1895 à Marie Cabanné 1871-1964, père de Jean Eugène (1906-1997) et de Jeanne/Jules/Charles/Jacques."
+    },
+    'cabanne-marie': {
+      prenom: 'Marie', nom: 'CABANNÉ', sexe: 'F',
+      naissance: 1871, deces: 1964,
       parents: null,
-      confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf (1906-1997). Ce n'est PAS le rugbyman Jean Etcheberry (né 1901, JO 1924) — homonymie écartée par Romain, 13/12/2026. Validé par Romain (utilisateur), 13/12/2026."
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbres jean8404, str115, geneango, vasseurguy) : Marie Cabanné 1871-1964, mariée 1895 à Jacques Etcheberry (1865-1919)."
+    },
+    'etcheberry-bernard': {
+      prenom: 'Bernard', nom: 'ETCHEBERRY', sexe: 'M',
+      naissance: 1819, deces: 1898,
+      lieu: 'marié en 1852 à Félicie Iribe Jargoyhen',
+      parents: ['etcheberry-jean-1771', 'mercy-marie'],
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre str115, branche ETCHEBERRY) : Bernard Etcheberry 1819-1898, marié 1852 à Félicie Iribe Jargoyhen 1824-1897, père de Jacques (1865-1919)."
+    },
+    'iribe-felicie': {
+      prenom: 'Félicie', nom: 'IRIBE JARGOYHEN', sexe: 'F',
+      naissance: 1824, deces: 1897,
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre str115) : Félicie Iribe Jargoyhen 1824-1897, mariée 1852 à Bernard Etcheberry (1819-1898)."
+    },
+    'etcheberry-jean-1771': {
+      prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
+      naissance: 1771, deces: 1847,
+      parents: null,
+      confiance: 60,
+      note: "Source : Geneanet 14/12/2026 (arbres jean8404 / str115) : Jean Etcheberry 1771-1847, marié 1818 à Marie Mercy Urrutibehety 1787-1869, père de Bernard (1819-1898)."
+    },
+    'mercy-marie': {
+      prenom: 'Marie', nom: 'MERCY URRUTIBEHETY', sexe: 'F',
+      naissance: 1787, deces: 1869,
+      parents: null,
+      confiance: 60,
+      note: "Source : Geneanet 14/12/2026 (arbre str115) : Marie Mercy Urrutibehety 1787-1869, mariée 1818 à Jean Etcheberry (1771-1847)."
     },
     'marie-aimee': {
       prenom: 'Marie-Aimée', nom: 'FAVRE', sexe: 'F',
