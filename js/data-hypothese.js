@@ -186,17 +186,71 @@ const DATA = {
 
     'andre': {
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
-      naissance: 1921, deces: 1952,
+      complet: 'André François Auguste Marguet',
+      naissance: 1921, deces: 1952, dateNaissance: '29/08/1921',
+      lieu: 'né à Marseille, marié le 05/11/1942 à Alger à Christiane Granier',
       parents: null,
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 (Geneanet, arbres dsammut/pierrebenoliel + archives Naissances Marseille lettres L-O 1913-1922) : né 29/08/1921 à Marseille, marié 05/11/1942 à Alger. Parents non trouvés en ligne (acte de naissance Marseille sur Geneanet Premium)."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
-      naissance: 1922, deces: 2006,
+      naissance: 1922, deces: 2006, dateNaissance: '25/06/1922', dateDeces: '16/11/2006',
+      lieu: 'née à Alger, mariée le 05/11/1942 à Alger (A. F. A. Marguet), remariée le 23/02/1963 (A. E. Dufaud), décédée à Marseille 5e',
+      parents: ['granier-louis-ja', 'sciaccaluga-andrea'],
+      liens: [{ titre: 'Geneanet — fiche GRANIER Christiane (arbres dsammut, nicoleb658, pierrebenoliel)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=GRANIER&prenom=Christiane&place__0__=Alger&size=50' }],
+      confiance: 95,
+      note: "Parents trouvés le 14/12/2026 : Geneanet (3 arbres concordants : dsammut, nicoleb658, pierrebenoliel) + fichier décès INSEE (deces.matchid.io : née 25/06/1922 Alger, décédée 16/11/2006 Marseille 5e, acte n°1204). Père : Louis Justin Alexis Granier ; mère : Andréa Assomption Sciaccaluga. Source image : Ressource/Gebea.png (Granier) ; genae2.pdf indique « Grandin »."
+    },
+
+    // ===== Branche GRANIER / SCIACCALUGA (recherche 14/12/2026) =====
+    'granier-louis-ja': {
+      prenom: 'Louis Justin Alexis', nom: 'GRANIER', sexe: 'M',
+      naissance: 1897, dateNaissance: '03/12/1897',
+      lieu: 'né à Douera (16054, Alger), décédé à Alger',
+      parents: ['granier-henri-louis', 'lescornel-catherine-helene'],
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbres dsammut et nicoleb658 concordants) : né 03/12/1897 à Douera, marié 11/08/1921 à Andréa Assomption Sciaccaluga, 1 enfant (Christiane). Année de décès inconnue."
+    },
+    'sciaccaluga-andrea': {
+      prenom: 'Andréa Assomption', nom: 'SCIACCALUGA', sexe: 'F',
+      naissance: 1896, dateNaissance: '04/08/1896',
+      lieu: 'née à Mustapha (Alger), décédée à Alger',
+      parents: ['sciaccaluga-jean-louis', 'marquet-angele-marie'],
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbres dsammut et nicoleb658 concordants) : née 04/08/1896 à Mustapha, mariée 11/08/1921 à Louis Justin Alexis Granier, 1 enfant (Christiane). Année de décès inconnue."
+    },
+    'granier-henri-louis': {
+      prenom: 'Henri Louis', nom: 'GRANIER', sexe: 'M',
+      naissance: 1858, deces: 1913,
+      lieu: 'Algérie',
       parents: null,
-      confiance: 100,
-      note: "Source : Ressource/Gebea.png (Granier) ; genae2.pdf indique « Grandin » — à vérifier. Validé par Romain (utilisateur), 13/12/2026."
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche GRANIER) : Henri Louis Granier 1858-1913, marié en 1889 à Catherine Hélène Lescornel 1867-1960 ; père de Louis Justin Alexis (1897). Grands-parents non trouvés."
+    },
+    'lescornel-catherine-helene': {
+      prenom: 'Catherine Hélène', nom: 'LESCORNEL', sexe: 'F',
+      naissance: 1867, deces: 1960,
+      lieu: 'Algérie',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche GRANIER) : mariée en 1889 à Henri Louis Granier (1858-1913)."
+    },
+    'sciaccaluga-jean-louis': {
+      prenom: 'Jean-Louis', nom: 'SCIACCALUGA', sexe: 'M',
+      naissance: 1855, deces: null,
+      lieu: 'Algérie',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche SCIACCALUGA) : Jean-Louis Sciaccaluga 1855-, marié en 1887 à Angèle Marie Marquet 1860- ; père d'Andréa Assomption (1896)."
+    },
+    'marquet-angele-marie': {
+      prenom: 'Angèle Marie', nom: 'MARQUET', sexe: 'F',
+      naissance: 1860, deces: null,
+      lieu: 'Algérie',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre dsammut, branche SCIACCALUGA) : mariée en 1887 à Jean-Louis Sciaccaluga (1855-)."
     },
     'louis-b': {
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
