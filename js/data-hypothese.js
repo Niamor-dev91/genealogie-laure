@@ -544,18 +544,45 @@ const DATA = {
       note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Louise Le Brument = mère de Marie Barras)."
     },
     'leon-favre': {
-      prenom: 'Léon', nom: 'FAVRE', sexe: 'M',
-      naissance: 1874, deces: 1941,
-      parents: [null, 'marie-barras'],
-      confiance: 60,
-      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Marie Barras = mère de Léon Favre)."
+      prenom: 'Léon Marie François', nom: 'FAVRE', sexe: 'M',
+      naissance: 1874, deces: 1941, dateNaissance: '23/05/1874', dateDeces: '08/09/1941',
+      lieu: 'né à Ambronay (01), ingénieur chimiste (directeur des Usines Péchiney à Salindres), marié le 08/04/1902 à Madeleine Alice Bertier, remarié le 31/05/1922 à Suzanne Resseguer, décédé à Salindres (30)',
+      parents: ['favre-aime', 'marie-barras'],
+      confiance: 85,
+      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Marie Barras = mère de Léon Favre). Recherche 14/12/2026 (Geneanet : arbres fastbobo, nicofa35, marcdelyon) : né 23/05/1874 Ambronay, décédé 08/09/1941, parents FAVRE Aimé Marie × BARRAS Marie Amélie (Octavie), mariage 08/04/1902 avec BERTIER Madeleine Alice."
+    },
+    'favre-aime': {
+      prenom: 'Aimé Marie', nom: 'FAVRE', sexe: 'M',
+      naissance: null, deces: null,
+      lieu: 'Ain',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbres fastbobo, nicofa35) : Aimé Marie Favre, marié à Marie Amélie (Octavie) Barras, père de Léon Marie François Favre (1874-1941)."
     },
     'madeleine': {
-      prenom: 'Marie-Madeleine A.', nom: 'BERTHIER', sexe: 'F',
-      naissance: 1876, deces: 1918,
+      prenom: 'Marie-Madeleine Alice', nom: 'BERTIER', sexe: 'F',
+      naissance: 1876, deces: 1918, dateNaissance: '15/03/1876', dateDeces: '06/07/1918',
+      lieu: 'née à Pont-de-Veyle (01) — un relevé indique 14/03/1876 — mariée le 08/04/1902 à Léon Favre, décédée à Thoissey (01)',
+      parents: ['bertier-camille', 'poizat-louise'],
+      liens: [{ titre: 'Geneanet — fiche BERTIER Madeleine Alice (arbres fastbobo, cecile4, marcdelyon)', url: 'https://www.geneanet.org/fonds/individus/?go=1&nom=BERTIER&prenom=Madeleine+Alice&size=30' }],
+      confiance: 90,
+      note: "Source : Ressource/Gebea.png (« Marie-Madeleine A. Berthier », orthographe BERTHIER ; les actes/Geneanet donnent BERTIER). Mariée à Léon Favre (confirmation orale de Romain, 13/12/2026). Recherche 14/12/2026 (Geneanet, 3 arbres concordants) : née 15/03/1876 Pont-de-Veyle (01), mariée 08/04/1902, décédée 06/07/1918 Thoissey (01). Parents : BERTIER Camille × POIZAT Louise Émilie."
+    },
+    'bertier-camille': {
+      prenom: 'Camille', nom: 'BERTIER', sexe: 'M',
+      naissance: null, deces: null,
+      lieu: 'Pont-de-Veyle / Thoissey (Ain), marié à Louise Émilie Poizat',
       parents: null,
-      confiance: 60,
-      note: "Source : Ressource/Gebea.png. Mariée à Léon Favre (confirmation orale de Romain, 13/12/2026)."
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre cecile4 + relevés Ain) : Camille Bertier, marié à Louise Émilie Poizat (Pont-de-Veyle/Thoissey), père de Madeleine Alice (1876-1918)."
+    },
+    'poizat-louise': {
+      prenom: 'Louise Émilie', nom: 'POIZAT', sexe: 'F',
+      naissance: null, deces: null,
+      lieu: 'Ain',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre cecile4 + relevés Ain, orthographe POISAT dans un relevé) : Louise Émilie Poizat, mariée à Camille Bertier, mère de Madeleine Alice (1876-1918)."
     }
   }
 };
