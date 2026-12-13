@@ -104,8 +104,13 @@ const DATA = {
       naissance: 1914, deces: 1988,
       dateNaissance: '01/09/1914', dateDeces: '28/05/1988', lieu: 'Marseille',
       parents: null,
-      confiance: 75,
-      note: "Source : Gebea.png (1914-1988). Né 01/09/1914 à Marseille, mort 28/05/1988 d'après acte-deces.fr (13/12/2026) — à recouper sur archives13.fr."
+      liens: [
+        { titre: 'Archives municipales de Marseille — acte de naissance n° 13055, 1914 (image ARK)', url: 'https://archives.marseille.fr/ark:/82766/506167.3382305/img:AC13055_4E217_088_C' },
+        { titre: 'Archives municipales de Marseille — état civil en ligne', url: 'https://archives.marseille.fr/n/etat-civil/n:161' },
+        { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' }
+      ],
+      confiance: 80,
+      note: "Sources (13/12/2026) : Gebea.png (1914-1988) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr)."
     },
     'odette': {
       prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
