@@ -40,6 +40,13 @@
   function naissanceTexte(p) {
     return p.dateNaissance ? 'né le ' + p.dateNaissance : (p.naissance != null ? 'né en ' + p.naissance : '');
   }
+  // Badge de confiance : p.confiance = pourcentage (0-100). <50 rouge, <80 orange, sinon vert.
+  function badgeConfiance(p) {
+    if (p.confiance == null) return '';
+    const c = p.confiance;
+    const cls = c < 50 ? 'rouge' : (c < 80 ? 'orange' : 'vert');
+    return '<span class="badge-conf ' + cls + '" title="Confiance de la donnée : ' + c + '%">' + c + '%</span>';
+  }
   function aDesParents(id) {
     const p = get(id);
     return !!(p && p.parents && p.parents.some(Boolean));
@@ -208,7 +215,8 @@
       '<div class="p-prenom">' + p.prenom + '</div>' +
       '<div class="p-dates">' + datesTexte(p) + '</div>' +
       (p.metier ? '<div class="p-metier">' + p.metier + '</div>' : '') +
-      (p.possiblement ? '<span class="badge-inc">possiblement</span>' : '');
+      (p.possiblement ? '<span class="badge-inc">possiblement</span>' : '') +
+      badgeConfiance(p);
 
     if (aDesParents(id)) {
       const ouvert = deplies.has(id);
@@ -269,8 +277,11 @@
       '<h2>' + nomComplet(p) + '</h2>' +
       (p.complet && p.complet !== nomComplet(p) ? '<p class="p-complet">' + p.complet + '</p>' : '') +
       '<p class="p-dates-big">' + datesTexte(p) + (p.enVie ? ' · en vie' : '') +
-      (naissanceTexte(p) ? ' · ' + naissanceTexte(p) : '') + '</p>' +
+      (naissanceTexte(p) ? ' · ' + naissanceTexte(p) : '') +
+      (p.dateDeces ? ' · mort le ' + p.dateDeces : '') +
+      (p.lieu ? ' · ' + p.lieu : '') + '</p>' +
       (p.possiblement ? '<p><span class="badge-inc-inline">possiblement</span></p>' : '') +
+      (p.confiance != null ? '<p>' + badgeConfiance(p) + '</p>' : '') +
 
       '<h3>Parents</h3><ul>' +
       (p.parents ? p.parents.map(lignePersonne).join('') : '<li>Non renseignés</li>') +

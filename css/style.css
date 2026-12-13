@@ -138,6 +138,19 @@ html, body {
 .person .p-prenom { font-size: 13px; color: var(--ink); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .person .p-dates { font-size: 11.5px; color: var(--ink-soft); margin-top: 3px; }
 .person .p-metier { font-size: 11px; color: var(--ink-soft); font-style: italic; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-conf {
+  display: inline-block;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-top: 5px;
+  margin-left: 4px;
+}
+.badge-conf.rouge { background: #c0392b; }
+.badge-conf.orange { background: #d98e2b; }
+.badge-conf.vert { background: #4a8f5d; }
 .person .badge-inc {
   display: inline-block;
   background: var(--incertain);
