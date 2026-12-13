@@ -22,8 +22,8 @@ const DATA = {
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
       metier: 'Ingénieur',
-      liens: [{ titre: 'Répertoire IESF (accès restreint — RGPD)', url: 'https://repertoire.iesf.fr/' }],
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Ingénieure, référencée au répertoire IESF."
+      liens: [{ titre: 'Répertoire IESF — profil de Romain Laure', url: 'https://repertoire.iesf.fr/#profile/c9f9e5b12a7a15afef58545a45261594' }],
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF fourni par Romain, 13/12/2026. Ingénieure, référencée au répertoire IESF."
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
