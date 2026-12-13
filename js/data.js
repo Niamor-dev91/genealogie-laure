@@ -18,12 +18,13 @@ const DATA = {
       parents: ['jean-christophe', 'florence'],
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Prénoms complets à confirmer."
     },
-    'lois': {
-      prenom: 'Loïs', nom: 'LAURE', sexe: 'M',
-      complet: 'Loïs S. Louis André Laure (à confirmer)',
-      naissance: null, deces: null,
+    'loys': {
+      prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
+      complet: 'Loÿs Alex André Marie Laure',
+      naissance: 1992, deces: null,
+      dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
-      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain. Orthographe « Loïs » (tréma) confirmée. Autres prénoms à confirmer."
+      note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain (mêmes parents). Né le 22/11/1992."
     },
     'cecilia': {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',

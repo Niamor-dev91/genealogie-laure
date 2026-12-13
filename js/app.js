@@ -37,6 +37,9 @@
     else d = '?';
     return n + ' – ' + d;
   }
+  function naissanceTexte(p) {
+    return p.dateNaissance ? 'né le ' + p.dateNaissance : (p.naissance != null ? 'né en ' + p.naissance : '');
+  }
   function aDesParents(id) {
     const p = get(id);
     return !!(p && p.parents && p.parents.some(Boolean));
@@ -250,7 +253,8 @@
     panelContent.innerHTML =
       '<h2>' + nomComplet(p) + '</h2>' +
       (p.complet && p.complet !== nomComplet(p) ? '<p class="p-complet">' + p.complet + '</p>' : '') +
-      '<p class="p-dates-big">' + datesTexte(p) + (p.enVie ? ' · en vie' : '') + '</p>' +
+      '<p class="p-dates-big">' + datesTexte(p) + (p.enVie ? ' · en vie' : '') +
+      (naissanceTexte(p) ? ' · ' + naissanceTexte(p) : '') + '</p>' +
       (p.possiblement ? '<p><span class="badge-inc-inline">possiblement</span></p>' : '') +
 
       '<h3>Parents</h3><ul>' +
