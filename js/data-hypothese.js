@@ -241,8 +241,8 @@ const DATA = {
     'suzanne-h-blanchard': {
       prenom: 'Suzanne H.', nom: 'BLANCHARD', sexe: 'F',
       naissance: 1821, deces: null,
-      parents: [null, 'louise'],
-      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Louise Le Brument = mère de Suzanne H. Blanchard)."
+      parents: null,
+      note: "Source : Ressource/Gebea.png. Aucun lien avec Louise Le Brument — infirmé par Romain, 13/12/2026. Parents inconnus."
     },
     'marie-barras': {
       prenom: 'Marie', nom: 'BARRAS', sexe: 'F',
