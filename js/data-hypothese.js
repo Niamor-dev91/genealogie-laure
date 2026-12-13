@@ -30,21 +30,21 @@ const DATA = {
     },
     'loys': {
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
-      naissance: 1992, deces: null, dateNaissance: '22/11/1992',
+      naissance: 1992, deces: null, enVie: true, dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
       confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain."
     },
     'cecilia': {
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
-      naissance: 1995, deces: null, dateNaissance: '23/06/1995',
+      naissance: 1995, deces: null, enVie: true, dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
       confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain."
     },
     'jean-christophe': {
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
-      naissance: 1964, deces: null, dateNaissance: '26/11/1964',
+      naissance: 1964, deces: null, enVie: true, dateNaissance: '26/11/1964',
       parents: ['bernard', 'catherine'],
       confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Parents d'après Ressource/Gebea.png + genae2.pdf."
@@ -52,7 +52,7 @@ const DATA = {
     'florence': {
       prenom: 'Florence', nom: 'BOUTROUX', sexe: 'F',
       complet: 'Florence Boutroux (épouse Laure)',
-      naissance: 1965, deces: null, dateNaissance: '10/07/1965',
+      naissance: 1965, deces: null, enVie: true, dateNaissance: '10/07/1965',
       parents: ['pierre-boutroux', 'francoise'],
       confiance: 100,
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née Boutroux (Gebea.png/genae2.pdf), épouse Laure. Mère de Romain."
