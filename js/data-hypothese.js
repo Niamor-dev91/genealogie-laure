@@ -361,9 +361,38 @@ const DATA = {
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
       complet: 'Louis Désiré Léon Boutroux',
       naissance: 1893, deces: 1977,
-      parents: ['leon-b', null],
-      confiance: 100,
-      note: "Source : Ressource/Gebea.png (1893-1977). Fils de Léon Boutroux (chimiste, voir fiche) selon Wikipédia — homonymie à confirmer. Mère : Amélie Marie Béné selon sources publiques (non retenue ici). Mariage avec Marie Thérèse Anna Daniel en 1922 (acte à Besançon). Validé par Romain (utilisateur), 13/12/2026."
+      lieu: 'docteur en médecine, stomatologue ; marié le 17/04/1922 à Cordemais (44) à Marie Thérèse Anna Daniel du Mortier',
+      parents: ['leon-b', 'marie-berranger'],
+      liens: [
+        { titre: 'Geneanet — arbre luciel02, fiche Louis Boutroux (1893-1977)', url: 'https://gw.geneanet.org/luciel02?lang=fr&n=boutroux&p=louis' }
+      ],
+      confiance: 95,
+      note: "Source : Ressource/Gebea.png (1893-1977). Validé par Romain, 13/12/2026. Recherche 14/12/2026 (Geneanet, arbres luciel02 / pilif57 / gebane86 / jobertth concordants) : fils de Louis Désiré Léon « Léon » Boutroux (1851-1921, chimiste) et de Marie BERRANGER (1862-), mariés le 05/09/1888 à Nantes (acte n° 121). NB : Amélie Marie BÉNÉ (1859-1885) était la PREMIÈRE épouse du père (m. 1880, décédée 1885) — ce n’est PAS la mère de Louis (né 1893). Fratrie : Thérèse 1890-1960, Paul 1891-1915, Henri Marie 1894-1916, Anne 1896-, Adélaïde 1900-1981, Elisabeth 1902-1997, Geneviève Marie 1904-2001 ; demi-sœur Henriette Hortense 1882- (fille d’Amélie Béné). Mariage le 17/04/1922 à Cordemais (44) avec Marie Thérèse Anna Daniel du Mortier."
+    },
+    'marie-berranger': {
+      prenom: 'Marie', nom: 'BERRANGER', sexe: 'F',
+      naissance: 1862, dateNaissance: '26/04/1862',
+      lieu: 'née à Nantes (44)',
+      parents: ['paul-berranger', 'marie-desvignes'],
+      liens: [
+        { titre: 'Geneanet — arbre luciel02, fiche Marie Berranger (acte de mariage Nantes 1888 n° 121)', url: 'https://gw.geneanet.org/luciel02?lang=fr&n=berranger&p=marie' }
+      ],
+      confiance: 90,
+      note: "Mère de Louis Boutroux (1893-1977). Source : Geneanet arbre luciel02 (14/12/2026), fiche sourcée par l’acte de mariage (AM Nantes 1888, 5e canton, p. 62/88, n° 121) : née le 26/04/1862 à Nantes, fille de Paul Emile Marie Camille Berranger (1815-1896) et Marie Desvignes (ca 1832), mariée le 05/09/1888 à Nantes à Louis Désiré Léon Boutroux (1851-1921)."
+    },
+    'paul-berranger': {
+      prenom: 'Paul Emile Marie Camille', nom: 'BERRANGER', sexe: 'M',
+      naissance: 1815, deces: 1896,
+      parents: null, possiblement: true,
+      confiance: 60,
+      note: "Père de Marie Berranger (1862-). Source : Geneanet arbre luciel02 (14/12/2026). Ses propres parents non trouvés."
+    },
+    'marie-desvignes': {
+      prenom: 'Marie', nom: 'DESVIGNES', sexe: 'F',
+      naissance: 1832, deces: null,
+      parents: null, possiblement: true,
+      confiance: 60,
+      note: "Mère de Marie Berranger (1862-), « ca 1832- ». Source : Geneanet arbre luciel02 (14/12/2026)."
     },
     'marie-daniel': {
       prenom: 'Marie Thérèse Anna', nom: 'DANIEL du MORTIER', sexe: 'F',
@@ -464,7 +493,7 @@ const DATA = {
         { titre: 'BnF Data — Léon Boutroux (1851-1921)', url: 'https://data.bnf.fr/13475523/leon_boutroux/' }
       ],
       confiance: 85, possiblement: true,
-      note: "Source : Ressource/Gebea.png (1851-1921). Identification avec le chimiste Léon Boutroux (frère d'Émile Boutroux, père de Louis Boutroux) d'après Wikipédia/BnF (13/12/2026) — homonymie à confirmer."
+      note: "Source : Ressource/Gebea.png (1851-1921). Identification avec le chimiste Léon Boutroux (frère d'Émile Boutroux, père de Louis Boutroux) d'après Wikipédia/BnF (13/12/2026) — homonymie à confirmer. Épouses (Geneanet luciel02/pilif57, 14/12/2026) : Amélie Marie Béné (1859-1885, m. 1880) puis Marie Berranger (1862-, m. 05/09/1888 à Nantes — mère de Louis Boutroux 1893-1977)."
     },
     'emile-boutroux': {
       prenom: 'Étienne Émile Marie', nom: 'BOUTROUX', sexe: 'M',
