@@ -7,11 +7,36 @@
 (function () {
   'use strict';
 
-  const ESP_X = 290;         // écart horizontal entre générations
-  const ESP_Y = 135;         // écart vertical entre fiches d'une même génération
+  const ESP_X = 250;         // écart horizontal entre générations
+  const ESP_Y = 115;         // écart vertical entre fiches d'une même génération
   const CARTE_W = 196;
   const CARTE_H = 86;
   const MARGE = 50;
+
+  // ---------- Couleur par branche (pour distinguer les branches quand les lignes se croisent) ----------
+  const PALETTE = ['#d9534f', '#3f7fbf', '#4a9e5c', '#d98e2b', '#8e5aa8', '#2ba8a0', '#c2579a', '#7a8b2f'];
+  function brancheOf(id) {
+    // remonte jusqu'au nœud de génération 1 (enfant direct de la racine)
+    let cur = id;
+    const vus = new Set();
+    while (cur && cur !== DATA.racine && !vus.has(cur)) {
+      vus.add(cur);
+      const p = get(cur);
+      if (!p || !p.parents) break;
+      const parent = p.parents.find(Boolean);
+      if (!parent) break;
+      if (parent === DATA.racine) return cur; // cur est en génération 1
+      cur = parent;
+    }
+    return DATA.racine;
+  }
+  function couleurBranche(id) {
+    const chef = brancheOf(id);
+    if (chef === DATA.racine) return '#9a9a9a'; // racine + fratrie : neutre
+    const parsRacine = (get(DATA.racine).parents || []).filter(Boolean);
+    const idx = parsRacine.indexOf(chef);
+    return PALETTE[(idx < 0 ? 0 : idx) % PALETTE.length];
+  }
 
   let deplies = new Set();  // ids dont les parents sont actuellement visibles
   let positions = new Map(); // id -> {gen, y}
@@ -92,56 +117,58 @@
     return chemin; // [racine, ..., id]
   }
 
-  // ---------- Layout horizontal ascendant « tidy » (sans chevauchement) ----------
-  // Chaque nœud réserve un bloc vertical proportionnel à la taille de son
-  // sous-arbre déplié : les branches disjointes ne peuvent plus se croiser.
+  // ---------- Layout horizontal ascendant (compact) ----------
+  // Les parents sont centrés verticalement sur leur enfant ; les branches
+  // sont identifiées par une couleur (voir couleurBranche) pour que les
+  // croisements de lignes restent lisibles.
   function calculerLayout() {
     positions = new Map();
     liens = [];
     const racine = DATA.racine;
     if (!racine || !get(racine)) return;
+    const occupe = new Map();      // "gen|y" -> true (évite la superposition de cartes)
+    const developpes = new Set();
 
-    function parentsDe(id) {
+    function yLibre(gen, ySouhaite) {
+      let y = ySouhaite;
+      while (occupe.has(gen + '|' + y)) y += 1;
+      return y;
+    }
+
+    function placer(id, gen, ySouhaite) {
+      let y;
+      if (positions.has(id)) {
+        y = positions.get(id).y;
+      } else {
+        y = yLibre(gen, ySouhaite);
+        positions.set(id, { gen, y });
+        occupe.set(gen + '|' + y, true);
+      }
+      if (developpes.has(id)) return y;
+      developpes.add(id);
+
       const p = get(id);
-      return p.parents ? p.parents.filter(Boolean) : [];
-    }
-    // nombre de « feuilles » du sous-arbre déplié de id
-    function hauteur(id, enCours) {
-      if (!deplies.has(id)) return 1;
-      const pars = parentsDe(id);
-      if (!pars.length) return 1;
-      enCours = enCours || new Set();
-      if (enCours.has(id)) return 1;
-      enCours.add(id);
-      let h = 0;
-      for (const pid of pars) h += hauteur(pid, enCours);
-      return Math.max(h, 1);
-    }
-
-    let nextY = 0; // curseur global de réservation verticale
-    function placer(id, gen) {
-      if (positions.has(id)) return positions.get(id).y;
-      const h = hauteur(id);
-      const y = nextY + (h - 1) / 2;   // nœud centré dans son bloc réservé
-      positions.set(id, { gen, y });
-      nextY += h;                        // réserve le bloc entier
       if (!deplies.has(id)) return y;
 
-      // 1) Fratrie : même génération, blocs réservés à la suite
-      for (const fid of fratrieDe(id)) {
-        placer(fid, gen);
-        for (const pid of parentsDe(fid)) {
-          liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain });
-        }
-      }
-      // 2) Parents : génération suivante, dans le bloc réservé
-      for (const pid of parentsDe(id)) {
-        placer(pid, gen + 1);
-        liens.push({ de: id, vers: pid, incertain: !!get(id).lienIncertain });
+      // 1) Fratrie : même génération, à côté
+      fratrieDe(id).forEach((fid, i) => {
+        placer(fid, gen, y + (i + 1));
+        (get(fid).parents || []).filter(Boolean).forEach(pid =>
+          liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain, branche: fid }));
+      });
+
+      // 2) Parents : génération suivante, centrés sur l'enfant
+      if (p.parents) {
+        const pars = p.parents.filter(Boolean);
+        pars.forEach((pid, i) => {
+          const yCible = pars.length === 1 ? y : (i === 0 ? y - 0.5 : y + 0.5);
+          placer(pid, gen + 1, yCible);
+          liens.push({ de: id, vers: pid, incertain: !!p.lienIncertain, branche: id });
+        });
       }
       return y;
     }
-    placer(racine, 0);
+    placer(racine, 0, 0);
   }
 
   function toPx(pos) {
@@ -197,6 +224,7 @@
       const xMilieu = (x1 + x2) / 2;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' H ' + xMilieu + ' V ' + y2 + ' H ' + x2);
+      path.style.stroke = l.incertain ? '#d98e2b' : couleurBranche(l.branche || l.de);
       if (l.incertain) path.setAttribute('class', 'incertain');
       svg.appendChild(path);
     }
@@ -209,6 +237,7 @@
     el.className = 'person ' + (p.sexe === 'M' ? 'homme' : 'femme') + (id === selection ? ' selected' : '');
     el.style.left = x + 'px';
     el.style.top = y + 'px';
+    el.style.borderLeftColor = couleurBranche(id);
     el.dataset.id = id;
 
     let html =

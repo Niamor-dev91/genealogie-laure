@@ -113,7 +113,7 @@ html, body {
 #tree-viewport.dragging { cursor: grabbing; }
 #tree-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
 #tree-links { position: absolute; top: 0; left: 0; overflow: visible; }
-#tree-links path { fill: none; stroke: #c8c8c4; stroke-width: 2; }
+#tree-links path { fill: none; stroke: #c8c8c4; stroke-width: 2.5; stroke-linecap: round; }
 #tree-links path.incertain { stroke: var(--incertain); stroke-dasharray: 6 4; }
 
 #tree-nodes { position: absolute; top: 0; left: 0; }
