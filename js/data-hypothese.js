@@ -103,14 +103,53 @@ const DATA = {
       complet: 'Louis Marie Pierre Henri Laure',
       naissance: 1914, deces: 1988,
       dateNaissance: '01/09/1914', dateDeces: '28/05/1988', lieu: 'Marseille',
-      parents: null,
+      parents: ['laure-lml', null], possiblement: true, lienIncertain: true,
       liens: [
         { titre: 'Archives municipales de Marseille — acte de naissance n° 13055, 1914 (image ARK)', url: 'https://archives.marseille.fr/ark:/82766/506167.3382305/img:AC13055_4E217_088_C' },
         { titre: 'Archives municipales de Marseille — état civil en ligne', url: 'https://archives.marseille.fr/n/etat-civil/n:161' },
         { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' }
       ],
       confiance: 100,
-      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026."
+      note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » confirmé comme très probable = Louis Marie Leonce LAURE (voir fiche laure-lml) — lien marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus, site protégé anti-robot)."
+    },
+    'laure-lml': {
+      prenom: 'Louis Marie Leonce', nom: 'LAURE', sexe: 'M',
+      naissance: null, deces: null,
+      lieu: 'Marseille — confiseur pâtissier ; mentionné au Journal officiel (1900-1950) et au Répertoire des formalités hypothécaires n° 104 (Marseille) sous « Léonce-Louis-Marie Laure »',
+      parents: ['laure-plf', 'barbaroux-berthe'],
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier : Louis Marie Leonce Laure, confiseur pâtissier, fils de Pierre Louis Frederic Laure × Berthe Leonie Barbaroux ; fonds Geneanet : Presse JO 1900-1950 Marseille + hypothèques n°104 Marseille). Père pressenti de Louis M. P. H. Laure (1914-1988) selon Jean-Christophe Laure (info orale de Romain, 14/12/2026) — à confirmer par l'acte de naissance n° 13055."
+    },
+    'laure-plf': {
+      prenom: 'Pierre Louis Frederic', nom: 'LAURE', sexe: 'M',
+      naissance: 1852, deces: 1934, dateNaissance: '23/06/1852', dateDeces: '21/08/1934',
+      lieu: 'né à Alban (81), pâtissier, marié le 24/04/1879 à Berthe Léonie Barbaroux, mort à Marseille 3e',
+      parents: ['laure-pf', 'malaterre-rose'],
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier + fonds) : Pierre Louis Frederic Laure, né 23/06/1852 à Alban (Tarn), pâtissier, marié 24/04/1879 à Berthe Léonie Barbaroux (1853-1917), 3 enfants (dont Louis Marie Leonce), décédé 21/08/1934 à Marseille 3e. Parents : Pierre François Laure (1817) × Marie Rose Malaterre (1829-1898)."
+    },
+    'barbaroux-berthe': {
+      prenom: 'Berthe Léonie', nom: 'BARBAROUX', sexe: 'F',
+      naissance: 1853, deces: 1917,
+      lieu: 'mariée le 24/04/1879 à Pierre Louis Frederic Laure',
+      parents: null,
+      confiance: 85,
+      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier) : Berthe Léonie Barbaroux 1853-1917, mariée 1879 à Pierre Louis Frederic Laure (1852-1934)."
+    },
+    'laure-pf': {
+      prenom: 'Pierre François', nom: 'LAURE', sexe: 'M',
+      naissance: 1817, deces: null,
+      lieu: 'Alban (81), marié en 1849 à Marie Rose Malaterre',
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier, branche LAURE) : Pierre François Laure 1817-, marié 1849 à Marie Rose Malaterre 1829-1898, père de Pierre Louis Frederic (1852-1934)."
+    },
+    'malaterre-rose': {
+      prenom: 'Marie Rose', nom: 'MALATERRE', sexe: 'F',
+      naissance: 1829, deces: 1898,
+      parents: null,
+      confiance: 70,
+      note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier) : Marie Rose Malaterre 1829-1898, mariée 1849 à Pierre François Laure (1817-)."
     },
     'odette': {
       prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
