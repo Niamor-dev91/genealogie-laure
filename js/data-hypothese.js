@@ -73,10 +73,10 @@ const DATA = {
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
-      naissance: 1942, deces: null, enVie: true, possiblement: true,
+      naissance: 1943, deces: null, enVie: true,
       parents: ['andre', 'christiane'],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Née en 1942 selon Romain — pas absolument sûr (à confirmer), 13/12/2026. Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Née en 1943 (correction de Romain, 13/12/2026 — 1942 était une première estimation erronée). Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
     },
     'pierre-boutroux': {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
