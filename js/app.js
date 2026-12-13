@@ -27,6 +27,17 @@
   function nomComplet(p) {
     return (p.prenom + ' ' + (p.nom || '')).trim();
   }
+  // Personnes non atteintes en partant de la racine = branches à raccorder
+  function calculerARaccorder() {
+    const atteints = new Set();
+    (function parcourir(id) {
+      if (!id || !get(id) || atteints.has(id)) return;
+      atteints.add(id);
+      const p = get(id);
+      if (p.parents) p.parents.forEach(parcourir);
+    })(racineCourante);
+    return Object.keys(DATA.personnes).filter(id => !atteints.has(id));
+  }
   function datesTexte(p) {
     const n = p.naissance != null ? p.naissance : '?';
     let d;
@@ -169,6 +180,7 @@
     panel.classList.remove('hidden');
     panelContent.innerHTML =
       '<h2>' + nomComplet(p) + '</h2>' +
+      (p.complet && p.complet !== nomComplet(p) ? '<p class="p-dates-big" style="margin-bottom:2px">' + p.complet + '</p>' : '') +
       '<p class="p-dates-big">' + datesTexte(p) + (p.enVie ? ' · en vie' : '') + '</p>' +
       (p.possiblement ? '<p><span class="badge-inc-inline">possiblement</span></p>' : '') +
       (p.note ? '<p class="note">' + p.note + '</p>' : '') +
@@ -195,6 +207,7 @@
     document.getElementById('btn-voir-ascendance').addEventListener('click', () => {
       racineCourante = id;
       rendre();
+      rendreBranches();
       centrerSur(id);
     });
   }
@@ -232,6 +245,7 @@
   document.getElementById('recenter').addEventListener('click', () => {
     racineCourante = DATA.racine;
     rendre();
+    rendreBranches();
     zoom = 1; panX = 40; panY = viewport.clientHeight - 160;
     appliquerTransform();
   });
@@ -310,9 +324,13 @@
 
   // ---------- Branches à raccorder ----------
   function rendreBranches() {
+    const aRaccorder = calculerARaccorder();
+    const section = document.getElementById('branches');
     const liste = document.getElementById('branches-list');
+    if (aRaccorder.length === 0) { section.classList.add('hidden'); return; }
+    section.classList.remove('hidden');
     liste.innerHTML = '';
-    for (const id of DATA.aRaccorder) {
+    for (const id of aRaccorder) {
       const p = get(id);
       if (!p) continue;
       const carte = creerCarte(id, { x: 0, y: 0 });

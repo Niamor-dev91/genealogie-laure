@@ -1,20 +1,20 @@
 // ============================================================
-// Données de l'arbre généalogique — extraites de Ressource/Gebea.png
+// Données de l'arbre généalogique — Famille Laure
+// ------------------------------------------------------------
+// Sources : Ressource/Gebea.png (arbre principal, lu en zoom)
+//          + Ressource/genae2.pdf (fan chart, noms complets)
 // ------------------------------------------------------------
 // Chaque personne :
 //   id        : identifiant unique
-//   prenom    : prénom
-//   nom       : nom de famille (null si non renseigné sur la source)
+//   prenom    : prénom (affiché sur la carte)
+//   nom       : nom de famille (null si non renseigné)
+//   complet   : nom complet si connu (panneau de détail)
 //   sexe      : 'M' | 'F'
 //   naissance : année de naissance (null si inconnue)
 //   deces     : année de décès (null si inconnue ou en vie)
 //   enVie     : true si "En vie" sur la source
 //   possiblement : true si la fiche est marquée "Possiblement" sur la source
 //   parents   : [idPere, idMere] — null = inconnu
-//   lienIncertain : true si le raccordement à l'arbre est à vérifier
-//   note      : commentaire libre
-// Les personnes de `aRaccorder` sont présentes sur la source mais
-// leur branche n'est pas encore reliée à l'arbre principal.
 // ============================================================
 
 const DATA = {
@@ -26,12 +26,12 @@ const DATA = {
     'romain': {
       prenom: 'Romain', nom: 'LAURE', sexe: 'M',
       naissance: 1991, deces: null, enVie: true,
-      parents: ['jean-charles', 'florence']
+      parents: ['jean-christophe', 'florence']
     },
 
     // ----- Génération 1 : parents -----
-    'jean-charles': {
-      prenom: 'Jean-Charles', nom: 'LAURE', sexe: 'M',
+    'jean-christophe': {
+      prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
       naissance: 1965, deces: null, enVie: true,
       parents: ['bernard', 'catherine']
     },
@@ -45,7 +45,7 @@ const DATA = {
     'bernard': {
       prenom: 'Bernard', nom: 'LAURE', sexe: 'M',
       naissance: null, deces: null, enVie: true,
-      parents: ['louis-mp', 'odette']
+      parents: ['louis-mph', 'odette']
     },
     'catherine': {
       prenom: 'Catherine', nom: 'MARGUET', sexe: 'F',
@@ -54,24 +54,25 @@ const DATA = {
     },
     'pierre-boutroux': {
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1922, deces: null, enVie: false,
-      parents: ['louis-b', 'marie-ta'],
-      note: 'Année de décès non renseignée sur la source'
+      naissance: 1932, deces: null, enVie: true,
+      parents: ['louis-b', 'marie-daniel']
     },
     'francoise': {
       prenom: 'Françoise', nom: 'ETCHEBERRY', sexe: 'F',
-      naissance: 1929, deces: null, enVie: true,
-      parents: ['jean-e', 'marie-almee']
+      naissance: 1939, deces: null, enVie: true,
+      parents: ['jean-e', 'marie-aimee']
     },
 
     // ----- Génération 3 : arrière-grands-parents -----
-    'louis-mp': {
+    'louis-mph': {
       prenom: 'Louis M. P. H.', nom: 'LAURE', sexe: 'M',
-      naissance: 1914, deces: 1968,
+      complet: 'Louis Marie Pierre H. Laure',
+      naissance: 1914, deces: 1988,
       parents: null
     },
     'odette': {
       prenom: 'Odette M. L.', nom: 'RAFONI', sexe: 'F',
+      complet: 'Odette Marie Louise Rafoni',
       naissance: 1915, deces: 2010,
       parents: ['luc-antoine', 'adelaide']
     },
@@ -81,29 +82,27 @@ const DATA = {
       parents: ['emile', 'jeanne']
     },
     'christiane': {
-      prenom: 'Christiane', nom: 'GRANDIN', sexe: 'F',
+      prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
       naissance: 1922, deces: 2006,
       parents: null
     },
     'louis-b': {
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1890, deces: 1977,
+      naissance: 1893, deces: 1977,
       parents: ['leon-b', null]
     },
-    'marie-ta': {
-      prenom: 'Marie', nom: 'T. A.', sexe: 'F',
+    'marie-daniel': {
+      prenom: 'Marie Thérèse Anna', nom: 'DANIEL', sexe: 'F',
       naissance: 1901, deces: 1970,
-      parents: ['louis-a', 'suzanne-blanchard'],
-      lienIncertain: true,
-      note: 'Nom de famille non renseigné sur la source'
+      parents: null
     },
     'jean-e': {
       prenom: 'Jean', nom: 'ETCHEBERRY', sexe: 'M',
-      naissance: 1905, deces: 1997,
+      naissance: 1906, deces: 1997,
       parents: null
     },
-    'marie-almee': {
-      prenom: 'Marie-Almée', nom: 'FAURE', sexe: 'F',
+    'marie-aimee': {
+      prenom: 'Marie-Aimée', nom: 'FAVRE', sexe: 'F',
       naissance: 1903, deces: 1979,
       parents: ['madeleine', 'leon-favre']
     },
@@ -113,12 +112,13 @@ const DATA = {
       prenom: 'Luc-Antoine', nom: 'RAFONI', sexe: 'M',
       naissance: 1878, deces: 1931,
       parents: ['ange-pierre', 'marie-graziani'],
-      lienIncertain: true
+      possiblement: true
     },
     'adelaide': {
       prenom: 'Adélaïde M.', nom: 'DELAIR', sexe: 'F',
+      complet: 'Adélaïde Marguerite Delair',
       naissance: 1882, deces: 1955,
-      parents: ['villiat', 'jeannette'],
+      parents: ['viliat', 'jeannette'],
       possiblement: true
     },
     'emile': {
@@ -133,13 +133,13 @@ const DATA = {
     },
     'leon-b': {
       prenom: 'Léon', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1891, deces: 1921,
-      parents: null
+      naissance: 1851, deces: 1921,
+      parents: ['louis-a', 'suzanne-h-blanchard']
     },
     'madeleine': {
       prenom: 'Madeleine A.', nom: 'BERTHIER', sexe: 'F',
-      naissance: 1879, deces: 1918,
-      parents: [null, 'marie-bartas']
+      naissance: 1876, deces: 1918,
+      parents: [null, 'marie-barras']
     },
     'leon-favre': {
       prenom: 'Léon', nom: 'FAVRE', sexe: 'M',
@@ -150,22 +150,22 @@ const DATA = {
     // ----- Génération 5 : 3 fois arrière-grands-parents -----
     'ange-pierre': {
       prenom: 'Ange Pierre', nom: 'RAFONI', sexe: 'M',
-      naissance: 1894, deces: 1922,
+      naissance: 1854, deces: 1922,
       parents: null, possiblement: true
     },
     'marie-graziani': {
       prenom: 'Marie J. A.', nom: 'GRAZIANI', sexe: 'F',
-      naissance: 1895, deces: 1903,
+      naissance: 1856, deces: 1883,
       parents: null, possiblement: true
     },
-    'villiat': {
-      prenom: 'Villiat', nom: 'DELAIR', sexe: 'M',
-      naissance: 1852, deces: 1931,
+    'viliat': {
+      prenom: 'Viliat', nom: 'DELAIR', sexe: 'M',
+      naissance: 1852, deces: 1901,
       parents: null, possiblement: true
     },
     'jeannette': {
-      prenom: 'Jeannette M.', nom: 'BENTO', sexe: 'F',
-      naissance: 1868, deces: null,
+      prenom: 'Jeannette M.', nom: 'IBERTO', sexe: 'F',
+      naissance: null, deces: 1889,
       parents: null, possiblement: true
     },
     'francois': {
@@ -180,95 +180,89 @@ const DATA = {
     },
     'louis-a': {
       prenom: 'Louis A.', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1890, deces: null,
-      parents: null
+      naissance: 1809, deces: null,
+      parents: ['jean-b-1767', 'suzanne-m-lauze']
     },
-    'suzanne-blanchard': {
+    'suzanne-h-blanchard': {
       prenom: 'Suzanne H.', nom: 'BLANCHARD', sexe: 'F',
-      naissance: 1927, deces: null,
-      parents: null
+      naissance: 1821, deces: null,
+      parents: [null, 'louise']
     },
-    'marie-bartas': {
-      prenom: 'Marie', nom: 'BARTAS', sexe: 'F',
-      naissance: 1844, deces: 1895,
+    'marie-barras': {
+      prenom: 'Marie', nom: 'BARRAS', sexe: 'F',
+      naissance: 1844, deces: 1896,
       parents: null
     },
 
-    // ----- Branches du haut de la source : à raccorder -----
-    'pierre-lauze': {
-      prenom: 'Pierre', nom: 'LAUZE DE P.', sexe: 'M',
-      naissance: 1710, deces: null, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'marie-rose': {
-      prenom: 'Marie-Rose', nom: "d'ESTIENNE", sexe: 'F',
-      naissance: 1719, deces: null, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'pierre-f': {
-      prenom: 'Pierre F.', nom: 'P.', sexe: 'M',
-      naissance: 1743, deces: 1814, parents: null,
-      note: 'Nom partiel sur la source — branche à raccorder'
-    },
-    'rose-e': {
-      prenom: 'Rose E.', nom: 'P.', sexe: 'F',
-      naissance: 1748, deces: 1797, parents: null,
-      note: 'Nom partiel sur la source — branche à raccorder'
-    },
-    'claude-r': {
-      prenom: 'Claude R.', nom: 'LAUZE DE P.', sexe: 'M',
-      naissance: 1742, deces: 1793, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'marie-valmalette': {
-      prenom: 'Marie A.', nom: 'VALMALETTE', sexe: 'F',
-      naissance: 1745, deces: null, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'jean-b-boutroux': {
+    // ----- Génération 6 : 4 fois arrière-grands-parents -----
+    'jean-b-1767': {
       prenom: 'Jean B.', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1767, deces: 1839, parents: null, possiblement: true,
-      note: 'Branche à raccorder (haut de la source)'
+      naissance: 1767, deces: 1839,
+      parents: ['jean-b-1738', 'marguerite'],
+      possiblement: true
     },
-    'marguerite': {
-      prenom: 'Marguerite', nom: 'BICHET…', sexe: 'F',
-      naissance: 1769, deces: 1819, parents: null, possiblement: true,
-      note: 'Nom partiel sur la source — branche à raccorder'
-    },
-    'jean-b': {
-      prenom: 'Jean B.', nom: null, sexe: 'M',
-      naissance: 1767, deces: 1839, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'suzanne-m': {
-      prenom: 'Suzanne M.', nom: null, sexe: 'F',
-      naissance: 1774, deces: 1839, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
-    },
-    'emmanuel': {
-      prenom: 'Emmanuel M.', nom: 'LE…', sexe: 'M',
-      naissance: 1771, deces: 1847, parents: null, possiblement: true,
-      note: 'Nom partiel sur la source — branche à raccorder'
-    },
-    'adelaide-duchesne': {
-      prenom: 'Adélaïde H.', nom: 'DUCHESNE', sexe: 'F',
-      naissance: 1779, deces: 1824, parents: null,
-      note: 'Branche à raccorder (haut de la source)'
+    'suzanne-m-lauze': {
+      prenom: 'Suzanne M.', nom: 'LAUZE DE P.', sexe: 'F',
+      naissance: 1774, deces: 1839,
+      parents: ['claude-r', 'marie-valmalette']
     },
     'louise': {
       prenom: 'Louise', nom: 'LE BRUMENT', sexe: 'F',
-      naissance: null, deces: 1889, parents: null,
-      note: 'Née avant 1889 — branche à raccorder (haut de la source)'
-    }
-  },
+      naissance: null, deces: 1889,
+      parents: ['emmanuel', 'adelaide-duchesne']
+    },
+    'jean-b-1738': {
+      prenom: 'Jean B.', nom: 'BOUTROUX', sexe: 'M',
+      naissance: 1738, deces: 1817,
+      parents: null, possiblement: true
+    },
+    'marguerite': {
+      prenom: 'Marguerite', nom: 'BICHEBOIS', sexe: 'F',
+      naissance: 1749, deces: 1808,
+      parents: null, possiblement: true
+    },
+    'emmanuel': {
+      prenom: 'Emmanuel M.', nom: 'LEBRUMENT', sexe: 'M',
+      naissance: 1771, deces: 1847,
+      parents: ['pierre-f-duchesne', 'rose-e-perier'],
+      possiblement: true
+    },
+    'adelaide-duchesne': {
+      prenom: 'Adélaïde H.', nom: 'DUCHESNE', sexe: 'F',
+      naissance: 1779, deces: 1824,
+      parents: null
+    },
 
-  // Personnes présentes sur la source mais dont la branche n'est pas
-  // encore reliée à l'arbre principal (calculé aussi automatiquement :
-  // toute personne non atteinte en partant de la racine).
-  aRaccorder: [
-    'pierre-lauze', 'marie-rose', 'pierre-f', 'rose-e',
-    'claude-r', 'marie-valmalette',
-    'jean-b-boutroux', 'marguerite', 'jean-b', 'suzanne-m',
-    'emmanuel', 'adelaide-duchesne', 'louise'
-  ]
+    // ----- Génération 7 : 5 fois arrière-grands-parents (haut de la source) -----
+    'claude-r': {
+      prenom: 'Claude R.', nom: 'LAUZE DE P.', sexe: 'M',
+      naissance: 1747, deces: 1793,
+      parents: ['pierre-lauze', 'marie-rose']
+    },
+    'marie-valmalette': {
+      prenom: 'Marie A.', nom: 'VALMALETTE', sexe: 'F',
+      naissance: 1746, deces: null,
+      parents: null
+    },
+    'pierre-lauze': {
+      prenom: 'Pierre', nom: 'LAUZE DE P.', sexe: 'M',
+      naissance: 1710, deces: null,
+      parents: null
+    },
+    'marie-rose': {
+      prenom: 'Marie-Rose', nom: "d'ESTIENNE", sexe: 'F',
+      naissance: null, deces: null,
+      parents: null
+    },
+    'pierre-f-duchesne': {
+      prenom: 'Pierre F.', nom: 'DUCHESNE', sexe: 'M',
+      naissance: 1743, deces: 1814,
+      parents: null
+    },
+    'rose-e-perier': {
+      prenom: 'Rose E.', nom: 'PÉRIER', sexe: 'F',
+      naissance: 1748, deces: 1797,
+      parents: null
+    }
+  }
 };
