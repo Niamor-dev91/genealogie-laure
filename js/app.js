@@ -40,6 +40,7 @@
 
   let deplies = new Set();  // ids dont les parents sont actuellement visibles
   let positions = new Map(); // id -> {gen, y}
+  let genMax = 0;              // profondeur max (utilisé pour retourner l'arbre vers le haut)
   let liens = [];            // {de, vers, incertain}
   let selection = null;
   let zoom = 1, panX = 0, panY = 0;
@@ -198,11 +199,13 @@
       return y;
     }
     placer(racine, 0, 0);
+    genMax = 0;
+    for (const pos of positions.values()) genMax = Math.max(genMax, pos.gen);
   }
 
   function toPx(pos) {
     // arbre vertical : la génération (profondeur) va en Y (vers le bas), la position dans la fratrie en X
-    return { x: MARGE + pos.y * ESP_X, y: MARGE + pos.gen * ESP_Y };
+    return { x: MARGE + pos.y * ESP_X, y: MARGE + (genMax - pos.gen) * ESP_Y }; // gen 0 (racine) en bas, parents au-dessus
   }
 
   // ---------- Rendu ----------
@@ -250,8 +253,8 @@
       if (!e || !pa) continue;
       const ex = toPx(e), px = toPx(pa);
       // lien vertical : bas de la carte enfant -> haut de la carte parent
-      const x1 = ex.x + dx + CARTE_W / 2, y1 = ex.y + CARTE_H;
-      const x2 = px.x + dx + CARTE_W / 2, y2 = px.y;
+      const x1 = ex.x + dx + CARTE_W / 2, y1 = ex.y;
+      const x2 = px.x + dx + CARTE_W / 2, y2 = px.y + CARTE_H;
       const yMilieu = (y1 + y2) / 2;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' V ' + yMilieu + ' H ' + x2 + ' V ' + y2);
@@ -416,8 +419,16 @@
   function vueInitiale() {
     zoom = 1;
     const r = viewport.getBoundingClientRect();
-    panX = Math.max(20, r.width / 2 - (MARGE + CARTE_W / 2));
-    panY = Math.max(20, r.height / 2 - (MARGE + CARTE_H / 2));
+    const posRacine = positions.get(DATA.racine);
+    if (posRacine) {
+      const px = toPx(posRacine);
+      const minY = Math.min(...[...positions.values()].map(p => p.y));
+      panX = r.width / 2 - (px.x - minY * ESP_X + CARTE_W / 2);
+      panY = Math.max(20, r.height / 2 - (px.y + CARTE_H / 2));
+    } else {
+      panX = Math.max(20, r.width / 2 - (MARGE + CARTE_W / 2));
+      panY = Math.max(20, r.height / 2 - (MARGE + CARTE_H / 2));
+    }
     appliquerTransform();
   }
 

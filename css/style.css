@@ -163,8 +163,8 @@ html, body {
 }
 .person .btn-toggle {
   position: absolute;
-  top: 50%; right: -12px;
-  transform: translateY(-50%);
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
   width: 24px; height: 24px;
   border-radius: 50%;
   border: 1px solid var(--line);
@@ -326,7 +326,7 @@ footer a { color: var(--ink); }
   .person .btn-toggle {
     width: 32px; height: 32px;
     font-size: 18px;
-    right: -16px;
+    top: -16px;
   }
   .person .btn-info { width: 30px; height: 30px; font-size: 14px; top: 6px; right: 6px; }
 
