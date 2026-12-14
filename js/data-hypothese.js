@@ -267,7 +267,7 @@ const DATA = {
       complet: 'André François Auguste Marguet',
       naissance: 1921, deces: 1952, dateNaissance: '29/08/1921',
       lieu: 'né le 29/08/1921 à Marseille (13), marié le 05/11/1942 à Alger à Christiane Granier, décédé en 1952 (lieu exact inconnu, probablement Algérie — absent du fichier INSEE des décès France)',
-      parents: ['melard-emile'], possiblement: true, lienIncertain: true,
+      parents: ['melard-emile', 'marguet-mere'], possiblement: true, lienIncertain: true,
       liens: [
         { titre: 'Geneanet registres — Marseille naissances L-O 1913-1922, p. 206 : acte de naissance MARGUET André François Auguste, 29/08/1921 (lu par Romain)', url: 'https://www.geneanet.org/registres/view/2211458/206?individu_filter=60925565' },
         { titre: 'Geneanet — arbre dsammut (Christiane Granier × André F. A. Marguet, 1942)', url: 'https://gw.geneanet.org/dsammut?lang=fr&n=granier&p=christiane' },
@@ -295,7 +295,15 @@ const DATA = {
       confiance: 60,
       note: "Sœur d’André François Auguste Marguet. Registre 2211458 p. 206 (lu par Romain 14/12/2026) : « MARGUET Yvonne Nathalie Lucienne », née le 15/01/1921 à Marseille, « décédée le 4 nov [1921] » (lecture partielle). Transcription Geneanet (tables décennales 1913-1922, p. 206) confirme le nom complet et la naissance du 15/01/1921 à Marseille."
     },
-        'marguet-jem': {
+        'marguet-mere': {
+      prenom: 'Mère d’André (prénom inconnu)', nom: 'MARGUET', sexe: 'F',
+      naissance: null, deces: null,
+      parents: ['marguet-jem', 'mondou-mj'],
+      possiblement: true, lienIncertain: true,
+      confiance: 30,
+      note: "HYPOTHÈSE (14/12/2026) : la mère d’André François Auguste Marguet (1921-1952) est une MARGUET non nommée sur la ligne visible de son acte de naissance (registre 2211458 p. 206). Elle pourrait être une fille de Joseph Émile Médard Marguet × Marie-Jeanne Mondou (Marseille) — d’après Romain (infos de sa grand-mère). À confirmer par l’acte de naissance complet ou l’acte de mariage Marguet × Mondou (Marseille 1891)."
+    },
+    'marguet-jem': {
       prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
       naissance: null, deces: 1968, dateDeces: '17/03/1968',
       lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage à Marseille en 1891 avec Marie-Jeanne Mondou (arbre nicoleb658 ; arbre pampero21 indique plutôt 1919 avec « MONDON Marie Jeanne » — variante à trancher)',
