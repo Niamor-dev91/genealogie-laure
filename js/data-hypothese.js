@@ -547,7 +547,6 @@ const DATA = {
       note: "Source : Ressource/Gebea.png (1851-1921). Identification avec le chimiste Léon Boutroux (frère d'Émile Boutroux, père de Louis Boutroux) d'après Wikipédia/BnF (13/12/2026) — homonymie à confirmer. Épouses (Geneanet luciel02/pilif57, 14/12/2026) : Amélie Marie Béné (1859-1885, m. 1880) puis Marie Berranger (1862-, m. 05/09/1888 à Nantes — mère de Louis Boutroux 1893-1977)."
     },
     'emile-boutroux': {
-      metier: 'Philosophe, membre de l’Institut',
       prenom: 'Étienne Émile Marie', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1845, deces: 1921,
       dateNaissance: '28/07/1845', dateDeces: '22/11/1921',
