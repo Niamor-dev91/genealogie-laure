@@ -201,7 +201,8 @@
   }
 
   function toPx(pos) {
-    return { x: MARGE + pos.gen * ESP_X, y: MARGE + pos.y * ESP_Y };
+    // arbre vertical : la génération (profondeur) va en Y (vers le bas), la position dans la fratrie en X
+    return { x: MARGE + pos.y * ESP_X, y: MARGE + pos.gen * ESP_Y };
   }
 
   // ---------- Rendu ----------
@@ -226,8 +227,8 @@
       maxY = Math.max(maxY, pos.y);
       minY = Math.min(minY, pos.y);
     }
-    const largeur = MARGE * 2 + (maxGen + 1) * ESP_X;
-    const hauteur = MARGE * 2 + (maxY - minY + 1) * ESP_Y;
+    const largeur = MARGE * 2 + (maxY - minY + 1) * ESP_X;
+    const hauteur = MARGE * 2 + (maxGen + 1) * ESP_Y;
     canvas.style.width = largeur + 'px';
     canvas.style.height = hauteur + 'px';
     svg.setAttribute('width', largeur);
@@ -235,12 +236,12 @@
     svg.style.width = largeur + 'px';
     svg.style.height = hauteur + 'px';
 
-    // décalage pour que minY passe en positif
-    const dy = -minY * ESP_Y;
+    // décalage pour que minY passe en positif (axe X en mode vertical)
+    const dx = -minY * ESP_X;
 
     for (const [id, pos] of positions) {
       const px = toPx(pos);
-      nodesEl.appendChild(creerCarte(id, px.x, px.y + dy));
+      nodesEl.appendChild(creerCarte(id, px.x + dx, px.y));
     }
 
     for (const l of liens) {
@@ -248,11 +249,12 @@
       const pa = positions.get(l.vers);
       if (!e || !pa) continue;
       const ex = toPx(e), px = toPx(pa);
-      const x1 = ex.x + CARTE_W, y1 = ex.y + dy + CARTE_H / 2;
-      const x2 = px.x, y2 = px.y + dy + CARTE_H / 2;
-      const xMilieu = (x1 + x2) / 2;
+      // lien vertical : bas de la carte enfant -> haut de la carte parent
+      const x1 = ex.x + dx + CARTE_W / 2, y1 = ex.y + CARTE_H;
+      const x2 = px.x + dx + CARTE_W / 2, y2 = px.y;
+      const yMilieu = (y1 + y2) / 2;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' H ' + xMilieu + ' V ' + y2 + ' H ' + x2);
+      path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' V ' + yMilieu + ' H ' + x2 + ' V ' + y2);
       path.style.stroke = l.incertain ? '#d98e2b' : couleurBranche(l.branche || l.de);
       if (l.incertain) path.setAttribute('class', 'incertain');
       svg.appendChild(path);
