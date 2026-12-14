@@ -360,7 +360,8 @@
       '</ul>' +
 
       '<h3>Fratrie</h3><ul>' +
-      (fratrieDe(id).map(lignePersonne).join('') || '<li>Non renseignée</li>') +
+      (fratrieDe(id).map(lignePersonne).join('') || (p.fratrieTexte ? '' : '<li>Non renseignée</li>')) +
+      (p.fratrieTexte ? '<li class="fratrie-texte">' + p.fratrieTexte + '</li>' : '') +
       '</ul>' +
 
       (p.metier ? '<h3>Métier</h3><p class="metier">' + p.metier + '</p>' : '') +

@@ -22,6 +22,7 @@ const DATA = {
   personnes: {
     // ===== Arbre direct (données validées par Romain, 13/12/2026) =====
     'romain': {
+      metier: 'Ingénieur (lien IESF publié avec consentement Romain 13/12/2026)',
       prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
@@ -30,6 +31,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain, 13/12/2026."
     },
     'loys': {
+      metier: 'ORL (thèse DUMAS, consentement Romain 13/12/2026)',
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
       naissance: 1992, deces: null, enVie: true, dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
@@ -41,6 +43,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain (mêmes parents). Lien thèse publié avec l'accord explicite de Romain, 14/12/2026. Personne vivante : pas d'autre donnée (RGPD).."
     },
     'cecilia': {
+      metier: 'Endocrinologue (publications Inserm/ScienceDirect, consentement Romain 13/12/2026)',
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
       naissance: 1995, deces: null, enVie: true, dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
@@ -52,6 +55,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Sœur de Romain. Liens publications publiés avec l'accord de Romain, 13/12/2026."
     },
     'jean-christophe': {
+      metier: 'Ophtalmologue (consentement Romain 14/12/2026)',
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
       naissance: 1964, deces: null, enVie: true, dateNaissance: '26/11/1964',
       parents: ['bernard', 'catherine'],
@@ -63,6 +67,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Parents d'après Ressource/Gebea.png + genae2.pdf. Ophtalmologue. Thèse de médecine soutenue à Amiens (selon Romain, 14/12/2026) : NON retrouvée sur theses.fr (aucune personne/thèse « Jean-Christophe Laure » à Amiens en médecine) — piste SUDOC : thèse « Décollements de l’épithélium pigmentaire et angiographie au vert d’indocyanine » (Amiens, service Milazzo, ~1997, à confirmer). Publication retrouvée : J Fr Ophtalmol 1997 avec Milazzo S et al. (PMID 9238474). Liens ajoutés avec le consentement explicite de Romain (14/12/2026)."
     },
     'florence': {
+      metier: 'Médecin généraliste (consentement Romain 14/12/2026)',
       prenom: 'Florence', nom: 'BOUTROUX', sexe: 'F',
       complet: 'Florence Boutroux (épouse Laure)',
       naissance: 1965, deces: null, enVie: true, dateNaissance: '10/07/1965',
@@ -90,6 +95,7 @@ const DATA = {
       note: "Source : Ressource/Gebea.png + genae2.pdf. Née en 1943 (correction de Romain, 13/12/2026 — 1942 était une première estimation erronée). Validée par Romain (utilisateur), 13/12/2026. Vivante : pas de recherche en ligne (RGPD)."
     },
     'pierre-boutroux': {
+      metier: 'Ingénieur d’essais aéronautique (IESF/Aerostories, consentement Romain 13/12/2026)',
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
@@ -110,6 +116,7 @@ const DATA = {
 
     // ===== Arrière-grands-parents (ponts de l'arbre, Gebea.png + genae2.pdf) =====
     'louis-mph': {
+      metier: 'Avocat',
       prenom: 'Louis M. P. H.', nom: 'LAURE', sexe: 'M',
       complet: 'Louis Marie Pierre Henri Laure',
       naissance: 1914, deces: 1988,
@@ -124,6 +131,7 @@ const DATA = {
       note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » = Louis Marie Léonce LAURE (12/12/1882-22/01/1940, acte de décès lu 14/12/2026), mère pressentie = Juliette Louise VILLARET (née 01/08/1884 à Nîmes, acte de mariage 05/02/1914) — lien père/mère marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus)."
     },
     'laure-lml': {
+      metier: 'Confiseur, conseiller municipal à Marseille',
       prenom: 'Louis Marie Léonce (Léonce-Louis-Marie)', nom: 'LAURE', sexe: 'M',
       naissance: 1882, deces: 1940, dateNaissance: '12/12/1882', dateDeces: '22/01/1940',
       lieu: 'né à Marseille, confiseur, 150 rue Lebon ; marié le 05/07/1910 à Marseille (acte n° 321) à Juliette Louise Villaret (née 01/08/1884 à Nîmes) ; décédé le 22/01/1940 à 150 rue Lebon (Marseille)',
@@ -263,6 +271,7 @@ const DATA = {
     },
 
     'andre': {
+      fratrieTexte: 'Yvonne Nathalie Lucienne (15/01/1921 – 04/11/1921, Marseille)',
       prenom: 'André', nom: 'MARGUET', sexe: 'M',
       complet: 'André François Auguste Marguet',
       naissance: 1921, deces: 1952, dateNaissance: '29/08/1921',
@@ -290,6 +299,7 @@ const DATA = {
     },
     
     'marguet-jem': {
+      lieu: 'né dans le Jura (Ranchot ?) ; mariage à Marseille 1891 avec Marie-Jeanne Mondou ; père François Joseph Augustin Marguet marié à Marie Françoise Esther Corbet à Ranchot (Jura)',
       prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
       naissance: null, deces: 1968, dateDeces: '17/03/1968',
       lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage à Marseille en 1891 avec Marie-Jeanne Mondou (arbre nicoleb658 ; arbre pampero21 indique plutôt 1919 avec « MONDON Marie Jeanne » — variante à trancher)',
@@ -313,6 +323,7 @@ const DATA = {
       note: "Père de Joseph Émile Médard Marguet. Source : Geneanet arbre pampero21 (14/12/2026). Naissance dans le Jura selon Romain — à confirmer."
     },
     'corbet-mfe': {
+      lieu: 'Ranchot (Jura) — mariage avec François Joseph Augustin Marguet à Ranchot selon Romain (14/12/2026)',
       prenom: 'Marie Françoise Esther', nom: 'CORBET', sexe: 'F',
       parents: null, possiblement: true,
       confiance: 40,
@@ -381,6 +392,7 @@ const DATA = {
       note: "Source : Geneanet 14/12/2026 (arbre dsammut, fiche Christiane Granier : Angèle Marie Marquet 1860-, mariée 1887 à Jean-Louis Sciaccaluga 1855-)."
     },
     'louis-b': {
+      metier: 'Docteur en médecine, stomatologue',
       prenom: 'Louis', nom: 'BOUTROUX', sexe: 'M',
       complet: 'Louis Désiré Léon Boutroux',
       naissance: 1893, deces: 1977,
@@ -535,6 +547,7 @@ const DATA = {
       note: "Source : Ressource/Gebea.png (1851-1921). Identification avec le chimiste Léon Boutroux (frère d'Émile Boutroux, père de Louis Boutroux) d'après Wikipédia/BnF (13/12/2026) — homonymie à confirmer. Épouses (Geneanet luciel02/pilif57, 14/12/2026) : Amélie Marie Béné (1859-1885, m. 1880) puis Marie Berranger (1862-, m. 05/09/1888 à Nantes — mère de Louis Boutroux 1893-1977)."
     },
     'emile-boutroux': {
+      metier: 'Philosophe, membre de l’Institut',
       prenom: 'Étienne Émile Marie', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1845, deces: 1921,
       dateNaissance: '28/07/1845', dateDeces: '22/11/1921',

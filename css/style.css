@@ -353,3 +353,5 @@ footer a { color: var(--ink); }
 
   footer { font-size: 11px; }
 }
+
+.fratrie-texte { font-style: italic; color: var(--ink-soft, #555); }

@@ -15,6 +15,7 @@ const DATA = {
   personnes: {
     // ===== Fratrie (Romain) =====
     'romain': {
+      metier: 'Ingénieur (lien IESF, consentement Romain 13/12/2026)',
       prenom: 'Romain', nom: 'LAURE', sexe: 'F',
       naissance: 1991, deces: null, enVie: true, dateNaissance: '10/07/1991',
       parents: ['jean-christophe', 'florence'],
@@ -23,6 +24,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Lien IESF publié avec l'accord explicite de Romain, 13/12/2026."
     },
     'loys': {
+      metier: 'ORL (thèse DUMAS, consentement Romain 13/12/2026)',
       prenom: 'Loÿs', nom: 'LAURE', sexe: 'M',
       naissance: 1992, deces: null, enVie: true, dateNaissance: '22/11/1992',
       parents: ['jean-christophe', 'florence'],
@@ -34,6 +36,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Frère de Romain (mêmes parents). Lien thèse publié avec l'accord explicite de Romain, 14/12/2026. Personne vivante : pas d'autre donnée (RGPD). (mêmes parents)."
     },
     'cecilia': {
+      metier: 'Endocrinologue (publications, consentement Romain 13/12/2026)',
       prenom: 'Cécilia', nom: 'LAURE', sexe: 'F',
       naissance: 1995, deces: null, enVie: true, dateNaissance: '23/06/1995',
       parents: ['jean-christophe', 'florence'],
@@ -47,6 +50,7 @@ const DATA = {
 
     // ===== Parents =====
     'jean-christophe': {
+      metier: 'Ophtalmologue (consentement Romain 14/12/2026)',
       prenom: 'Jean-Christophe', nom: 'LAURE', sexe: 'M',
       naissance: 1964, deces: null, enVie: true, dateNaissance: '26/11/1964',
       parents: ['bernard', 'catherine'],
@@ -58,6 +62,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Père de Romain. Ophtalmologue. Thèse de médecine soutenue à Amiens (selon Romain, 14/12/2026) : NON retrouvée sur theses.fr (aucune personne/thèse « Jean-Christophe Laure » à Amiens en médecine) — piste SUDOC : thèse « Décollements de l’épithélium pigmentaire et angiographie au vert d’indocyanine » (Amiens, service Milazzo, ~1997, à confirmer). Publication retrouvée : J Fr Ophtalmol 1997 avec Milazzo S et al. (PMID 9238474). Liens ajoutés avec le consentement explicite de Romain (14/12/2026)."
     },
     'florence': {
+      metier: 'Médecin généraliste (consentement Romain 14/12/2026)',
       prenom: 'Florence', nom: 'BOUTROUX', sexe: 'F',
       complet: 'Florence Boutroux (épouse Laure)',
       naissance: 1965, deces: null, enVie: true, dateNaissance: '10/07/1965',
@@ -85,6 +90,7 @@ const DATA = {
       note: "Source : confirmation de Romain (utilisateur), 13/12/2026. Née en 1943."
     },
     'pierre-boutroux': {
+      metier: 'Ingénieur d’essais aéronautique (IESF/Aerostories, consentement Romain 13/12/2026)',
       prenom: 'Pierre', nom: 'BOUTROUX', sexe: 'M',
       naissance: 1932, deces: null, enVie: true,
       parents: ['louis-b', 'marie-daniel'],
