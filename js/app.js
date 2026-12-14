@@ -100,6 +100,29 @@
       return q.parents && q.parents.filter(Boolean).some(x => parentIds.includes(x));
     });
   }
+  // Fratrie : les frères/sœurs ne sont pas affichés sur l'arbre (listés dans la section « Fratrie »),
+  // sauf exceptions (personnes avec page Wikipédia) et fratrie de la racine.
+  const EXCEPTIONS_FRATRIE = new Set(['emile-boutroux', 'philippine']);
+  function estAncetreDeRacine(id) {
+    const vus = new Set([DATA.racine]);
+    const pile = [DATA.racine];
+    while (pile.length) {
+      const p = get(pile.pop());
+      if (!p || !p.parents) continue;
+      for (const pid of p.parents.filter(Boolean)) {
+        if (pid === id) return true;
+        if (!vus.has(pid)) { vus.add(pid); pile.push(pid); }
+      }
+    }
+    return false;
+  }
+  function estCache(id) {
+    if (id === DATA.racine) return false;
+    if (EXCEPTIONS_FRATRIE.has(id)) return false;
+    if (fratrieDe(DATA.racine).includes(id)) return false; // frère/sœur de la racine : visibles
+    if (estAncetreDeRacine(id)) return false; // ascendant de la racine : toujours visible
+    return fratrieDe(id).length > 0; // a des frères/sœurs -> caché de l'arbre, listé dans « Fratrie »
+  }
   // Chemin d'ancêtres depuis la racine jusqu'à id (pour déplier automatiquement)
   function cheminDepuisRacine(id) {
     const chemin = [id];
@@ -153,9 +176,12 @@
       const p = get(id);
       if (!deplies.has(id)) return y;
 
-      // 1) Fratrie : même génération, à côté
-      fratrieDe(id).forEach((fid, i) => {
-        placer(fid, gen, y + (i + 1));
+      // 1) Fratrie : même génération, à côté (masquée si estCache)
+      let fi = 0;
+      fratrieDe(id).forEach((fid) => {
+        if (estCache(fid)) return;
+        fi++;
+        placer(fid, gen, y + fi);
         (get(fid).parents || []).filter(Boolean).forEach(pid =>
           liens.push({ de: fid, vers: pid, incertain: !!get(fid).lienIncertain, branche: fid }));
       });
