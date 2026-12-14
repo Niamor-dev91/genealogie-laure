@@ -637,10 +637,24 @@ const DATA = {
     // ===== Ponts ancestraux (relient les pages Wikipédia à l'arbre ; généalogie seule) =====
     'louis-a': {
       prenom: 'Louis Adrien', nom: 'BOUTROUX', sexe: 'M',
-      naissance: 1809, deces: null,
+      naissance: 1809, deces: 1876, dateDeces: null,
+      lieu: 'né en 1809 (lieu à confirmer — Montrouge probable, Hauts-de-Seine) ; fonctionnaire de l’octroi ; décédé en 1876 (1873 selon un arbre Geneanet — à trancher)',
       parents: [null, 'suzanne-m-lauze'],
+      liens: [
+        { titre: 'Geneanet — arbre bourelly (Étienne Émile Marie Boutroux)', url: 'https://gw.geneanet.org/bourelly?lang=fr&n=boutroux&oc=0&p=etienne+emile+marie' },
+        { titre: 'Geneanet — arbre calin54 (Louis Adrien Boutroux)', url: 'https://gw.geneanet.org/calin54?lang=fr&n=boutroux&p=louis+adrien' },
+        { titre: 'Persée — notice biographique Émile Boutroux (père avocat, Louis Adrien octroi)', url: 'https://www.persee.fr/doc/inrp_0298-5632_1985_ant_2_1_2593' },
+        { titre: 'Wikidata — Émile Boutroux (Q274969)', url: 'https://www.wikidata.org/wiki/Q274969' }
+      ],
       confiance: 80,
-      note: "Source : Ressource/Gebea.png (« Louis A. Boutroux », 1809) + Persée/Geneanet (13/12/2026) : fonctionnaire de l'octroi, père d'Émile et Léon Boutroux — à confirmer."
+      note: "Source : Ressource/Gebea.png (« Louis A. Boutroux », 1809, mère Suzanne M. Lauze de P.) + recherches 14/12/2026 (Persée, Wikidata, arbres Geneanet luciel02/pilif57/pierredriout/bourelly/calin54) : fonctionnaire de l'octroi, né en 1809, décédé 1876 (1873 selon pierredriout). Fils d'un avocat Boutroux (prénom inconnu — à lire sur l'acte de naissance Montrouge 1809, AD92/Geneanet registres). ÉPOUSES : 1) Suzanne Hortense Blanchard (1821-1861), mariage ~1840 à Montrouge — enfants : Étienne Émile Marie (1845-1921, philosophe, né 28/07/1845 Montrouge), Alfred Louis Léon (1847-), Louis Désiré Léon (1851-1921, chimiste), Timoléon Adrien (1853-1921) ; 2) Christine Félicité Du Villard (1828-1896), mariage 1862 — enfants : Marie Christine Louise (ca 1863-1896), Louise Adrienne (1881-1973, × Pierre Joseph Louis Villey-Desmeserets 1879-1933)."
+    },
+    'du-villard-cf': {
+      prenom: 'Christine Félicité', nom: 'DU VILLARD', sexe: 'F',
+      naissance: 1828, deces: 1896,
+      parents: null, possiblement: true,
+      confiance: 60,
+      note: "Seconde épouse de Louis Adrien Boutroux (mariage 1862). Source : arbres Geneanet luciel02 / pierredriout (14/12/2026)."
     },
     'suzanne-h-blanchard': {
       prenom: 'Suzanne Hortense', nom: 'BLANCHARD', sexe: 'F',
