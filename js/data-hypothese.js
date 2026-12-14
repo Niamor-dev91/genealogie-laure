@@ -274,7 +274,7 @@ const DATA = {
         { titre: 'Geneanet — arbre pierrebenoliel (André F. A. Marguet)', url: 'https://gw.geneanet.org/pierrebenoliel?lang=fr&n=marguet&p=andre+francois+auguste' }
       ],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier. ACTE DE NAISSANCE lu par Romain (14/12/2026, registre 2211458 p. 206) : « Marguet André François Auguste, fils de Émile Mélard, né le 29-8-1921 » — la mère (nom de famille MARGUET) n’apparaît pas sur la ligne visible, à confirmer. Romain précise (14/12/2026) que la famille était originaire du CENTRE de la France avant Alger, et non de Marseille (cohérent avec le nom MÉLARD, porté en Allier / Haute-Loire / Puy-de-Dôme). Décès 1952 non retrouvé dans le fichier INSEE (décès France) : probablement survenu en Algérie. Sœur : Yvonne Nathalie Lucienne Marguet (née 15/01/1921, décédée 04/11/1921 — même page du registre)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier. ACTE DE NAISSANCE lu par Romain (14/12/2026, registre 2211458 p. 206) : « Marguet André François Auguste, fils de Émile Mélard, né le 29-8-1921 » — la mère (nom de famille MARGUET) n’apparaît pas sur la ligne visible, à confirmer. Romain précise (14/12/2026) que la famille était originaire du CENTRE de la France avant Alger, et non de Marseille (cohérent avec le nom MÉLARD, porté en Allier / Haute-Loire / Puy-de-Dôme). Décès 1952 non retrouvé dans le fichier INSEE (décès France) : probablement survenu en Algérie. Sœur : Yvonne Nathalie Lucienne Marguet (née 15/01/1921, décédée 04/11/1921 — même page du registre). HYPOTHÈSE (14/12/2026, d'après Romain d'après sa grand-mère) : la mère d'André, une MARGUET, pourrait être une fille de Joseph Émile Médard MARGUET (né dans le Jura ?) × Marie-Jeanne MONDOU (mariage à Marseille, père de Marie-Jeanne graveur à Marseille) — voir fiches marguet-jem / mondou-mj. À confirmer par l'acte de naissance complet (registre 2211458 p. 206)."
     },
     'melard-emile': {
       prenom: 'Émile', nom: 'MÉLARD', sexe: 'M',
@@ -294,6 +294,35 @@ const DATA = {
       ],
       confiance: 60,
       note: "Sœur d’André François Auguste Marguet. Registre 2211458 p. 206 (lu par Romain 14/12/2026) : « MARGUET Yvonne Nathalie Lucienne », née le 15/01/1921 à Marseille, « décédée le 4 nov [1921] » (lecture partielle). Transcription Geneanet (tables décennales 1913-1922, p. 206) confirme le nom complet et la naissance du 15/01/1921 à Marseille."
+    },
+        'marguet-jem': {
+      prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
+      naissance: null, deces: 1968, dateDeces: '17/03/1968',
+      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage à Marseille en 1891 avec Marie-Jeanne Mondou (arbre nicoleb658 ; arbre pampero21 indique plutôt 1919 avec « MONDON Marie Jeanne » — variante à trancher)',
+      parents: ['marguet-fja', 'corbet-mfe'],
+      possiblement: true, lienIncertain: true,
+      confiance: 50,
+      note: "Candidat « Émile Marguet » mentionné par Romain (14/12/2026, infos de sa grand-mère) : né dans le Jura, marié à Marie-Jeanne Mondou à Marseille. Source Geneanet fonds (14/12/2026) : MARGUET Joseph Emile Médard × MONDOU Marie Jeanne (1891, arbre nicoleb658) ; arbre pampero21 : parents François Joseph Augustin Marguet × Marie Françoise Esther Corbet, conjoint MONDON Marie Jeanne (1919), décès 17/03/1968. Lien avec André Marguet (1921) : HYPOTHÈSE — André serait le petit-fils maternel de ce couple (sa mère étant une Marguet). À confirmer."
+    },
+    'mondou-mj': {
+      prenom: 'Marie-Jeanne', nom: 'MONDOU', sexe: 'F',
+      naissance: null, deces: null,
+      lieu: 'Marseille — son père était graveur à Marseille (selon Romain, infos de sa grand-mère)',
+      parents: null, possiblement: true,
+      confiance: 50,
+      note: "Épouse de Joseph Émile Médard Marguet (mariage Marseille, 1891 selon arbre nicoleb658 / 1919 selon pampero21). Père graveur à Marseille, nom en « -on » (Mondou) — à confirmer par l'acte de mariage (archives de Marseille). Source : Geneanet fonds 14/12/2026 + témoignage Romain."
+    },
+    'marguet-fja': {
+      prenom: 'François Joseph Augustin', nom: 'MARGUET', sexe: 'M',
+      parents: null, possiblement: true,
+      confiance: 40,
+      note: "Père de Joseph Émile Médard Marguet. Source : Geneanet arbre pampero21 (14/12/2026). Naissance dans le Jura selon Romain — à confirmer."
+    },
+    'corbet-mfe': {
+      prenom: 'Marie Françoise Esther', nom: 'CORBET', sexe: 'F',
+      parents: null, possiblement: true,
+      confiance: 40,
+      note: "Mère de Joseph Émile Médard Marguet. Source : Geneanet arbre pampero21 (14/12/2026)."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
