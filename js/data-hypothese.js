@@ -281,7 +281,7 @@ const DATA = {
       prenom: 'Yvonne Nathalie Lucienne', nom: 'MARGUET', sexe: 'F',
       naissance: 1921, deces: 1921, dateNaissance: '15/01/1921', dateDeces: '04/11/1921',
       lieu: 'née à Marseille, décédée à Marseille à 9 mois (lecture partielle de l’acte)',
-      parents: ['melard-emile'], possiblement: true, lienIncertain: true,
+      parents: ['marguet-jem', 'mondou-mj'],
       liens: [
         { titre: 'Geneanet registres — Marseille naissances L-O 1913-1922, p. 206 (MARGUET Yvonne Nathalie Lucienne, 15/01/1921)', url: 'https://www.geneanet.org/registres/view/2211458/206' }
       ],
