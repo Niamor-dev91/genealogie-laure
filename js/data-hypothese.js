@@ -283,7 +283,7 @@ const DATA = {
         { titre: 'Geneanet — arbre pierrebenoliel (André F. A. Marguet)', url: 'https://gw.geneanet.org/pierrebenoliel?lang=fr&n=marguet&p=andre+francois+auguste' }
       ],
       confiance: 100,
-      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier, décédé en 1952 (probablement Algérie — absent du fichier INSEE). PARENTS (confirmés par Romain 14/12/2026) : Joseph Émile Médard MARGUET × Marie-Jeanne MONDOU (mariage Marseille 1891). Acte de naissance (registre 2211458 p. 206) : « fils de Émile Médard » — le nom de famille du père n’y est pas écrit car identique à celui de l’enfant (MARGUET). Romain précise que la famille était originaire du centre de la France (Jura) avant Alger. Sœur : Yvonne Nathalie Lucienne Marguet (née 15/01/1921, décédée 04/11/1921 — même page du registre)."
+      note: "Source : Ressource/Gebea.png + genae2.pdf. Validé par Romain, 13/12/2026. Recherches 14/12/2026 (Geneanet : registre gntreg2211458 = Naissances Marseille lettres L-O 1913-1922 ; arbres dsammut et pierrebenoliel) : nom complet André François Auguste, né 29/08/1921 à Marseille, marié 05/11/1942 à Alger à Christiane Granier, décédé en 1952 (probablement Algérie — absent du fichier INSEE). PARENTS (confirmés par Romain 14/12/2026) : Joseph Émile Médard MARGUET × Marie-Jeanne MONDOU (mariage Marseille 08/04/1919). Acte de naissance (registre 2211458 p. 206) : « fils de Émile Médard » — le nom de famille du père n’y est pas écrit car identique à celui de l’enfant (MARGUET). Romain précise que la famille était originaire du centre de la France (Jura) avant Alger. Sœur : Yvonne Nathalie Lucienne Marguet (née 15/01/1921, décédée 04/11/1921 — même page du registre)."
     },
 
     'yvonne-marguet': {
@@ -302,7 +302,7 @@ const DATA = {
       lieu: 'né dans le Jura (Ranchot ?) ; mariage à Marseille 1891 avec Marie-Jeanne Mondou ; père François Joseph Augustin Marguet marié à Marie Françoise Esther Corbet à Ranchot (Jura)',
       prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
       naissance: null, deces: 1968, dateDeces: '17/03/1968',
-      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage à Marseille en 1891 avec Marie-Jeanne Mondou (arbre nicoleb658 ; arbre pampero21 indique plutôt 1919 avec « MONDON Marie Jeanne » — variante à trancher)',
+      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage le 08/04/1919 à Marseille avec Marie-Jeanne MONDOU (née 17/02/1899 ; acte indexé Geneanet — l другим arbre nicoleb658 indique 1891, date erronée)',
       parents: ['marguet-fja', 'corbet-mfe'],
       possiblement: true, lienIncertain: true,
       confiance: 50,
@@ -310,11 +310,37 @@ const DATA = {
     },
     'mondou-mj': {
       prenom: 'Marie-Jeanne', nom: 'MONDOU', sexe: 'F',
-      naissance: null, deces: null,
-      lieu: 'Marseille — son père était graveur à Marseille (selon Romain, infos de sa grand-mère)',
+      naissance: 1899, deces: 1991, dateNaissance: '17/02/1899', dateDeces: '04/06/1991',
+      lieu: 'née à Marseille, mariée le 08/04/1919 à Joseph Émile Médard Marguet, décédée à Mayenne (53)',
+      parents: ['mondou-cj', 'mihiere-hh'],
+      confiance: 85,
+      note: "Née le 17/02/1899 à Marseille, décédée le 04/06/1991 à Mayenne (53). Mariée le 08/04/1919 à Joseph Émile Médard MARGUET (Marseille). Parents : Clément Joseph MONDOU (décédé à Marseille en 1899 ; graveur à Marseille selon Romain, infos de sa grand-mère — profession à confirmer sur son acte de décès 1899) et Hortense Henriette MIHIÈRE. Source : index Geneanet fonds MONDOU Marseille (14/12/2026) + témoignage Romain."
+    },
+    'mondou-cj': {
+      prenom: 'Clément Joseph', nom: 'MONDOU', sexe: 'M',
+      naissance: null, deces: 1899,
+      lieu: 'décédé à Marseille en 1899 ; profession : probablement graveur (selon Romain, infos de sa grand-mère — à confirmer sur l’acte de décès 1899)',
+      parents: ['mondou-pj', 'senilh-ac'], possiblement: true,
+      confiance: 60,
+      note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, décédé à Marseille en 1899, fils de Pierre Joseph Mondou × Adèle Clémence Senilh."
+    },
+    'mihiere-hh': {
+      prenom: 'Hortense Henriette', nom: 'MIHIÈRE', sexe: 'F',
+      parents: null, possiblement: true,
+      confiance: 60,
+      note: "Mère de Marie-Jeanne Mondou (1899-1991), épouse de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
+    },
+    'mondou-pj': {
+      prenom: 'Pierre Joseph', nom: 'MONDOU', sexe: 'M',
       parents: null, possiblement: true,
       confiance: 50,
-      note: "Épouse de Joseph Émile Médard Marguet (mariage Marseille, 1891 selon arbre nicoleb658 / 1919 selon pampero21). Père graveur à Marseille (témoignage Romain, infos de sa grand-mère). RECHERCHE 14/12/2026 : nom MONDOU confirmé (variante MONDON dans un arbre). Source DÉFINITIVE à lire : acte de mariage MARGUET × MONDOU, Marseille 1891 — formulaire état civil Marseille sur archives13.fr (archives13.fr/n/etat-civil-marseille/n:402), type « Mariage », année 1891, noms MARGUET / MONDOU ; l'acte donnera les parents de Marie-Jeanne et la profession du père (graveur). Piste secondaire : annuaires Didot-Bottin de Marseille ~1860-1880 (Gallica), recherche « Mondou, graveur »."
+      note: "Père de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
+    },
+    'senilh-ac': {
+      prenom: 'Adèle Clémence', nom: 'SENILH', sexe: 'F',
+      parents: null, possiblement: true,
+      confiance: 50,
+      note: "Mère de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
     },
     'marguet-fja': {
       prenom: 'François Joseph Augustin', nom: 'MARGUET', sexe: 'M',
