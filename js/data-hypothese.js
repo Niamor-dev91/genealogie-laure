@@ -318,8 +318,9 @@ const DATA = {
     },
     'mondou-cj': {
       prenom: 'Clément Joseph', nom: 'MONDOU', sexe: 'M',
-      naissance: null, deces: 1899,
-      lieu: 'décédé à Marseille en 1899 ; profession : probablement graveur (selon Romain, infos de sa grand-mère — à confirmer sur l’acte de décès 1899)',
+      naissance: null, deces: 1899, dateDeces: '14/10/1899',
+      metier: 'Graveur à Marseille (confirmé : index Geneanet fonds MONDOU Marseille + témoignage Romain/grand-mère)',
+      lieu: 'décédé à Marseille le 14/10/1899 (acte de décès : archives.marseille.fr, décès lettres K-M 1899)',
       parents: ['mondou-pj', 'senilh-ac'], possiblement: true,
       confiance: 60,
       note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, décédé à Marseille en 1899, fils de Pierre Joseph Mondou × Adèle Clémence Senilh."
@@ -353,7 +354,7 @@ const DATA = {
       prenom: 'Marie Françoise Esther', nom: 'CORBET', sexe: 'F',
       parents: null, possiblement: true,
       confiance: 40,
-      note: "Mère de Joseph Émile Médard Marguet. Source : Geneanet arbre pampero21 (14/12/2026)."
+      note: "Mère de Joseph Émile Médard Marguet. Mariage avec François Joseph Augustin Marguet à Ranchot (Jura) selon Romain (14/12/2026) — acte à lire : archives39.fr, Ranchot, cote 3E/6323 (mariages 1863-1872). Source : arbre pampero21."
     },
     'christiane': {
       prenom: 'Christiane', nom: 'GRANIER', sexe: 'F',
@@ -701,7 +702,7 @@ const DATA = {
         { titre: 'Wikidata — Émile Boutroux (Q274969)', url: 'https://www.wikidata.org/wiki/Q274969' }
       ],
       confiance: 80,
-      note: "Source : Ressource/Gebea.png (« Louis A. Boutroux », 1809, mère Suzanne M. Lauze de P.) + recherches 14/12/2026 (Persée, Wikidata, arbres Geneanet luciel02/pilif57/pierredriout/bourelly/calin54) : fonctionnaire de l'octroi, né en 1809, décédé 1876 (1873 selon pierredriout). Fils d'un avocat Boutroux (prénom inconnu — à lire sur l'acte de naissance Montrouge 1809, AD92/Geneanet registres). ÉPOUSES : 1) Suzanne Hortense Blanchard (1821-1861), mariage ~1840 à Montrouge — enfants : Étienne Émile Marie (1845-1921, philosophe, né 28/07/1845 Montrouge), Alfred Louis Léon (1847-), Louis Désiré Léon (1851-1921, chimiste), Timoléon Adrien (1853-1921) ; 2) Christine Félicité Du Villard (1828-1896), mariage 1862 — enfants : Marie Christine Louise (ca 1863-1896), Louise Adrienne (1881-1973, × Pierre Joseph Louis Villey-Desmeserets 1879-1933)."
+      note: "Source : Ressource/Gebea.png (« Louis A. Boutroux », 1809, mère Suzanne M. Lauze de P.) + recherches 14/12/2026 (Persée, Wikidata, arbres Geneanet luciel02/pilif57/pierredriout/bourelly/calin54) : fonctionnaire de l'octroi, né en 1809, décédé 1876 (1873 selon pierredriout). Fils d'un avocat Boutroux (prénom inconnu — à lire sur l'acte de naissance Montrouge 1809 : tables décennales Montrouge 1809, Geneanet registres geo Montrouge / AD92 Hauts-de-Seine). ÉPOUSES : 1) Suzanne Hortense Blanchard (1821-1861), mariage ~1840 à Montrouge — enfants : Étienne Émile Marie (1845-1921, philosophe, né 28/07/1845 Montrouge), Alfred Louis Léon (1847-), Louis Désiré Léon (1851-1921, chimiste), Timoléon Adrien (1853-1921) ; 2) Christine Félicité Du Villard (1828-1896), mariage 1862 — enfants : Marie Christine Louise (ca 1863-1896), Louise Adrienne (1881-1973, × Pierre Joseph Louis Villey-Desmeserets 1879-1933)."
     },
     'du-villard-cf': {
       prenom: 'Christine Félicité', nom: 'DU VILLARD', sexe: 'F',
