@@ -314,7 +314,7 @@ const DATA = {
       lieu: 'Marseille — son père était graveur à Marseille (selon Romain, infos de sa grand-mère)',
       parents: null, possiblement: true,
       confiance: 50,
-      note: "Épouse de Joseph Émile Médard Marguet (mariage Marseille, 1891 selon arbre nicoleb658 / 1919 selon pampero21). Père graveur à Marseille, nom en « -on » (Mondou) — à confirmer par l'acte de mariage (archives de Marseille). Source : Geneanet fonds 14/12/2026 + témoignage Romain."
+      note: "Épouse de Joseph Émile Médard Marguet (mariage Marseille, 1891 selon arbre nicoleb658 / 1919 selon pampero21). Père graveur à Marseille (témoignage Romain, infos de sa grand-mère). RECHERCHE 14/12/2026 : nom MONDOU confirmé (variante MONDON dans un arbre). Source DÉFINITIVE à lire : acte de mariage MARGUET × MONDOU, Marseille 1891 — formulaire état civil Marseille sur archives13.fr (archives13.fr/n/etat-civil-marseille/n:402), type « Mariage », année 1891, noms MARGUET / MONDOU ; l'acte donnera les parents de Marie-Jeanne et la profession du père (graveur). Piste secondaire : annuaires Didot-Bottin de Marseille ~1860-1880 (Gallica), recherche « Mondou, graveur »."
     },
     'marguet-fja': {
       prenom: 'François Joseph Augustin', nom: 'MARGUET', sexe: 'M',
