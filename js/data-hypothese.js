@@ -125,7 +125,8 @@ const DATA = {
       liens: [
         { titre: 'Archives municipales de Marseille — acte de naissance n° 13055, 1914 (image ARK)', url: 'https://archives.marseille.fr/ark:/82766/506167.3382305/img:AC13055_4E217_088_C' },
         { titre: 'Archives municipales de Marseille — état civil en ligne', url: 'https://archives.marseille.fr/n/etat-civil/n:161' },
-        { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' }
+        { titre: 'acte-deces.fr — famille Laure (actes publics)', url: 'https://www.acte-deces.fr/recherche-deces-famille-laure' },
+        { titre: 'Archives municipales de Marseille — fonds FRAC13055 état civil, naissances 1904-1923 (recherche LAURE)', url: 'https://archives.marseille.fr/archives/archives/fonds/FRAC13055_etat_civil/view:all?RECH_TYPE_ACTE_Libel=Naissance%7C&RECH_unitdate_debut=1904&RECH_unitdate_fin=1923' }
       ],
       confiance: 100,
       note: "Sources (13/12/2026) : Gebea.png (1914-1988 ; la source indique « Ajouter le père / Ajouter la mère » au-dessus de lui = parents inconnus dans les ressources) ; acte-deces.fr confirme « Louis Marie Pierre Henri LAURE, décédé 28/05/1988 à Marseille, 73 ans, né 01/09/1914 à Marseille » ; acte de naissance n° 13055 (Marseille 10e, 1914) repéré aux Archives municipales de Marseille (lien ARK ci-dessus) — les parents y figurent, à lire manuellement (site protégé anti-robot). ATTENTION homonymie : ne PAS confondre avec la famille du vice-amiral Henri Laure (né 03/12/1914, fils du général Émile Laure 1881-1957 × Eugénie Marguerite de Gasquet 1884-1955) — aucun lien confirmé avec notre Louis. Mariage avec Odette Rafoni : acte à chercher dans les tables de mariages de Marseille (archives.marseille.fr). Validé par Romain (utilisateur), 13/12/2026. Recherche 14/12/2026 : père « Léonce » = Louis Marie Léonce LAURE (12/12/1882-22/01/1940, acte de décès lu 14/12/2026), mère pressentie = Juliette Louise VILLARET (née 01/08/1884 à Nîmes, acte de mariage 05/02/1914) — lien père/mère marqué « possiblement » en attendant l'acte de naissance n° 13055 (parents y figurent, image ARK ci-dessus)."
@@ -180,6 +181,10 @@ const DATA = {
       naissance: 1853, deces: 1917,
       lieu: 'mariée le 24/04/1879 à Pierre Louis Frederic Laure',
       parents: null,
+      liens: [
+        { titre: 'Geneanet — relevé systématique des actes de Marseille XIXe (BARBAROUX)', url: 'https://gw.geneanet.org/marseillexix?lang=fr&m=N&v=barbaroux' },
+        { titre: 'Geneanet — photos anciennes (LAURE Pierre Louis Frédéric)', url: 'https://www.geneanet.org/photos-anciennes/search/?go=1&nom=LAURE&page=2&size=30' }
+      ],
       confiance: 85,
       note: "Source : Geneanet 14/12/2026 (arbre laurentgrangier) : Berthe Léonie Barbaroux 1853-1917, mariée 1879 à Pierre Louis Frederic Laure (1852-1934)."
     },
@@ -299,14 +304,13 @@ const DATA = {
     },
     
     'marguet-jem': {
-      lieu: 'né dans le Jura (Ranchot ?) ; mariage à Marseille 1891 avec Marie-Jeanne Mondou ; père François Joseph Augustin Marguet marié à Marie Françoise Esther Corbet à Ranchot (Jura)',
       prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
-      naissance: null, deces: 1968, dateDeces: '17/03/1968',
-      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage le 08/04/1919 à Marseille avec Marie-Jeanne MONDOU (née 17/02/1899 ; acte indexé Geneanet — l’autre arbre nicoleb658 indique 1891, date erronée)',
+      naissance: 1891, deces: 1968, dateDeces: '17/03/1968',
+      lieu: 'né en 1891 (lieu exact à confirmer — Jura selon Romain) ; marié le 08/04/1919 à Marseille à Marie-Jeanne MONDOU (née 17/02/1899) ; décédé le 17/03/1968',
       parents: ['marguet-fja', 'corbet-mfe'],
       possiblement: true, lienIncertain: true,
-      confiance: 50,
-      note: "Candidat « Émile Marguet » mentionné par Romain (14/12/2026, infos de sa grand-mère) : né dans le Jura, marié à Marie-Jeanne Mondou à Marseille. Source Geneanet fonds (14/12/2026) : MARGUET Joseph Emile Médard × MONDOU Marie Jeanne (1891, arbre nicoleb658) ; arbre pampero21 : parents François Joseph Augustin Marguet × Marie Françoise Esther Corbet, conjoint MONDON Marie Jeanne (1919), décès 17/03/1968. Lien avec André Marguet (1921) : HYPOTHÈSE — André serait le petit-fils maternel de ce couple (sa mère étant une Marguet). À confirmer."
+      confiance: 70,
+      note: "PÈRE D’ANDRÉ MARGUET (1921-1952), confirmé : acte de naissance d’André (Marseille, registre 2211458 p. 206, lu par Romain 14/12/2026) indique « fils de Émile Médard » (nom de famille omis car identique à celui de l’enfant) + confirmation de Romain. Né en 1891 (Geneanet arbre zlc061, 15/12/2026 — à vérifier sur son acte de naissance), décédé le 17/03/1968. Marié le 08/04/1919 à Marseille à Marie-Jeanne MONDOU (arbre pampero21 + index Geneanet ; nicoleb658 indique 1891, date erronée). Parents : François Joseph Augustin MARGUET × Marie Françoise Esther CORBET (mariage à Ranchot, Jura — acte à lire, archives39 cote 3E/6323), source arbre pampero21. Famille originaire du centre de la France (Jura) avant Alger, selon Romain."
     },
     'mondou-mj': {
       prenom: 'Marie-Jeanne', nom: 'MONDOU', sexe: 'F',
@@ -314,7 +318,7 @@ const DATA = {
       lieu: 'née à Marseille, mariée le 08/04/1919 à Joseph Émile Médard Marguet, décédée à Mayenne (53)',
       parents: ['mondou-cj', 'mihiere-hh'],
       confiance: 85,
-      note: "Née le 17/02/1899 à Marseille, décédée le 04/06/1991 à Mayenne (53). Mariée le 08/04/1919 à Joseph Émile Médard MARGUET (Marseille). Parents : Clément Joseph MONDOU (décédé à Marseille en 1899 ; graveur à Marseille selon Romain, infos de sa grand-mère — profession à confirmer sur son acte de décès 1899) et Hortense Henriette MIHIÈRE. Source : index Geneanet fonds MONDOU Marseille (14/12/2026) + témoignage Romain."
+      note: "Née le 17/02/1899 à Marseille, décédée le 04/06/1991 à Mayenne (53). Mariée le 08/04/1919 à Joseph Émile Médard MARGUET (Marseille). Parents : Clément Joseph MONDOU (graveur à Marseille, décédé le 14/10/1899 — confirmé 15/12/2026, index Geneanet + témoignage Romain/grand-mère) et Hortense Henriette MIHIÈRE (voir homonymie en note). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) + témoignage Romain."
     },
     'mondou-cj': {
       prenom: 'Clément Joseph', nom: 'MONDOU', sexe: 'M',
@@ -323,13 +327,13 @@ const DATA = {
       lieu: 'décédé à Marseille le 14/10/1899 (acte de décès : archives.marseille.fr, décès lettres K-M 1899)',
       parents: ['mondou-pj', 'senilh-ac'], possiblement: true,
       confiance: 60,
-      note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, décédé à Marseille en 1899, fils de Pierre Joseph Mondou × Adèle Clémence Senilh."
+      note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, graveur, décédé à Marseille le 14/10/1899, fils de Pierre Joseph Mondou × Adèle Clémence Senilh. HOMONYMIE (15/12/2026) : l’arbre Geneanet zlc061 mentionne un autre Clément Joseph Mondou (1872-1941) présenté comme père de Marie-Jeanne — homonyme probable ; à démêler sur l’acte de naissance de Marie-Jeanne (17/02/1899) et l’acte de mariage Marguet-Mondou (08/04/1919), archives.marseille.fr."
     },
     'mihiere-hh': {
       prenom: 'Hortense Henriette', nom: 'MIHIÈRE', sexe: 'F',
       parents: null, possiblement: true,
       confiance: 60,
-      note: "Mère de Marie-Jeanne Mondou (1899-1991), épouse de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
+      note: "Mère de Marie-Jeanne Mondou (1899-1991), épouse de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026). Geneanet (15/12/2026) la mentionne née vers 1872-1884 à Marseille, décédée 1941-1965 selon les arbres (dates contradictoires) ; zlc061/nicoleb658 la rattachent à un mariage avec Auguste Jean MONDOU en 1924 — homonyme probable. À vérifier sur les actes de Marseille (naissance Marie-Jeanne 1899, mariage 1919)."
     },
     'mondou-pj': {
       prenom: 'Pierre Joseph', nom: 'MONDOU', sexe: 'M',
@@ -353,6 +357,10 @@ const DATA = {
       lieu: 'Ranchot (Jura) — mariage avec François Joseph Augustin Marguet à Ranchot selon Romain (14/12/2026)',
       prenom: 'Marie Françoise Esther', nom: 'CORBET', sexe: 'F',
       parents: null, possiblement: true,
+      liens: [
+        { titre: 'Archives du Jura — registres de Ranchot (naissances, mariages, décès)', url: 'https://archives39.fr/ark:/36595/pnvf1h2ztmb7' },
+        { titre: 'Archives du Jura — recherche ciblée', url: 'https://archives39.fr/search/form/1eb1f0a3-b7ba-4c8a-bdae-395b322800e4' }
+      ],
       confiance: 40,
       note: "Mère de Joseph Émile Médard Marguet. Mariage avec François Joseph Augustin Marguet à Ranchot (Jura) selon Romain (14/12/2026) — acte à lire : archives39.fr, Ranchot, cote 3E/6323 (mariages 1863-1872). Source : arbre pampero21."
     },
@@ -699,7 +707,9 @@ const DATA = {
         { titre: 'Geneanet — arbre bourelly (Étienne Émile Marie Boutroux)', url: 'https://gw.geneanet.org/bourelly?lang=fr&n=boutroux&oc=0&p=etienne+emile+marie' },
         { titre: 'Geneanet — arbre calin54 (Louis Adrien Boutroux)', url: 'https://gw.geneanet.org/calin54?lang=fr&n=boutroux&p=louis+adrien' },
         { titre: 'Persée — notice biographique Émile Boutroux (père avocat, Louis Adrien octroi)', url: 'https://www.persee.fr/doc/inrp_0298-5632_1985_ant_2_1_2593' },
-        { titre: 'Wikidata — Émile Boutroux (Q274969)', url: 'https://www.wikidata.org/wiki/Q274969' }
+        { titre: 'Wikidata — Émile Boutroux (Q274969)', url: 'https://www.wikidata.org/wiki/Q274969' },
+        { titre: 'AD92 — Archives des Hauts-de-Seine, généalogie (tables décennales Montrouge 1803-1812)', url: 'https://archives.hauts-de-seine.fr/n/genealogie/n:245' },
+        { titre: 'Archives-généalogiques.com — Montrouge (92049)', url: 'https://www.archives-genealogiques.com/ville.php?insee=92049' }
       ],
       confiance: 80,
       note: "Source : Ressource/Gebea.png (« Louis A. Boutroux », 1809, mère Suzanne M. Lauze de P.) + recherches 14/12/2026 (Persée, Wikidata, arbres Geneanet luciel02/pilif57/pierredriout/bourelly/calin54) : fonctionnaire de l'octroi, né en 1809, décédé 1876 (1873 selon pierredriout). Fils d'un avocat Boutroux (prénom inconnu — à lire sur l'acte de naissance Montrouge 1809 : tables décennales Montrouge 1809, Geneanet registres geo Montrouge / AD92 Hauts-de-Seine). ÉPOUSES : 1) Suzanne Hortense Blanchard (1821-1861), mariage ~1840 à Montrouge — enfants : Étienne Émile Marie (1845-1921, philosophe, né 28/07/1845 Montrouge), Alfred Louis Léon (1847-), Louis Désiré Léon (1851-1921, chimiste), Timoléon Adrien (1853-1921) ; 2) Christine Félicité Du Villard (1828-1896), mariage 1862 — enfants : Marie Christine Louise (ca 1863-1896), Louise Adrienne (1881-1973, × Pierre Joseph Louis Villey-Desmeserets 1879-1933)."
