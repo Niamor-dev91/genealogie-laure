@@ -302,7 +302,7 @@ const DATA = {
       lieu: 'né dans le Jura (Ranchot ?) ; mariage à Marseille 1891 avec Marie-Jeanne Mondou ; père François Joseph Augustin Marguet marié à Marie Françoise Esther Corbet à Ranchot (Jura)',
       prenom: 'Joseph Émile Médard', nom: 'MARGUET', sexe: 'M',
       naissance: null, deces: 1968, dateDeces: '17/03/1968',
-      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage le 08/04/1919 à Marseille avec Marie-Jeanne MONDOU (née 17/02/1899 ; acte indexé Geneanet — l другим arbre nicoleb658 indique 1891, date erronée)',
+      lieu: 'né selon Romain dans le Jura (à confirmer) ; mariage le 08/04/1919 à Marseille avec Marie-Jeanne MONDOU (née 17/02/1899 ; acte indexé Geneanet — l’autre arbre nicoleb658 indique 1891, date erronée)',
       parents: ['marguet-fja', 'corbet-mfe'],
       possiblement: true, lienIncertain: true,
       confiance: 50,
