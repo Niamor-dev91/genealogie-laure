@@ -770,21 +770,29 @@ const DATA = {
       parents: ['pierre-f-duchesne', 'rose-e-perier'],
       possiblement: true,
       confiance: 75,
-      note: "Source : Ressource/Gebea.png. Sœur de sainte Philippine Duchesne selon sources publiques (13/12/2026)."
+      note: "Source : Ressource/Gebea.png. Sœur de sainte Philippine Duchesne selon sources publiques (13/12/2026). Épouse d’Emmanuel M. Lebrument (1771-1847) selon Gebea.png — mariage à chercher (Grenoble)."
     },
     'louise': {
-      prenom: 'Louise', nom: 'LE BRUMENT', sexe: 'F',
+      prenom: 'Louise', nom: 'LEBRUMENT', sexe: 'F',
       naissance: null, deces: 1889,
+      lieu: 'décédée en 1889 (lieu à préciser — la branche Barras s’est retrouvée dans l’Ain)',
       parents: ['emmanuel', 'adelaide-duchesne'],
-      confiance: 60,
-      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026."
+      possiblement: true,
+      liens: [
+        { titre: 'Geneanet — actes en ligne du nom LEBRUMENT (baptêmes, mariages, décès)', url: 'https://www.geneanet.org/archives/actes/search.php?lang=fr&name=lebrument&order=asc&tri=date' },
+        { titre: 'Geneanet — nom de famille LEBRUMENT (surtout Normandie / Seine-Maritime ; variantes Brument, Lebruman, Le Brumant)', url: 'https://www.geneanet.org/nom-de-famille/LEBRUMENT' },
+        { titre: 'Archives départementales de l’Ain — état civil en ligne (branche Barras/Favre : Ambronay, Thoissey, Pont-de-Veyle)', url: 'https://archives.ain.fr' },
+        { titre: 'Archives de Grenoble — état civil (branche Duchesne)', url: 'https://archives.grenoblealpesmetropole.fr/archive/recherche/etatcivil/n:185' }
+      ],
+      confiance: 50,
+      note: "Source : Ressource/Gebea.png (« Louise Le Brument », ?-1889) + correction orale de Romain, 13/12/2026. Romain (15/12/2026) : le nom s’écrirait plutôt « LEBRUMENT » (un seul mot) — Gebea.png écrit « LE BRUMENT », d’où le « possiblement ». Recherches 15/12/2026 : aucune fiche Geneanet publique ne correspond (Louise Lebrument décédée 1889, père Emmanuel) ; le patronyme LEBRUMENT est surtout attesté en Normandie (Seine-Maritime, Le Havre) — la branche Duchesne (Grenoble) × Lebrument puis Barras (Ain) n’apparaît dans aucun arbre public. Actes à chercher : décès 1889 (Ain ?) sur archives.ain.fr ; mariage Lebrument × Adélaïde Duchesne sur archives.grenoblealpesmetropole.fr ; actes LEBRUMENT Geneanet (liens ci-dessus). Mère de Marie Barras (1844-1896) selon correction orale de Romain, 13/12/2026."
     },
     'emmanuel': {
       prenom: 'Emmanuel M.', nom: 'LEBRUMENT', sexe: 'M',
       naissance: 1771, deces: 1847,
       parents: null, possiblement: true,
       confiance: 40,
-      note: "Source : Ressource/Gebea.png (« Possiblement »). Recherche web 13/12/2026 : aucun lien confirmé."
+      note: "Source : Ressource/Gebea.png (« Possiblement »). Recherche web 13/12/2026 : aucun lien confirmé. Époux d’Adélaïde H. Duchesne (1779-1824) selon Gebea.png — mariage à chercher (archives de Grenoble ; actes LEBRUMENT Geneanet). Nom « LEBRUMENT » (un seul mot) selon Romain, 15/12/2026."
     },
     'marie-barras': {
       prenom: 'Marie', nom: 'BARRAS', sexe: 'F',
