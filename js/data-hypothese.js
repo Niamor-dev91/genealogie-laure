@@ -327,7 +327,7 @@ const DATA = {
       lieu: 'décédé à Marseille le 14/10/1899 (acte de décès : archives.marseille.fr, décès lettres K-M 1899)',
       parents: ['mondou-pj', 'senilh-ac'], possiblement: true,
       confiance: 60,
-      note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, graveur, décédé à Marseille le 14/10/1899, fils de Pierre Joseph Mondou × Adèle Clémence Senilh. HOMONYMIE (15/12/2026) : l’arbre Geneanet zlc061 mentionne un autre Clément Joseph Mondou (1872-1941) présenté comme père de Marie-Jeanne — homonyme probable ; à démêler sur l’acte de naissance de Marie-Jeanne (17/02/1899) et l’acte de mariage Marguet-Mondou (08/04/1919), archives.marseille.fr."
+      note: "Père de Marie-Jeanne Mondou (1899-1991). Source : index Geneanet fonds MONDOU Marseille (14/12/2026) : Clément Joseph Mondou, graveur, décédé à Marseille le 14/10/1899, fils de Pierre Joseph Mondou (1819-1902, maître menuisier, Montauban 82) × Adèle Clémence Senilh (1821-1908, Montauban, mariage 06/09/1841 — arbre zlc061, 15/12/2026) : la branche Mondou semble originaire de Montauban avant Marseille. HOMONYMIE (15/12/2026) : l’arbre Geneanet zlc061 mentionne un autre Clément Joseph Mondou (1872-1941) présenté comme père de Marie-Jeanne — homonyme probable ; à démêler sur l’acte de naissance de Marie-Jeanne (17/02/1899) et l’acte de mariage Marguet-Mondou (08/04/1919), archives.marseille.fr."
     },
     'mihiere-hh': {
       prenom: 'Hortense Henriette', nom: 'MIHIÈRE', sexe: 'F',
@@ -337,15 +337,29 @@ const DATA = {
     },
     'mondou-pj': {
       prenom: 'Pierre Joseph', nom: 'MONDOU', sexe: 'M',
+      naissance: 1819, deces: 1902,
+      metier: 'Maître menuisier',
+      lieu: 'Montauban (82) ; marié le 06/09/1841 à Montauban à Adèle Clémence Senilh (1821-1908)',
       parents: null, possiblement: true,
-      confiance: 50,
-      note: "Père de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
+      liens: [
+        { titre: 'Geneanet — arbre zlc061 (Lionel Le Tallec), fiche Adèle Clémence Senilh × Pierre Joseph Mondou', url: 'https://gw.geneanet.org/zlc061?lang=fr&n=senilh&oc=0&p=adele+clemence' },
+        { titre: 'Archives départementales du Tarn-et-Garonne — état civil en ligne (Montauban)', url: 'http://www.archives82.fr/rechercher-et-consulter/etat-des-fonds/toutes-periodes/etat-civil.html' }
+      ],
+      confiance: 70,
+      note: "Grand-père maternel de Marie-Jeanne Mondou, père de Clément Joseph Mondou. Source : arbre Geneanet zlc061 + a.gaudin.free.fr (15/12/2026) : Pierre Joseph Mondou, maître menuisier, né en 1819, décédé en 1902, marié le 06/09/1841 à Montauban (82) à Adèle Clémence Senilh (née 1821 à Montauban, décédée 1908). Actes à vérifier : archives82.fr (Montauban, naissances 1819, mariage 1841, décès 1902)."
     },
     'senilh-ac': {
       prenom: 'Adèle Clémence', nom: 'SENILH', sexe: 'F',
+      naissance: 1821, deces: 1908,
+      lieu: 'née à Montauban (82) ; mariée le 06/09/1841 à Montauban à Pierre Joseph Mondou (maître menuisier)',
       parents: null, possiblement: true,
-      confiance: 50,
-      note: "Mère de Clément Joseph Mondou. Source : index Geneanet fonds MONDOU Marseille (14/12/2026)."
+      liens: [
+        { titre: 'Geneanet — arbre zlc061, fiche Adèle Clémence Senilh', url: 'https://gw.geneanet.org/zlc061?lang=fr&n=senilh&oc=0&p=adele+clemence' },
+        { titre: 'Archives du Tarn-et-Garonne — état civil (Montauban)', url: 'http://www.archives82.fr/rechercher-et-consulter/etat-des-fonds/toutes-periodes/etat-civil.html' },
+        { titre: 'Moteur de recherche archives82 — document FRAD082_IR_01051', url: 'https://recherche.archives82.fr/document/FRAD082_IR_01051' }
+      ],
+      confiance: 70,
+      note: "Grand-mère maternelle de Marie-Jeanne Mondou, mère de Clément Joseph Mondou. Source : arbre Geneanet zlc061 (15/12/2026) : née en 1821 à Montauban, décédée en 1908, mariée le 06/09/1841 à Montauban à Pierre Joseph Mondou (1819-1902, maître menuisier). Actes à vérifier sur archives82.fr."
     },
     'marguet-fja': {
       prenom: 'François Joseph Augustin', nom: 'MARGUET', sexe: 'M',
