@@ -785,7 +785,7 @@ const DATA = {
         { titre: 'Archives de Grenoble — état civil (branche Duchesne)', url: 'https://archives.grenoblealpesmetropole.fr/archive/recherche/etatcivil/n:185' }
       ],
       confiance: 50,
-      note: "Source : Ressource/Gebea.png (« Louise Le Brument », ?-1889) + correction orale de Romain, 13/12/2026. Romain (15/12/2026) : le nom s’écrirait plutôt « LEBRUMENT » (un seul mot) — Gebea.png écrit « LE BRUMENT », d’où le « possiblement ». Recherches 15/12/2026 : aucune fiche Geneanet publique ne correspond (Louise Lebrument décédée 1889, père Emmanuel) ; le patronyme LEBRUMENT est surtout attesté en Normandie (Seine-Maritime, Le Havre) — la branche Duchesne (Grenoble) × Lebrument puis Barras (Ain) n’apparaît dans aucun arbre public. Actes à chercher : décès 1889 (Ain ?) sur archives.ain.fr ; mariage Lebrument × Adélaïde Duchesne sur archives.grenoblealpesmetropole.fr ; actes LEBRUMENT Geneanet (liens ci-dessus). Mère de Marie Barras (1844-1896) selon correction orale de Romain, 13/12/2026."
+      note: "Source : Ressource/Gebea.png (« Louise Le Brument », ?-1889) + correction orale de Romain, 13/12/2026. Romain (15/12/2026) : le nom s’écrirait plutôt « LEBRUMENT » (un seul mot) — Gebea.png écrit « LE BRUMENT », d’où le « possiblement ». Recherches 15/12/2026 : aucune fiche Geneanet publique ne correspond (Louise Lebrument décédée 1889, père Emmanuel) ; le patronyme LEBRUMENT est surtout attesté en Normandie (Seine-Maritime, Le Havre) — la branche Duchesne (Grenoble) × Lebrument puis Barras (Ain) n’apparaît dans aucun arbre public. Actes à chercher : décès 1889 (Ain ?) sur archives.ain.fr ; mariage Lebrument × Adélaïde Duchesne sur archives.grenoblealpesmetropole.fr ; actes LEBRUMENT Geneanet (liens ci-dessus). Mère de Marie Barras (1844-1896) selon correction orale de Romain, 13/12/2026. Mariage avec un BARRAS vers 1840 à chercher (voir fiche marie-barras : archives.ain.fr, actes Geneanet BARRAS/LEBRUMENT)."
     },
     'emmanuel': {
       prenom: 'Emmanuel M.', nom: 'LEBRUMENT', sexe: 'M',
@@ -796,10 +796,19 @@ const DATA = {
     },
     'marie-barras': {
       prenom: 'Marie', nom: 'BARRAS', sexe: 'F',
+      complet: 'Marie Amélie, dite Octavie',
       naissance: 1844, deces: 1896,
+      lieu: 'Ain (branche Favre : Ambronay, Thoissey, Pont-de-Veyle) — commune de naissance à préciser',
       parents: [null, 'louise'],
+      possiblement: true,
+      liens: [
+        { titre: 'Archives de l’Ain — état civil en ligne (tables décennales ~1840, lettres B et L)', url: 'https://www.archives.ain.fr/archive/recherche/etatcivil/n:88' },
+        { titre: 'Geneanet — actes en ligne du nom BARRAS', url: 'https://www.geneanet.org/archives/actes/search.php?lang=fr&name=barras&order=asc&tri=date' },
+        { titre: 'Geneanet — actes en ligne du nom LEBRUMENT', url: 'https://www.geneanet.org/archives/actes/search.php?lang=fr&name=lebrument&order=asc&tri=date' },
+        { titre: 'Geneawiki — tables de mariage du XIXe siècle, Tarn-et-Garonne (si mariage dans le 82)', url: 'https://fr.geneawiki.com/index.php/Tables_de_mariage_du_XIXe_si%C3%A8cle/Tarn-et-Garonne' }
+      ],
       confiance: 60,
-      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Louise Le Brument = mère de Marie Barras)."
+      note: "Source : Ressource/Gebea.png + correction orale de Romain, 13/12/2026 (Louise Lebrument = mère de Marie Barras). Recherche 14/12/2026 (arbres fastbobo, nicofa35, marcdelyon) : Marie Amélie (Octavie) Barras, mère de Léon Favre (1874-1941), mariée à Aimé Marie Favre. Son père (un BARRAS) n’est pas nommé : MARIAGE BARRAS × LEBRUMENT vers 1840 À CHERCHER (Romain, 15/12/2026) — l’acte de naissance de Marie (1844, Ain ?) et les tables décennales (~1840, lettres B/L) le donneront ; la variante « Labrument » est aussi attestée sur Geneanet. Pistes : archives.ain.fr (Ambronay, Thoissey, Pont-de-Veyle), actes Geneanet BARRAS et LEBRUMENT, tables de mariage du 82 (Montauban)."
     },
     'leon-favre': {
       prenom: 'Léon Marie François', nom: 'FAVRE', sexe: 'M',
