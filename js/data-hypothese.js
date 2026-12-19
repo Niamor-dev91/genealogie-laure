@@ -552,13 +552,61 @@ const DATA = {
       prenom: 'Jean', nom: 'CABANNÉ', sexe: 'M',
       naissance: 1834, deces: 1883, dateNaissance: '08/02/1834', dateDeces: '12/07/1883',
       lieu: 'né à Cardesse (64), boulanger, décédé à Oloron-Sainte-Marie (64)',
-      parents: null, possiblement: true,
+      parents: ['cabanne-pierre-1796', 'mirande-david-marie-1800'], possiblement: true, lienIncertain: true,
       liens: [
         { titre: 'Geneanet — fiche CABANNÉ Jean (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=cabanne&p=jean' },
-        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=jean' }
+        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=jean' },
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, enfants et actes)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' }
       ],
       confiance: 70,
-      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Jean Cabanné, né le 08/02/1834 à Cardesse, boulanger, mort en 1883 ; jean8404 précise le 12/07/1883 à Oloron-Sainte-Marie. Marié à Catherine Supervielle et père de Marie Cabanné selon ces arbres. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
+      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Jean Cabanné, né le 08/02/1834 à Cardesse, boulanger, mort en 1883 ; jean8404 précise le 12/07/1883 à Oloron-Sainte-Marie. Marié à Catherine Supervielle et père de Marie Cabanné selon ces arbres. Recherche complémentaire 19/12/2026 : jeannotzippo et lfabrice2 rattachent Jean à Pierre Cabanné × Marie Mirande dit David, mariés le 16/10/1824 à Cardesse ; jeannotzippo reproduit les transcriptions des actes de Marie. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
+    },
+    'cabanne-pierre-1796': {
+      prenom: 'Pierre', nom: 'CABANNÉ', sexe: 'M',
+      naissance: 1796, deces: null,
+      lieu: 'né à Monein (64) le 9 vendémiaire an V, vigneron métayer ; marié le 16/10/1824 à Cardesse (64) à Marie Mirande dit David',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, mariage transcrit)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2, enfants dont Jean)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' },
+        { titre: 'Geneanet — fiche Pierre Cabanné junior (arbre mauleon64, version divergente sur ses parents)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=pierre+junior' }
+      ],
+      confiance: 75,
+      note: "Source : Geneanet 19/12/2026 (jeannotzippo, lfabrice2, mauleon64) et transcription de l'acte de mariage du 16/10/1824 à Cardesse (AD64 Cardesse an IV-1889 p386/1185, reproduite sur la fiche jeannotzippo de Marie Mirande dit David) : Pierre Cabanné, né à Monein le 9 vendémiaire an V (1796 ; jeannotzippo convertit en 29/09/1796, conversion à vérifier), vigneron métayer, marié à Marie Mirande dit David. Jean Cabanné (08/02/1834) figure parmi les enfants du couple dans jeannotzippo et lfabrice2. PARENTS DE PIERRE NON AJOUTÉS : l'acte de mariage transcrit Michel Cabanné × Jeanne Pedepeyrau, alors que mauleon64 indique Pierre Cabanné senior × Marie Plante ; contradiction à trancher sur les actes."
+    },
+    'mirande-david-marie-1800': {
+      prenom: 'Marie', nom: 'MIRANDE dit DAVID', sexe: 'F',
+      naissance: 1800, deces: 1873, dateNaissance: '15/05/1800', dateDeces: '10/10/1873',
+      lieu: 'née à Cardesse (64), laboureuse, décédée à Cardesse (64) ; mariée le 16/10/1824 à Pierre Cabanné',
+      parents: ['mirande-david-jean-1778', 'guilhem-catherine-1776'], possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, naissance et mariage transcrits)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 85,
+      note: "Source : acte de naissance retranscrit sur Geneanet jeannotzippo (AD64 Cardesse 1642-1835 p1078/1372) : née le 15/05/1800 (25 floréal an VIII) à Cardesse, fille de Jean Mirande dit David et Catherine Guilhem ; acte de mariage du 16/10/1824 (AD64 Cardesse an IV-1889 p386/1185). Décès le 10/10/1873 à Cardesse selon lfabrice2 et plusieurs arbres concordants. Jean Cabanné (08/02/1834) figure parmi les enfants du couple dans jeannotzippo et lfabrice2. Branche conservée hypothétique tant que l'acte de naissance de Jean n'a pas été lu."
+    },
+    'mirande-david-jean-1778': {
+      prenom: 'Jean', nom: 'MIRANDE dit DAVID', sexe: 'M',
+      naissance: 1778, deces: 1847,
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 80,
+      note: "Source : fiches Geneanet jeannotzippo et lfabrice2, avec transcriptions des actes de naissance (1800) et de mariage (1824) de leur fille Marie : Jean Mirande dit David (1778-1847) × Catherine Guilhem (1776-1823), parents de Marie Mirande dit David. Dates issues des arbres, à vérifier sur les actes individuels."
+    },
+    'guilhem-catherine-1776': {
+      prenom: 'Catherine', nom: 'GUILHEM', sexe: 'F',
+      naissance: 1776, deces: 1823,
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 80,
+      note: "Source : fiches Geneanet jeannotzippo et lfabrice2, avec transcriptions des actes de naissance (1800) et de mariage (1824) de leur fille Marie : Catherine Guilhem (1776-1823) × Jean Mirande dit David (1778-1847), parents de Marie Mirande dit David. Dates issues des arbres, à vérifier sur les actes individuels."
     },
     'supervielle-catherine': {
       prenom: 'Catherine', nom: 'SUPERVIELLE', sexe: 'F',
