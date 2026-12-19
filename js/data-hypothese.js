@@ -539,9 +539,113 @@ const DATA = {
     'cabanne-marie': {
       prenom: 'Marie', nom: 'CABANNÉ', sexe: 'F',
       naissance: 1871, deces: 1964,
-      parents: null,
+      parents: ['cabanne-jean', 'supervielle-catherine'], lienIncertain: true,
+      liens: [
+        { titre: 'Geneanet — fiche CABANNÉ Marie (arbre jean8404, parents indiqués)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=cabanne&p=marie' },
+        { titre: 'Geneanet — fiche CABANNÉ Marie (arbre mauleon64, même filiation)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=marie' },
+        { titre: 'Gen&O — mariage ETCHEBERRY Jacques × CABANNÉ Marie, Oloron 1895 (AD64 5 MI 422/14)', url: 'https://geneoweb.fr/actes/acte_mari.php?xid=132830&xct=5832' }
+      ],
       confiance: 85,
-      note: "Source : Geneanet 14/12/2026 (arbres jean8404, str115, geneango, vasseurguy) : Marie Cabanné 1871-1964, mariée 1895 à Jacques Etcheberry (1865-1919)."
+      note: "Source initiale : Geneanet 14/12/2026 (arbres jean8404, str115, geneango, vasseurguy) : Marie Cabanné 1871-1964, mariée 1895 à Jacques Etcheberry (1865-1919). Recherche 19/12/2026 : les arbres jean8404 et mauleon64 indiquent Jean Cabanné (1834-1883) × Catherine Supervielle (1840-1922) comme parents ; geneango reprend cette filiation mais cite jean8404/str115 comme sources, donc sans confirmation indépendante supplémentaire. Gen&O confirme le mariage à Oloron en 1895 (AD64 5 MI 422/14, image FRAD064012_2MIEC422_0211.jpg), sans transcription des parents. Filiation ajoutée dans l'hypothétique avec accord de Romain 19/12/2026 ; lien incertain, À CONFIRMER sur l'acte de naissance de Marie (13/11/1871 à Oloron selon jean8404/mauleon64) ou l'acte de mariage du 16/02/1895. Ne pas consolider sans lecture de l'acte."
+    },
+    'cabanne-jean': {
+      prenom: 'Jean', nom: 'CABANNÉ', sexe: 'M',
+      naissance: 1834, deces: 1883, dateNaissance: '08/02/1834', dateDeces: '12/07/1883',
+      lieu: 'né à Cardesse (64), boulanger, décédé à Oloron-Sainte-Marie (64)',
+      parents: ['cabanne-pierre-1796', 'mirande-david-marie-1800'], possiblement: true, lienIncertain: true,
+      liens: [
+        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=cabanne&p=jean' },
+        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=jean' },
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, enfants et actes)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' }
+      ],
+      confiance: 70,
+      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Jean Cabanné, né le 08/02/1834 à Cardesse, boulanger, mort en 1883 ; jean8404 précise le 12/07/1883 à Oloron-Sainte-Marie. Marié à Catherine Supervielle et père de Marie Cabanné selon ces arbres. Recherche complémentaire 19/12/2026 : jeannotzippo et lfabrice2 rattachent Jean à Pierre Cabanné × Marie Mirande dit David, mariés le 16/10/1824 à Cardesse ; jeannotzippo reproduit les transcriptions des actes de Marie. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
+    },
+    'cabanne-pierre-1796': {
+      prenom: 'Pierre', nom: 'CABANNÉ', sexe: 'M',
+      naissance: 1796, deces: null,
+      lieu: 'né à Monein (64) le 9 vendémiaire an V, vigneron métayer ; marié le 16/10/1824 à Cardesse (64) à Marie Mirande dit David',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, mariage transcrit)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2, enfants dont Jean)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' },
+        { titre: 'Geneanet — fiche Pierre Cabanné junior (arbre mauleon64, version divergente sur ses parents)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=pierre+junior' }
+      ],
+      confiance: 75,
+      note: "Source : Geneanet 19/12/2026 (jeannotzippo, lfabrice2, mauleon64) et transcription de l'acte de mariage du 16/10/1824 à Cardesse (AD64 Cardesse an IV-1889 p386/1185, reproduite sur la fiche jeannotzippo de Marie Mirande dit David) : Pierre Cabanné, né à Monein le 9 vendémiaire an V (1796 ; jeannotzippo convertit en 29/09/1796, conversion à vérifier), vigneron métayer, marié à Marie Mirande dit David. Jean Cabanné (08/02/1834) figure parmi les enfants du couple dans jeannotzippo et lfabrice2. PARENTS DE PIERRE NON AJOUTÉS : l'acte de mariage transcrit Michel Cabanné × Jeanne Pedepeyrau, alors que mauleon64 indique Pierre Cabanné senior × Marie Plante ; contradiction à trancher sur les actes."
+    },
+    'mirande-david-marie-1800': {
+      prenom: 'Marie', nom: 'MIRANDE dit DAVID', sexe: 'F',
+      naissance: 1800, deces: 1873, dateNaissance: '15/05/1800', dateDeces: '10/10/1873',
+      lieu: 'née à Cardesse (64), laboureuse, décédée à Cardesse (64) ; mariée le 16/10/1824 à Pierre Cabanné',
+      parents: ['mirande-david-jean-1778', 'guilhem-catherine-1776'], possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo, naissance et mariage transcrits)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 85,
+      note: "Source : acte de naissance retranscrit sur Geneanet jeannotzippo (AD64 Cardesse 1642-1835 p1078/1372) : née le 15/05/1800 (25 floréal an VIII) à Cardesse, fille de Jean Mirande dit David et Catherine Guilhem ; acte de mariage du 16/10/1824 (AD64 Cardesse an IV-1889 p386/1185). Décès le 10/10/1873 à Cardesse selon lfabrice2 et plusieurs arbres concordants. Jean Cabanné (08/02/1834) figure parmi les enfants du couple dans jeannotzippo et lfabrice2. Branche conservée hypothétique tant que l'acte de naissance de Jean n'a pas été lu."
+    },
+    'mirande-david-jean-1778': {
+      prenom: 'Jean', nom: 'MIRANDE dit DAVID', sexe: 'M',
+      naissance: 1778, deces: 1847,
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 80,
+      note: "Source : fiches Geneanet jeannotzippo et lfabrice2, avec transcriptions des actes de naissance (1800) et de mariage (1824) de leur fille Marie : Jean Mirande dit David (1778-1847) × Catherine Guilhem (1776-1823), parents de Marie Mirande dit David. Dates issues des arbres, à vérifier sur les actes individuels."
+    },
+    'guilhem-catherine-1776': {
+      prenom: 'Catherine', nom: 'GUILHEM', sexe: 'F',
+      naissance: 1776, deces: 1823,
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Marie Mirande dit David (arbre jeannotzippo)', url: 'https://gw.geneanet.org/jeannotzippo?lang=fr&n=mirande+dit+david&oc=1&p=marie' },
+        { titre: 'Geneanet — fiche de Marie Mirande-David (arbre lfabrice2)', url: 'https://gw.geneanet.org/lfabrice2?lang=fr&n=mirande-david&p=marie' }
+      ],
+      confiance: 80,
+      note: "Source : fiches Geneanet jeannotzippo et lfabrice2, avec transcriptions des actes de naissance (1800) et de mariage (1824) de leur fille Marie : Catherine Guilhem (1776-1823) × Jean Mirande dit David (1778-1847), parents de Marie Mirande dit David. Dates issues des arbres, à vérifier sur les actes individuels."
+    },
+    'supervielle-catherine': {
+      prenom: 'Catherine', nom: 'SUPERVIELLE', sexe: 'F',
+      naissance: 1840, deces: 1922,
+      lieu: 'née à Moumour (64), boulangère, décédée en février 1922 à Oloron-Sainte-Marie (64)',
+      parents: ['supervielle-pierre-1807', 'roncalez-claire-1808'], possiblement: true, lienIncertain: true,
+      liens: [
+        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=supervielle&p=catherine' },
+        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=catherine' },
+        { titre: 'Geneanet — fiche Catherine Supervielle (arbre minjoulatrey, naissance 1838)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle&p=catherine' }
+      ],
+      confiance: 70,
+      note: "Source initiale : Geneanet 19/12/2026 (jean8404 et mauleon64) : Catherine Supervielle, née en 1840 à Moumour, boulangère, décédée en février 1922 à Oloron-Sainte-Marie, mariée à Jean Cabanné et mère de Marie Cabanné. Recherche complémentaire 19/12/2026 : minjoulatrey, geneango et mauleon64 indiquent Pierre Supervielle dit Calonge × Claire Roncalez comme parents. AJOUT AVEC RÉSERVES validé par Romain 19/12/2026. CONFLITS DOCUMENTÉS : naissance de Catherine le 17/09/1838 à Moumour selon minjoulatrey, contre 1840 selon jean8404/geneango/mauleon64 — la valeur 1840 est conservée dans la fiche en attendant l'acte ; décès de Claire Roncalez le 06/11/1856 selon mauleon64 contre le 15/11/1856 selon minjoulatrey. Filiation avec Marie et dates À CONFIRMER sur les actes ; ne pas consolider sans vérification."
+    },
+    'supervielle-pierre-1807': {
+      prenom: 'Pierre', nom: 'SUPERVIELLE dit CALONGE', sexe: 'M',
+      naissance: 1807, deces: 1846, dateNaissance: '06/11/1807', dateDeces: '18/10/1846',
+      lieu: 'né à Moumour (64), décédé à Moumour (64) ; marié le 24/02/1833 à Claire Roncalez',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche Pierre Supervielle dit Calonge (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle+dit+calonge&oc=1&p=pierre' },
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche Pierre Supervielle junior (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=pierre+junior' }
+      ],
+      confiance: 80,
+      note: "Source : Geneanet 19/12/2026 (minjoulatrey et mauleon64) : Pierre Supervielle dit Calonge, né le 06/11/1807 à Moumour et décédé le 18/10/1846 à Moumour selon minjoulatrey, marié le 24/02/1833 à Claire Roncalez ; mauleon64 indique seulement le mariage en février 1833. Père de Catherine Supervielle selon minjoulatrey, geneango et mauleon64. Ajout avec réserves validé par Romain 19/12/2026 ; dates à vérifier sur les actes. Ne pas confondre avec son père homonyme Pierre Supervielle dit Calonge (1750-1824), non ajouté ici."
+    },
+    'roncalez-claire-1808': {
+      prenom: 'Claire', nom: 'RONCALEZ', sexe: 'F',
+      naissance: 1808, deces: 1856, dateNaissance: '20/11/1808',
+      lieu: 'née à Moumour (64), décédée à Moumour en novembre 1856 (06 ou 15 selon les sources) ; mariée le 24/02/1833 à Pierre Supervielle dit Calonge',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre minjoulatrey, décès 15/11/1856)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre mauleon64, décès 06/11/1856)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche de Pierre Supervielle dit Calonge (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle+dit+calonge&oc=1&p=pierre' }
+      ],
+      confiance: 75,
+      note: "Source : Geneanet 19/12/2026 (minjoulatrey et mauleon64) : Claire Roncalez, née le 20/11/1808 à Moumour selon les deux arbres, mariée le 24/02/1833 à Pierre Supervielle dit Calonge selon minjoulatrey (février 1833 selon mauleon64), mère de Catherine Supervielle. DÉCÈS CONTRADICTOIRE : 06/11/1856 à Moumour selon mauleon64 contre 15/11/1856 à Moumour selon minjoulatrey ; aucune dateDeces structurée n'est donc retenue. Ajout avec réserves validé par Romain 19/12/2026 ; à vérifier sur les actes."
     },
     'etcheberry-bernard': {
       prenom: 'Bernard', nom: 'ETCHEBERRY', sexe: 'M',
