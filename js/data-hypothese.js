@@ -612,13 +612,40 @@ const DATA = {
       prenom: 'Catherine', nom: 'SUPERVIELLE', sexe: 'F',
       naissance: 1840, deces: 1922,
       lieu: 'née à Moumour (64), boulangère, décédée en février 1922 à Oloron-Sainte-Marie (64)',
-      parents: null, possiblement: true,
+      parents: ['supervielle-pierre-1807', 'roncalez-claire-1808'], possiblement: true, lienIncertain: true,
       liens: [
         { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=supervielle&p=catherine' },
-        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=catherine' }
+        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=catherine' },
+        { titre: 'Geneanet — fiche Catherine Supervielle (arbre minjoulatrey, naissance 1838)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle&p=catherine' }
       ],
       confiance: 70,
-      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Catherine Supervielle, née en 1840 à Moumour, boulangère, décédée en février 1922 à Oloron-Sainte-Marie. Mariée à Jean Cabanné et mère de Marie Cabanné selon ces arbres. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
+      note: "Source initiale : Geneanet 19/12/2026 (jean8404 et mauleon64) : Catherine Supervielle, née en 1840 à Moumour, boulangère, décédée en février 1922 à Oloron-Sainte-Marie, mariée à Jean Cabanné et mère de Marie Cabanné. Recherche complémentaire 19/12/2026 : minjoulatrey, geneango et mauleon64 indiquent Pierre Supervielle dit Calonge × Claire Roncalez comme parents. AJOUT AVEC RÉSERVES validé par Romain 19/12/2026. CONFLITS DOCUMENTÉS : naissance de Catherine le 17/09/1838 à Moumour selon minjoulatrey, contre 1840 selon jean8404/geneango/mauleon64 — la valeur 1840 est conservée dans la fiche en attendant l'acte ; décès de Claire Roncalez le 06/11/1856 selon mauleon64 contre le 15/11/1856 selon minjoulatrey. Filiation avec Marie et dates À CONFIRMER sur les actes ; ne pas consolider sans vérification."
+    },
+    'supervielle-pierre-1807': {
+      prenom: 'Pierre', nom: 'SUPERVIELLE dit CALONGE', sexe: 'M',
+      naissance: 1807, deces: 1846, dateNaissance: '06/11/1807', dateDeces: '18/10/1846',
+      lieu: 'né à Moumour (64), décédé à Moumour (64) ; marié le 24/02/1833 à Claire Roncalez',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche Pierre Supervielle dit Calonge (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle+dit+calonge&oc=1&p=pierre' },
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche Pierre Supervielle junior (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=pierre+junior' }
+      ],
+      confiance: 80,
+      note: "Source : Geneanet 19/12/2026 (minjoulatrey et mauleon64) : Pierre Supervielle dit Calonge, né le 06/11/1807 à Moumour et décédé le 18/10/1846 à Moumour selon minjoulatrey, marié le 24/02/1833 à Claire Roncalez ; mauleon64 indique seulement le mariage en février 1833. Père de Catherine Supervielle selon minjoulatrey, geneango et mauleon64. Ajout avec réserves validé par Romain 19/12/2026 ; dates à vérifier sur les actes. Ne pas confondre avec son père homonyme Pierre Supervielle dit Calonge (1750-1824), non ajouté ici."
+    },
+    'roncalez-claire-1808': {
+      prenom: 'Claire', nom: 'RONCALEZ', sexe: 'F',
+      naissance: 1808, deces: 1856, dateNaissance: '20/11/1808',
+      lieu: 'née à Moumour (64), décédée à Moumour en novembre 1856 (06 ou 15 selon les sources) ; mariée le 24/02/1833 à Pierre Supervielle dit Calonge',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre minjoulatrey, décès 15/11/1856)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche de Claire Roncalez (arbre mauleon64, décès 06/11/1856)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=roncalez&p=claire' },
+        { titre: 'Geneanet — fiche de Pierre Supervielle dit Calonge (arbre minjoulatrey)', url: 'https://gw.geneanet.org/minjoulatrey?lang=fr&n=supervielle+dit+calonge&oc=1&p=pierre' }
+      ],
+      confiance: 75,
+      note: "Source : Geneanet 19/12/2026 (minjoulatrey et mauleon64) : Claire Roncalez, née le 20/11/1808 à Moumour selon les deux arbres, mariée le 24/02/1833 à Pierre Supervielle dit Calonge selon minjoulatrey (février 1833 selon mauleon64), mère de Catherine Supervielle. DÉCÈS CONTRADICTOIRE : 06/11/1856 à Moumour selon mauleon64 contre 15/11/1856 à Moumour selon minjoulatrey ; aucune dateDeces structurée n'est donc retenue. Ajout avec réserves validé par Romain 19/12/2026 ; à vérifier sur les actes."
     },
     'etcheberry-bernard': {
       prenom: 'Bernard', nom: 'ETCHEBERRY', sexe: 'M',
