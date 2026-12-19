@@ -539,9 +539,38 @@ const DATA = {
     'cabanne-marie': {
       prenom: 'Marie', nom: 'CABANNÉ', sexe: 'F',
       naissance: 1871, deces: 1964,
-      parents: null,
+      parents: ['cabanne-jean', 'supervielle-catherine'], lienIncertain: true,
+      liens: [
+        { titre: 'Geneanet — fiche CABANNÉ Marie (arbre jean8404, parents indiqués)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=cabanne&p=marie' },
+        { titre: 'Geneanet — fiche CABANNÉ Marie (arbre mauleon64, même filiation)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=marie' },
+        { titre: 'Gen&O — mariage ETCHEBERRY Jacques × CABANNÉ Marie, Oloron 1895 (AD64 5 MI 422/14)', url: 'https://geneoweb.fr/actes/acte_mari.php?xid=132830&xct=5832' }
+      ],
       confiance: 85,
-      note: "Source : Geneanet 14/12/2026 (arbres jean8404, str115, geneango, vasseurguy) : Marie Cabanné 1871-1964, mariée 1895 à Jacques Etcheberry (1865-1919)."
+      note: "Source initiale : Geneanet 14/12/2026 (arbres jean8404, str115, geneango, vasseurguy) : Marie Cabanné 1871-1964, mariée 1895 à Jacques Etcheberry (1865-1919). Recherche 19/12/2026 : les arbres jean8404 et mauleon64 indiquent Jean Cabanné (1834-1883) × Catherine Supervielle (1840-1922) comme parents ; geneango reprend cette filiation mais cite jean8404/str115 comme sources, donc sans confirmation indépendante supplémentaire. Gen&O confirme le mariage à Oloron en 1895 (AD64 5 MI 422/14, image FRAD064012_2MIEC422_0211.jpg), sans transcription des parents. Filiation ajoutée dans l'hypothétique avec accord de Romain 19/12/2026 ; lien incertain, À CONFIRMER sur l'acte de naissance de Marie (13/11/1871 à Oloron selon jean8404/mauleon64) ou l'acte de mariage du 16/02/1895. Ne pas consolider sans lecture de l'acte."
+    },
+    'cabanne-jean': {
+      prenom: 'Jean', nom: 'CABANNÉ', sexe: 'M',
+      naissance: 1834, deces: 1883, dateNaissance: '08/02/1834', dateDeces: '12/07/1883',
+      lieu: 'né à Cardesse (64), boulanger, décédé à Oloron-Sainte-Marie (64)',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=cabanne&p=jean' },
+        { titre: 'Geneanet — fiche CABANNÉ Jean (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=cabanne&p=jean' }
+      ],
+      confiance: 70,
+      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Jean Cabanné, né le 08/02/1834 à Cardesse, boulanger, mort en 1883 ; jean8404 précise le 12/07/1883 à Oloron-Sainte-Marie. Marié à Catherine Supervielle et père de Marie Cabanné selon ces arbres. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
+    },
+    'supervielle-catherine': {
+      prenom: 'Catherine', nom: 'SUPERVIELLE', sexe: 'F',
+      naissance: 1840, deces: 1922,
+      lieu: 'née à Moumour (64), boulangère, décédée en février 1922 à Oloron-Sainte-Marie (64)',
+      parents: null, possiblement: true,
+      liens: [
+        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre jean8404)', url: 'https://gw.geneanet.org/jean8404?lang=fr&n=supervielle&p=catherine' },
+        { titre: 'Geneanet — fiche SUPERVIELLE Catherine (arbre mauleon64)', url: 'https://gw.geneanet.org/mauleon64?lang=fr&n=supervielle&p=catherine' }
+      ],
+      confiance: 70,
+      note: "Source : Geneanet 19/12/2026 (arbres concordants jean8404 et mauleon64) : Catherine Supervielle, née en 1840 à Moumour, boulangère, décédée en février 1922 à Oloron-Sainte-Marie. Mariée à Jean Cabanné et mère de Marie Cabanné selon ces arbres. Filiation avec Marie À CONFIRMER sur l'acte de naissance de Marie ou son acte de mariage ; ajout hypothétique validé par Romain 19/12/2026."
     },
     'etcheberry-bernard': {
       prenom: 'Bernard', nom: 'ETCHEBERRY', sexe: 'M',
